@@ -1,0 +1,33 @@
+---
+title: "Líder do CINAS profere Palestra Magna na abertura do Seminário Nacional de Iniciação Científica da CNEN no IPEN"
+description: "Apresentação 'IA e Soberania Intelectual: A Pesquisa Científica na Era dos Modelos de Fronteira' abriu a programação do XXXII PIBIC/CNPq, XXIII PROBIC/CNEN e XVI PIBITI/CNPq."
+date: "2026-12-02"
+author: "CINAS"
+categories: [Eventos, Iniciação Científica, Inteligência Artificial]
+image: featured.png
+---
+
+![Capa da palestra *IA e Soberania Intelectual: A Pesquisa Científica na Era dos Modelos de Fronteira*](featured.png){fig-alt="Slide de abertura da palestra IA e Soberania Intelectual, ministrada pelo Prof. Dr. Mário Olímpio de Menezes no IPEN-CNEN / USP em dezembro de 2026."}
+
+No dia **2 de dezembro de 2026**, o Prof. Dr. Mário Olímpio de Menezes — físico, pesquisador do IPEN/CNEN e líder do Grupo de Pesquisas CINAS — ministrou a **Palestra Magna de abertura** do Seminário Nacional de Iniciação Científica da Comissão Nacional de Energia Nuclear (CNEN), sediado pelo Instituto de Pesquisas Energéticas e Nucleares (IPEN/CNEN), em São Paulo (SP), com transmissão simultânea pela internet para todo o país.
+
+O evento, realizado nos dias 2 e 3 de dezembro, integrou três encontros tradicionais de avaliação de bolsas de iniciação científica e tecnológica: o **XXXII Seminário Anual do PIBIC/CNPq**, o **XXIII Seminário Anual do PROBIC/CNEN** e o **XVI Seminário Anual do PIBITI/CNPq**. Além dos bolsistas do IPEN, a edição reuniu jovens pesquisadores de outras cinco unidades da área nuclear: CDTN, CRCN-CO, CRCN-NE, IEN e IRD/ANSN.
+
+## IA e Soberania Intelectual na Pesquisa Científica
+
+Com o título **"IA e Soberania Intelectual: A Pesquisa Científica na Era dos Modelos de Fronteira"**, a palestra foi estruturada em cinco blocos voltados especialmente a estudantes de Iniciação Científica e Tecnológica e futuros pós-graduandos.
+
+Na primeira parte, foram apresentados marcos recentes em que modelos de fronteira obtiveram êxito ao operar acoplados a verificadores determinísticos — como provadores formais de teoremas (AlphaProof e AlphaGeometry 2), busca evolutiva de código (FunSearch) e modelagem biomolecular (AlphaFold 3). Em seguida, com base em auditorias independentes publicadas entre 2024 e 2026, a apresentação discutiu as limitações da autonomia irrestrita na ciência aberta, destacando o **Fator de Fricção Experimental** em áreas críticas como operação de reatores, radiofarmácia e radioproteção, além do fenômeno do *Research Taste Gap* e dos riscos da rendição cognitiva.
+
+## Guia Prático para a Nova Geração de Pesquisadores
+
+Na etapa final, o Prof. Mário apresentou diretrizes éticas e metodológicas alinhadas a políticas editoriais internacionais (COPE, ICMJE e Nature Portfolio) e deixou aos bolsistas um **roteiro prático de bolso** sintetizado em três critérios de maturidade científica antes de qualquer entrega ou defesa: **Rastreabilidade** (reprodutibilidade computacional dos resultados), **Causalidade** (domínio do mecanismo físico ou biológico sem jargões opacos) e **Soberania** (capacidade de defender a metodologia de forma autônoma).
+
+> *"Não permita que a IA pense por você. Utilize a IA para testar a solidez e a profundidade do seu próprio pensamento. A verdadeira ciência começa onde a resposta pronta da máquina termina."*  
+> — Prof. Dr. Mário Olímpio de Menezes, no encerramento da palestra.
+
+::: {.callout-note appearance="simple"}
+### Material da Palestra e Cobertura Oficial
+- **Slides completos (PDF):** [Download — *IA e Soberania Intelectual* (`palestra_pibic_ipen_2026.pdf`)](palestra_pibic_ipen_2026.pdf)
+- **Matéria oficial no portal do IPEN:** [IPEN é a sede do seminário nacional de iniciação científica da CNEN](https://www.gov.br/ipen/pt-br/assuntos/mais-noticias/ipen-e-a-sede-do-seminario-nacional-de-iniciacao-cientifica-da-cnen)
+:::

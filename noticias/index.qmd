@@ -1,0 +1,17 @@
+---
+title: "Notícias"
+description: "Divulgação de eventos, palestras, parcerias e marcos do CINAS."
+listing:
+  contents:
+    - "posts/*/index.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: true
+  page-size: 10
+page-layout: full
+title-block-banner: true
+---
+
+Acompanhe as atividades, palestras, eventos científicos e destaques do Grupo de Pesquisas CINAS.

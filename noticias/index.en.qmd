@@ -1,0 +1,17 @@
+---
+title: "News"
+description: "Events, keynote lectures, partnerships, and milestones of CINAS."
+listing:
+  contents:
+    - "posts/*/index.en.qmd"
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: true
+  page-size: 10
+page-layout: full
+title-block-banner: true
+---
+
+Follow the latest activities, lectures, scientific events, and highlights from the CINAS Research Group.

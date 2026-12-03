@@ -1,0 +1,33 @@
+---
+title: "CINAS Leader Delivers Keynote Lecture at the Opening of CNEN's National Undergraduate Research Seminar at IPEN"
+description: "The keynote 'AI and Intellectual Sovereignty: Scientific Research in the Era of Frontier Models' opened the XXXII PIBIC/CNPq, XXIII PROBIC/CNEN, and XVI PIBITI/CNPq congress."
+date: "2026-12-02"
+author: "CINAS"
+categories: [Events, Undergraduate Research, Artificial Intelligence]
+image: featured.png
+---
+
+![Cover slide of the keynote *AI and Intellectual Sovereignty: Scientific Research in the Era of Frontier Models*](featured.png){fig-alt="Opening slide of the keynote lecture delivered by Prof. Dr. Mário Olímpio de Menezes at IPEN-CNEN / USP in December 2026."}
+
+On **December 2, 2026**, Prof. Dr. Mário Olímpio de Menezes — physicist, researcher at IPEN/CNEN, and leader of the CINAS Research Group — delivered the **opening Keynote Lecture** of the National Undergraduate Research Seminar of the Brazilian National Nuclear Energy Commission (CNEN), hosted by the Nuclear and Energy Research Institute (IPEN/CNEN) in São Paulo, Brazil, with simultaneous nationwide online broadcasting.
+
+Held on December 2 and 3, the event brought together three annual evaluation seminars for undergraduate scientific and technological initiation fellowships: the **XXXII PIBIC/CNPq Annual Seminar**, the **XXIII PROBIC/CNEN Annual Seminar**, and the **XVI PIBITI/CNPq Annual Seminar**. In addition to IPEN fellows, the 2026 edition gathered young researchers from five other nuclear research units across Brazil: CDTN, CRCN-CO, CRCN-NE, IEN, and IRD/ANSN.
+
+## AI and Intellectual Sovereignty in Scientific Research
+
+Titled **"IA e Soberania Intelectual: A Pesquisa Científica na Era dos Modelos de Fronteira"** (*AI and Intellectual Sovereignty: Scientific Research in the Era of Frontier Models*), the lecture was organized into five blocks aimed especially at undergraduate researchers and prospective graduate students.
+
+The first part reviewed recent milestones in which frontier models succeeded when coupled with formal deterministic verifiers — such as theorem provers (AlphaProof and AlphaGeometry 2), evolutionary code search (FunSearch), and biomolecular modeling (AlphaFold 3). Drawing on independent audits published between 2024 and 2026, the talk then examined the limits of unrestrained autonomy in open science, highlighting the **Experimental Friction Factor** in safety-critical domains such as nuclear reactor physics, radiopharmacy, and radiation protection, alongside the *Research Taste Gap* and the risks of cognitive surrender.
+
+## A Practical Guide for the Next Generation of Researchers
+
+In the closing section, Prof. Menezes outlined ethical and methodological guidelines aligned with international editorial policies (COPE, ICMJE, and Nature Portfolio) and shared a **pocket practical checklist** summarized in three criteria of scientific maturity before any report submission or defense: **Traceability** (full computational reproducibility of results), **Causality** (command of the underlying physical or biological mechanism without opaque jargon), and **Sovereignty** (the ability to defend the methodology independently).
+
+> *"Do not let AI think for you. Use AI to test the soundness and depth of your own thinking. True science begins where the machine's ready-made answer ends."*  
+> — Prof. Dr. Mário Olímpio de Menezes, closing remarks.
+
+::: {.callout-note appearance="simple"}
+### Lecture Slides & Official Coverage
+- **Full slide deck (PDF, in Portuguese):** [Download — *IA e Soberania Intelectual* (`palestra_pibic_ipen_2026.pdf`)](palestra_pibic_ipen_2026.pdf)
+- **Official IPEN news coverage (in Portuguese):** [IPEN é a sede do seminário nacional de iniciação científica da CNEN](https://www.gov.br/ipen/pt-br/assuntos/mais-noticias/ipen-e-a-sede-do-seminario-nacional-de-iniciacao-cientifica-da-cnen)
+:::

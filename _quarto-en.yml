@@ -10,6 +10,7 @@ project:
     - software.en.qmd
     - join.en.qmd
     - tutoriais
+    - noticias
     - services.en.qmd
     - datalake.en.qmd
   resources:
@@ -43,6 +44,8 @@ website:
             text: Softwares & Scripts
           - href: datalake.en.qmd
             text: Data Lake & Dashboards
+      - href: noticias/index.en.qmd
+        text: News
       - href: join.en.qmd
         text: Opportunities
     right:
