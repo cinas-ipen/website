@@ -2,6 +2,16 @@
 title: "Advanced Computing applied to Radiation Sciences"
 subtitle: "CINAS Research Group - IPEN/CNEN"
 page-layout: full
+listing:
+  - id: latest-news
+    contents: "noticias/posts/*/index.en.qmd"
+    sort: "date desc"
+    type: default
+    max-items: 3
+    fields: [image, date, title, description]
+    categories: false
+    sort-ui: false
+    filter-ui: false
 ---
 
 ::: {.grid .align-items-center}
@@ -70,6 +80,19 @@ Highlight: LLMs for reactors and Physics-Informed ML line for neutron tomography
 
 :::
 
+:::
+
+<div style="margin-top: 4rem; margin-bottom: 1.5rem;">
+
+## Latest News
+
+</div>
+
+:::{#latest-news}
+:::
+
+::: {.text-end .mb-4}
+[View all news →](noticias/index.en.qmd){.btn .btn-outline-primary .btn-sm role="button"}
 :::
 
 ::: {.text-center .mt-5 .p-5 .bg-light .rounded}

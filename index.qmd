@@ -2,6 +2,16 @@
 title: "Computação Avançada aplicada às Ciências das Radiações"
 subtitle: "Grupo de Pesquisa CINAS - IPEN/CNEN"
 page-layout: full
+listing:
+  - id: latest-news
+    contents: "noticias/posts/*/index.qmd"
+    sort: "date desc"
+    type: default
+    max-items: 3
+    fields: [image, date, title, description]
+    categories: false
+    sort-ui: false
+    filter-ui: false
 ---
 
 ::: {.grid .align-items-center}
@@ -80,6 +90,19 @@ Destaque: LLMs para reatores e linha de Physics-Informed ML para nêutrons em im
 
 :::
 
+:::
+
+<div style="margin-top: 4rem; margin-bottom: 1.5rem;">
+
+## Últimas Notícias
+
+</div>
+
+:::{#latest-news}
+:::
+
+::: {.text-end .mb-4}
+[Ver todas as notícias →](noticias/index.qmd){.btn .btn-outline-primary .btn-sm role="button"}
 :::
 
 ::: {.text-center .mt-5 .p-5 .bg-light .rounded}
