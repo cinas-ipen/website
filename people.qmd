@@ -8,7 +8,7 @@ listing:
     grid-columns: 3
     image-height: 150px
     contents:
-      - title: "Mário O. de Menezes"
+      - title: "Mário Olímpio de Menezes"
         subtitle: "Líder do Grupo | Pesquisador IPEN/CNEN"
         image: "images/mario_375x375.jpg"
         path: "https://lattes.cnpq.br/4882949829423994"
@@ -43,15 +43,15 @@ listing:
     grid-columns: 3
     image-height: 150px
     contents:
-      - title: "Márcio"
+      - title: "Márcio de Aguiar dos Santos"
         description: "Explicabilidade em Algoritmos de Segmentação de Imagens Médicas"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/8929076266229884"
-      - title: "Luíza"
+      - title: "Luíza Manso"
         description: "Segmentação das paredes da bexiga para tratamento de medicina nuclear"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/9322627996455700"
-      - title: "Gabriel"
+      - title: "Gabriel Caldana Guimarães"
         description: "Automatização de Análise de Simuladores de Mamografia via Machine Learning"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/2295414729717352"
@@ -70,19 +70,19 @@ listing:
     grid-columns: 3
     image-height: 150px
     contents:
-      - title: "Jardson"
+      - title: "Jardson Oliveira Peixinho"
         description: "Tomografia de Dupla Energia"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/0593907936651373"
-      - title: "Lílian"
+      - title: "Lílian Polidório Caires"
         description: "Biossegurança radiológica na prática odontológica clínica"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/8418302995136117"
-      - title: "Guilherme"
+      - title: "Guilherme Ananias Cremasco"
         description: "Aplicação de Redes Neurais em Planejamento de Radioterapia com VMAT"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/7336440520430054"
-      - title: "Juciene"
+      - title: "Juciene dos Santos Batista"
         description: "Desempenho das Tecnologias de Medicina Nuclear no Estado de São Paulo"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/2557618507065599"
