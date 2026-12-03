@@ -86,6 +86,14 @@ listing:
         description: "Desempenho das Tecnologias de Medicina Nuclear no Estado de São Paulo"
         image: "images/person-cinas-avatar.jpg"
         path: "https://lattes.cnpq.br/2557618507065599"
+      - title: "Luan Forstman Pantolfi"
+        description: "Protocolo de apoio à interpretação quantitativa de exames PET-CT oncológicos baseado em parâmetros de SUV"
+        image: "images/person-cinas-avatar.jpg"
+        path: "https://lattes.cnpq.br/7596808019296749"
+      - title: "Leandro dos Santos Baptista"
+        description: "Implementação e Validação de Protocolo de Irradiação de Corpo Inteiro (TBI) com Técnica VMAT: Estudo Dosimétrico"
+        image: "images/person-cinas-avatar.jpg"
+        path: "https://lattes.cnpq.br/6863028831657890"
 
   - id: iniciacao
     type: grid
