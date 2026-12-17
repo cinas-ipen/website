@@ -24,10 +24,10 @@ A plataforma adota a **Arquitetura Medallion** (Bronze, Silver e Gold), harmoniz
 ### {{< fa chart-line >}} Painel Integrado
 Acompanhe os indicadores, fontes e volumes de dados do ecossistema em 11 eixos analíticos integrados (incluindo linhagem de dados e governança ponta a ponta).
 
-<a href="dashboards/dashboard_cinas_datasus.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg mt-3 shadow-sm w-100">
-  {{< fa up-right-from-square >}} Visualizar em Tela Cheia
+<a href="dashboards/index.html" class="btn btn-primary btn-lg mt-3 shadow-sm w-100">
+  {{< fa expand >}} Abrir Painel Completo
 </a>
-<span class="text-muted small d-block mt-2">{{< fa arrow-up-right-from-square >}} Abre em uma nova aba do navegador</span>
+<span class="text-muted small d-block mt-2">{{< fa arrow-right >}} Abre o painel completo nesta janela</span>
 :::
 :::
 
@@ -220,30 +220,8 @@ Auditoria ACID via DuckDB (`manifesto.duckdb`), catálogo formal de linhagem em 
 
 :::
 
----
-
-## Painel Integrado de Monitoramento & Métricas {.mb-3}
-
-::: {.d-flex .justify-content-between .align-items-center .flex-wrap .gap-2 .mb-3}
-<div>
-  <span>Acompanhe abaixo o painel interativo de governança ou visualize em tela cheia:</span>
-  <span class="text-muted small d-block mt-1">{{< fa info-circle >}} O botão abaixo abre o painel completo em uma nova aba do navegador.</span>
-</div>
-<a href="dashboards/dashboard_cinas_datasus.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
-  {{< fa up-right-from-square >}} Visualizar em Tela Cheia (Nova Aba)
-</a>
-:::
-
-::: {.card .shadow .border .rounded-4 .overflow-hidden .mb-4}
-<iframe src="dashboards/dashboard_cinas_datasus.html" title="Data Lake CINAS - Dashboard de Monitoramento" width="100%" height="900" style="border: 0; display: block; min-height: 850px;" allowfullscreen></iframe>
-:::
-
-::: {.callout-note appearance="simple"}
-**Nota de Visualização:** Caso o visualizador acima apareça bloqueado pelo seu navegador devido a restrições de segurança ou bloqueadores de conteúdo, utilize o botão **"Visualizar em Tela Cheia"** para abrir o relatório em uma nova aba.
-:::
-
 ::: {.callout-tip appearance="simple"}
-**Atualização Contínua:** Os dados deste painel são processados automaticamente a partir dos repositórios de governança e espelhamento do CINAS, refletindo as métricas consolidadas dos pipelines de dados em tempo real.
+**Atualização Contínua:** Os dados do painel interativo são processados automaticamente a partir dos repositórios de governança e espelhamento do CINAS, refletindo as métricas consolidadas dos pipelines de dados em tempo real.
 :::
 
 :::

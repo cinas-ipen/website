@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Pesquisa Clínica, Inovação &amp; Compras – Data Lake</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b3fc5994b94c9e0fb6e4210487198430.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d6b197428ad7f324efe281e92408ec1b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b3fc5994b94c9e0fb6e4210487198430.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-dashboard/quarto-dashboard.js"></script>
+<script src="site_libs/quarto-dashboard/stickythead.js"></script>
+
+
+
+<script src="site_libs/quarto-dashboard/web-components.js" type="module"></script>
+<script src="site_libs/quarto-dashboard/components.js"></script>
+
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<script src="site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="site_libs/react-18.2.0/react.min.js"></script>
+<script src="site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="site_libs/reactwidget-2.0.0/react-tools.js"></script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="site_libs/reactable-binding-0.4.5/reactable.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="quarto-dashboard nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/logo_CINAS_e_IPEN_160x83.png" alt="Logo CINAS e IPEN" class="navbar-logo light-content">
+    <img src="./images/logo_CINAS_e_IPEN_160x83.png" alt="Logo CINAS e IPEN" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Data Lake</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Panorama</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-saúde-pública" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Saúde Pública</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-saúde-pública">    
+        <li>
+    <a class="dropdown-item" href="./datasus.html">
+ <span class="dropdown-text">DATASUS (SIH, SIA, SINAN, SIM, CNES)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./oncologia.html">
+ <span class="dropdown-text">Oncologia (FOSP &amp; POBR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regulacao.html">
+ <span class="dropdown-text">Medicamentos &amp; SUS (ANVISA, CMED, CONITEC)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ans.html">
+ <span class="dropdown-text">Saúde Suplementar (ANS)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-clima--social" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Clima &amp; Social</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-clima--social">    
+        <li>
+    <a class="dropdown-item" href="./demografia.html">
+ <span class="dropdown-text">Demografia &amp; Inquéritos (IBGE, PNS, Vigitel)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./clima.html">
+ <span class="dropdown-text">Clima &amp; Meio Ambiente (INMET, INPE, CETESB)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ipea.html">
+ <span class="dropdown-text">Vulnerabilidade &amp; IDHM (IPEA)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="./pesquisa.html" aria-current="page"> 
+<span class="menu-text">Pesquisa</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./governanca.html"> 
+<span class="menu-text">Governança</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../datalake.html"> 
+<span class="menu-text">← Voltar ao Site</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://git.cinas.ipen.br"> <i class="bi bi-gitlab" role="img" aria-label="GitLab CINAS">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/company/cinasgroup"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn CINAS">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+<header id="quarto-dashboard-header">
+<nav class="navbar navbar-expand-md slim" data-bs-theme="dark">
+  <div class="navbar-container container-fluid">
+    <button class="navbar-toggler hidden" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-collapse" aria-controls="dashboard-collapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>    
+
+
+    <div class="navbar-brand-container">
+
+
+      <div class="navbar-title">
+        <div class="navbar-title-text"><a href="#">Pesquisa Clínica, Inovação &amp; Compras</a></div>
+        
+        
+      </div>
+    </div>
+</div>
+</nav>
+</header></header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar quarto-dashboard-content bslib-gap-spacing html-fill-container dashboard-scrolling" tabindex="-1" role="main">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+
+<div class="bslib-grid-item html-fill-item bslib-grid" data-layout="flow" style="display: grid; grid-template-rows: 115px minmax(3em, 1fr) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-primary html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-globe-americas"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">ClinicalTrials.gov (Brasil)</div><div class="cinas-kpi-value html-fill-item html-fill-container">5.000</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-info html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-flask"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">ReBEC (Fiocruz / OMS)</div><div class="cinas-kpi-value html-fill-item html-fill-container">2.020</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-secondary html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-cpu"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">Equipamentos Biomédicos</div><div class="cinas-kpi-value html-fill-item html-fill-container">2.200</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-success html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-cart-check-fill"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">Contratos de Saúde (PNCP)</div><div class="cinas-kpi-value html-fill-item html-fill-container">100</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-title="Ensaios Clínicos Ativos no Brasil (ClinicalTrials.gov API v2)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Ensaios Clínicos Ativos no Brasil (ClinicalTrials.gov API v2)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-feacecc05ebc4a459a20" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-feacecc05ebc4a459a20">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"NCT_ID":["NCT06513494","NCT06008197","NCT00968708","NCT04360720","NCT06383390","NCT06033950","NCT05629962","NCT02928224","NCT03071692","NCT01897532","NCT00448591","NCT06935370","NCT01280656","NCT01042769","NCT00661102","NCT01179048","NCT01620398","NCT01327846","NCT01113372","NCT00496769","NCT03887520","NCT05952557","NCT01000727","NCT02213263","NCT04036409","NCT02305160","NCT06492616","NCT04023552","NCT03748641","NCT02648347","NCT03378466","NCT01975389","NCT04372589","NCT07044336","NCT05556512","NCT02312258","NCT05197049","NCT00699998","NCT03729245","NCT04901676","NCT04509674","NCT06758401","NCT02298088","NCT00718315","NCT07128199","NCT00560404","NCT03955913","NCT03127631","NCT03562637","NCT00123916","NCT02540993","NCT04209543","NCT05165979","NCT05952024","NCT00989066","NCT07567001","NCT01460472","NCT03466411","NCT02603432","NCT05558098","NCT01776424","NCT00403767","NCT01093482","NCT05242471","NCT06118281","NCT00633893","NCT04901689","NCT07206472","NCT01877915","NCT05636176","NCT02268045","NCT05343936","NCT04001504","NCT02065791","NCT00754572","NCT00694382","NCT00781391","NCT04072835","NCT04591210","NCT02200614","NCT04988295","NCT05021835","NCT01193244","NCT07222566","NCT05633654","NCT03872401","NCT03395197","NCT01722942","NCT06343545","NCT05624450","NCT07753993","NCT00300885","NCT06091865","NCT01249352","NCT03088540","NCT02504216","NCT02174627","NCT03036124","NCT06152575","NCT04676646","NCT00643201","NCT05608291","NCT03368313","NCT00391872","NCT07012395","NCT01605981","NCT07207811","NCT06564142","NCT05000697","NCT06412523","NCT01705977","NCT06724315","NCT07797335","NCT01583218","NCT02003924","NCT02118584","NCT06679140","NCT06899126","NCT05686070","NCT05794906","NCT04100018","NCT00080340","NCT00094653","NCT00412776","NCT04469114","NCT02394028","NCT07221734","NCT00799903","NCT00094302","NCT05572515","NCT04892173","NCT04456595","NCT06890598","NCT02798471","NCT04538664","NCT04857619","NCT03358875","NCT04487080","NCT05184504","NCT04751487","NCT06979336","NCT02364999","NCT04540692","NCT01632241","NCT05199662","NCT01887912","NCT06307652","NCT06629779","NCT05755386","NCT05950945"],"TITULO":["Active Health Education to Increase HPV Vaccine Coverage in Youth: A Stepped-wedge, Cluster, and Randomized Trial","A Study to Determine the Efficacy and Safety of Finerenone on Morbidity and Mortality Among Hospitalized Heart Failure Patients","Cardiovascular Outcomes Study of Alogliptin in Patients With Type 2 Diabetes and Acute Coronary Syndrome","Percutaneous Coronary Intervention Followed by Antiplatelet Monotherapy in the Setting of Acute Coronary Syndromes","The Effect of Retatrutide Once Weekly on Cardiovascular Outcomes and Kidney Outcomes in Adults Living With Obesity (TRIUMPH-Outcomes)","A Study to Evaluate Finerenone on Clinical Efficacy and Safety in Patients With Heart Failure Who Are Intolerant or Not Eligible for Treatment With Steroidal Mineralocorticoid Receptor Antagonists","SUNRISE-3: Efficacy and Safety of Bemnifosbuvir in High-Risk Outpatients With COVID-19","Study of Encorafenib + Cetuximab Plus or Minus Binimetinib vs. Irinotecan/Cetuximab or Infusional 5-Fluorouracil (5-FU)/Folinic Acid (FA)/Irinotecan (FOLFIRI)/Cetuximab With a Safety Lead-in of Encorafenib + Binimetinib + Cetuximab in Patients With BRAF V600E-mutant Metastatic Colorectal Cancer","Pemafibrate to Reduce Cardiovascular OutcoMes by Reducing Triglycerides IN patiENts With diabeTes (PROMINENT)","Cardiovascular and Renal Microvascular Outcome Study With Linagliptin in Patients With Type 2 Diabetes Mellitus (CARMELINA)","A Study of Avastin (Bevacizumab) Plus Taxane-Based Therapy in Patients With Locally Recurrent or Metastatic Breast Cancer.","A Study to Test Whether Vicadrostat (BI 690517) in Combination With Empagliflozin Helps People With Heart Failure and a Weak Pumping Function of the Left Side of the Heart","A Retrospective Study to Assess the Impact of the Use of Interferon in Patients With Chronic Hepatitis C (DECISION)","A Study With Aleglitazar in Patients With a Recent Acute Coronary Syndrome and Type 2 Diabetes Mellitus","A Study of Prophylactic Treatment for Hand-Foot Syndrome in Patients Treated With Oral Xeloda (Capecitabine).","Liraglutide Effect and Action in Diabetes: Evaluation of Cardiovascular Outcome Results","Brazilian Cardioprotective Nutritional Program Trial","Cardiovascular Risk Reduction Study (Reduction in Recurrent Major CV Disease Events)","Optimized Duration of Clopidogrel Therapy Following Treatment With the Endeavor - Optimize Trial","A Phase III Study of Apixaban in Patients With Atrial Fibrillation","Lipoprotein(a) in Patients With Cardiovascular Disease (CVD)","An Adjuvant Endocrine-based Therapy Study of Camizestrant (AZD9833) in ER+/HER2- Early Breast Cancer (CAMBRIA-2)","The Stabilization Of pLaques usIng Darapladib-Thrombolysis In Myocardial Infarction 52 Trial","A Study Of PF-05280586 (Rituximab-Pfizer) Or MabThera® (Rituximab-EU) For The First-Line Treatment Of Patients With CD20-Positive, Low Tumor Burden, Follicular Lymphoma (REFLECTIONS B328-06)","Optimal Blood Pressure for the prevenTIon of Major vAscuLar Events in Stroke Patients","A Multicenter, Randomized, Open Label Trial of a New Animal Extracted Surfactant to Treat RDS in Preterm Infants","A Study of Elacestrant Versus Standard Endocrine Therapy in Women and Men With ER+,HER2-, Early Breast Cancer With High Risk of Recurrence","Assessing the Impact of Lipoprotein (a) Lowering With Pelacarsen (TQJ230) on Major Cardiovascular Events in Patients With CVD","A Study of Niraparib in Combination With Abiraterone Acetate and Prednisone Versus Abiraterone Acetate and Prednisone for Treatment of Participants With Metastatic Prostate Cancer","Study to Evaluate Vadadustat for the Correction of Anemia in Participants With Non-dialysis-dependent Chronic Kidney Disease","Heparin Anticoagulation in Septic Shock","The Evaluation of Bococizumab (PF-04950615; RN316) in Reducing the Occurrence of Major Cardiovascular Events in High Risk Subjects","Antithrombotic Therapy to Ameliorate Complications of COVID-19 (ATTACC)","Puxitatug Samrotecan (AZD8205) Monotherapy vs Chemotherapy in B7-H4-selected Endometrial Cancer (Bluestar-Endometrial01)","A Study of Tirzepatide (LY3298176) on the Reduction on Morbidity and Mortality in Adults With Obesity","A Study of Oral Ixazomib Maintenance Therapy in Participants With Newly Diagnosed Multiple Myeloma (NDMM) Not Treated With Stem Cell Transplantation (SCT)","A Study of Guselkumab Subcutaneous Therapy in Participants With Moderately to Severely Active Crohn's Disease","A Comparison of Prasugrel and Clopidogrel in Acute Coronary Syndrome Subjects","A Study of Bempegaldesleukin (NKTR-214: BEMPEG) in Combination With Nivolumab Compared With the Investigator's Choice of a Tyrosine Kinase Inhibitor (TKI) Therapy (Either Sunitinib or Cabozantinib Monotherapy) for Advanced Metastatic Renal Cell Carcinoma (RCC)","Leronlimab in Moderately Ill Patients With COVID-19 Pneumonia","EMPACT-MI: A Study to Test Whether Empagliflozin Can Lower the Risk of Heart Failure and Death in People Who Had a Heart Attack (Myocardial Infarction)","This is a Study to Learn About How the Combination of the Study Medicines Sigvotatug Vedotin Plus Pembrolizumab Works in People With Non-small Cell Lung Cancer With High Levels of PD-L1.","Ticagrelor in Patients With ST Elevation Myocardial Infarction Treated With Pharmacological Thrombolysis","A Study of Verutex (Fusidic Acid), Eritex (Erythromycin) and Fisiogel in the Management of Tarceva-Associated Rash.","A Study to Assess Zipalertinib Versus Placebo in Participants With Early Stage NSCLC With Uncommon EGFR Mutations, Following Complete Tumor Resection","A Study of Subcutaneous Mircera for the Maintenance Treatment of Dialysis Patients With Chronic Renal Anemia.","A Study to Identify Participants With Urothelial Cancer and Fibroblast Growth Factor Receptor Gene Aberrations","A Study for Cardiovascular and Lifestyle Risk Factors in Prostate Cancer Patients","Study of Adagloxad Simolenin (OBI-822)/OBI-821 in the Adjuvant Treatment of Patients With Globo H Positive TNBC","BENEFIT: Evaluation of the Use of Antiparasital Drug (Benznidazole) in the Treatment of Chronic Chagas' Disease","Efficacy and Safety of Finerenone in Subjects With Type 2 Diabetes Mellitus and Diabetic Kidney Disease","Estetrol for the Treatment of Moderate to Severe Vasomotor Symptoms in Postmenopausal Women (E4Comfort Study I)","Cohort Study for the Assessment of Long-term Impact of COVID-19 Among Moderate and Severe COVID-19 Patients in Brazil","Study of Acalabrutinib and Rituximab in Untreated Elderly and/or Frail Patients With DLBCL","Brazil Xience V Everolimus-Eluting Coronary Stent System \"Real-World\" Outcomes Registry","A Research Study to Look at How Well NNC0487-0111 Works Compared to Placebo in People With Heart Failure and Obesity","Immunotherapy With Racotumomab in Advanced Lung Cancer","A Study of the Efficacy and Safety of Guselkumab in Participants With Moderately to Severely Active Crohn's Disease","A Study Of Avelumab In Patients With Locally Advanced Or Metastatic Urothelial Cancer (JAVELIN Bladder 100)","Dapagliflozin in Patients With Critical Illness","Rivaroxaban for the Prevention of Major Cardiovascular Events in Coronary or Peripheral Artery Disease","An Efficacy and Safety Study of Rivaroxaban With Warfarin for the Prevention of Stroke and Non-Central Nervous System Systemic Embolism in Patients With Non-Valvular Atrial Fibrillation","Third International Study on Mechanical Ventilation","A Study of Combination Therapy With Guselkumab and Golimumab in Participants With Moderately to Severely Active Crohn's Disease","ARTEMIS - A Research Study to Look at How Ziltivekimab Works Compared to Placebo in People With a Heart Attack","Efficacy and Safety Study of Apixaban for Extended Treatment of Deep Vein Thrombosis or Pulmonary Embolism","Leronlimab in Patients With Coronavirus Disease 2019 (COVID-19) With Need for Mechanical Ventilation or Extracorporeal Membrane Oxygenation","A Study of Bempedoic Acid or Its Single-pill Combination Therapy With Ezetimibe in Patients With Primary Hypercholesterolaemia or Mixed Dyslipidaemia","A Study to Assess the Effectiveness and Safety of Rivaroxaban in Reducing the Risk of Death, Myocardial Infarction or Stroke in Participants With Heart Failure and Coronary Artery Disease Following an Episode of Decompensated Heart Failure","A Research Study to Look at How Ziltivekimab Works Compared to Placebo in People With Heart Failure and Inflammation","Study of RTXM83 Plus CHOP Chemotherapy Versus a Rituximab Plus CHOP Therapy in Patients With Non Hodgkin's Lymphoma","Evaluation of an Active Surveillance Protocol for Prostate Cancer in the Brazilian Population","Vaccination Against Influenza to Prevent Cardiovascular Events After Acute Coronary Syndromes","Evaluation of the Effects of Canagliflozin on Renal and Cardiovascular Outcomes in Participants With Diabetic Nephropathy","A Study to Assess the Effect of Tocilizumab Plus Methotrexate on Safety and Signs and Symptoms in Patients With Moderate to Severe Active Rheumatoid Arthritis","Evaluation of AVE5026 in the Prevention of Venous Thromboembolism in Cancer Patients Undergoing Chemotherapy","Global Study to Assess the Safety and Effectiveness of Edoxaban (DU-176b) vs Standard Practice of Dosing With Warfarin in Patients With Atrial Fibrillation","Safety Study of Etripamil Nasal Spray for Patients With Paroxysmal Supraventricular Tachycardia. NODE-303","The COVID-RASi Trial (COVID-19)","Efficacy and Safety Study of Darolutamide (ODM-201) in Men With High-risk Non-metastatic Castration-resistant Prostate Cancer","A Study of Amivantamab and Lazertinib in Combination With Platinum-Based Chemotherapy Compared With Platinum-Based Chemotherapy in Patients With Epidermal Growth Factor Receptor (EGFR)-Mutated Locally Advanced or Metastatic Non- Small Cell Lung Cancer After Osimertinib Failure","ZEUS - A Research Study to Look at How Ziltivekimab Works Compared to Placebo in People With Cardiovascular Disease, Chronic Kidney Disease and Inflammation","Study Comparing Orteronel Plus Prednisone in Participants With Chemotherapy-Naive Metastatic Castration-Resistant Prostate Cancer","Symbiotic-Lung-01 : A Study to Learn About the Study Medicine Called PF-08634404 in Combination With Chemotherapy in Adult Participants With Locally Advanced or Metastatic Non-Small Cell Lung Cancer","Study of Sacituzumab Govitecan-hziy and Pembrolizumab Versus Treatment of Physician's Choice in Patients With Triple Negative Breast Cancer Who Have Residual Invasive Disease After Surgery and Neoadjuvant Therapy (ASCENT-05/AFT-65 OptimICE-RD/GBG 119/NSABP B-63)","Effect of Evolocumab in Patients at High Cardiovascular Risk Without Prior Myocardial Infarction or Stroke","Talazoparib + Enzalutamide vs. Enzalutamide Monotherapy in mCRPC","Amiodarone Against ICD Therapy in Chagas Cardiomyopathy for Primary Prevention of Death","The Tele-Rehab MV Cluster Stepped-Wedge Randomized Clinical Trial","Efficacy and Safety of Tozorakimab in Patients Hospitalised for Viral Lung Infection Requiring Supplemental Oxygen","A Study to Investigate Outcomes With Elecoglipron Compared With Placebo in Adult Participants With Chronic Kidney Disease.","A Randomized Controlled Trial Comparing Safety and Efficacy of Carboplatin and Paclitaxel Plus or Minus Sorafenib (BAY 43-9006) in Chemonaive Patients With Stage IIIB-IV Non-Small Cell Lung Cancer (NSCLC)","A Study to Compare How Well Odronextamab Combined With Chemotherapy Works and How Safe it is Against Rituximab Combined With Chemotherapy, in Adult Patients With Previously Untreated Diffuse Large B-cell Lymphoma","A Study of Chemoradiation Associated with Nimotuzumab As the Treatment of Locally Advanced Esophageal Cancer","Study of REGN 2810 Compared to Platinum-Based Chemotherapies in Participants With Metastatic Non-Small Cell Lung Cancer (NSCLC)","Efficacy and Safety of Rivaroxaban in Reducing the Risk of Major Thrombotic Vascular Events in Subjects With Symptomatic Peripheral Artery Disease Undergoing Peripheral Revascularization Procedures of the Lower Extremities","Safety and Efficacy Study of Roxadustat to Treat Anemia in Patients With Chronic Kidney Disease (CKD), Not on Dialysis","Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure","MagnetisMM-32: A Study to Learn About the Study Medicine Called Elranatamab in People With Multiple Myeloma (MM) That Has Come Back After Taking Other Treatments (Including Prior Treatment With an Anti-CD38 Antibody and Lenalidomide)","Study to Assess Efficacy and Safety of SZC for the Management of High Potassium in Patients With Symptomatic HFrEF Receiving Spironolactone","Efficacy and Safety Study of Apixaban for the Treatment of Deep Vein Thrombosis or Pulmonary Embolism","A Trial to See if the Combination of Fianlimab With Cemiplimab Works Better Than Pembrolizumab for Preventing or Delaying Melanoma From Coming Back After it Has Been Removed With Surgery","Non-elastic Compression Garment Therapy Versus Control for Deep Vein Thrombosis","A Comparison of Ticagrelor (AZD6140) and Clopidogrel in Patients With Acute Coronary Syndrome","A Study of Long-acting Antibodies Alone and in Combinations for Moderate to Severe Ulcerative Colitis","Trial Evaluating Nilotinib as Treatment for Newly Diagnosed CML Patients in Accelerated Phase.","CLEOPATTRA: A Research Study to Look at the Effects of Treatment With a Medicine Called Coramitug (NNC6019-0001) in People With Heart Failure Due to Transthyretin Amyloid (ATTR) Amyloidosis","Evaluation of Efficacy of Povetacicept in Adults With Immunoglobulin A Nephropathy (IgAN)","Chemoradiation and Consolidation Chemotherapy With or Without Oxaliplatin for Distal Rectal Cancer and Watch and Wait","Device-related Central Nervous System Infections in Adult Intensive Care Units in Brazil","Belimumab Assessment of Safety in SLE","Prospective and Multicentric Cohort Study of Severe and Very Severe Chronic Obstructive Pulmonary Disease (COPD) in Brazil (SCOPe).","AMBITION 7: A Research Study Investigating How Well Zenagamtide Lowers Blood Sugar and Body Weight Compared to Insulin Glargine in People With Type 2 Diabetes and Increased Risk of Diseases That Affect the Heart and Blood Vessels Treated With 1-3 Other Diabetes Medications","Acute Medically Ill VTE Prevention With Extended Duration Betrixaban Study (The APEX Study)","Safety and Efficacy Study of Enzalutamide in Patients With Nonmetastatic Castration-Resistant Prostate Cancer","Study for Participants With Ulcerative Colitis Previously Enrolled in Etrolizumab Phase II/III Studies","A Study to Learn About a Study Medicine Called Ibuzatrelvir in Adult and Adolescent Patients With COVID-19 Who Are Not Hospitalized But Are at Risk For Severe Disease","Study of Trastuzumab Deruxtecan, Pembrolizumab, and Platinum-based Chemotherapy in First-line HER2 Overexpressing Non-small Cell Lung Cancer","A Study to Test Asundexian for Preventing a Stroke Caused by a Clot in Participants After an Acute Ischemic Stroke or After a High-risk Transient Ischemic Attack, a So-called Mini Stroke","A Study to Compare Darolutamide Given With Androgen Deprivation Therapy (ADT) and Placebo Given With ADT in Men With Hormone Sensitive Prostate Cancer and Raise of Prostate Specific Antigen (PSA) Levels After Local Therapies","A Study of Nivolumab or Placebo in Combination With Docetaxel in Men With Advanced Castration-resistant Prostate Cancer","Study of TLK286 (Telcyta) vs. Gefitinib in Locally Advanced or Metastatic Non-Small Cell Lung Cancer","MDX-010 Antibody, MDX-1379 Melanoma Vaccine, or MDX-010/MDX-1379 Combination Treatment for Patients With Unresectable or Metastatic Melanoma","Study of Proxinium Plus Best Supportive Care Versus Best Supportive Care for Patients With Advanced Head and Neck Cancer","Tofacitinib in Hospitalized Patients With COVID-19 Pneumonia","A Study to Assess Whether Etrolizumab is a Safe and Efficacious Treatment for Participants With Moderately to Severely Active Crohn's Disease","Study to Compare Pharmacokinetics, Efficacy, Safety, and Immunogenicity of MB11 Versus EU-/US-Opdivo® in Subjects With Previously Untreated Advanced [Unresectable or Metastatic] Melanoma","The Stabilization of Atherosclerotic Plaque by Initiation of Darapladib Therapy Trial","Aldosterone Antagonist Therapy for Adults With Heart Failure and Preserved Systolic Function","A Study Comparing Teclistamab Monotherapy Versus Pomalidomide, Bortezomib, Dexamethasone (PVd) or Carfilzomib, Dexamethasone (Kd) in Participants With Relapsed or Refractory Multiple Myeloma","JNJ-90301900 (NBTXR3) Activated by Radiotherapy With or Without Cetuximab in LA-HNSCC","Clinical Trial of Efficacy and Safety of Sinovac's Adsorbed COVID-19 (Inactivated) Vaccine in Healthcare Professionals","Study of Olomorasib (LY3537982) in Combination With Standard of Care in Participants With Resected or Unresectable KRAS G12C-mutant Non-Small Cell Lung Cancer","Hokusai Study in Pediatric Patients With Confirmed Venous Thromboembolism (VTE)","A Study of Combination Amivantamab and Carboplatin-Pemetrexed Therapy, Compared With Carboplatin-Pemetrexed, in Participants With Advanced or Metastatic Non-Small Cell Lung Cancer Characterized by Epidermal Growth Factor Receptor (EGFR) Exon 20 Insertions","Study to Describe the Real-world Treatment Patterns and Associated Outcomes in Patients With HER2-positive Unresectable or Metastatic Breast Cancer","Comparison of Efficacy and Safety of Tislelizumab (BGB-A317) Versus Docetaxel as Treatment in the Second- or Third-line Setting in Participants With Non-Small Cell Lung Cancer (NSCLC)","A Study of Amivantamab and Lazertinib Combination Therapy Versus Osimertinib in Locally Advanced or Metastatic Non-Small Cell Lung Cancer","Clinical-pathological Characterization and Outcomes of Renal Cell Carcinoma in Latin American","Study to Assess the Efficacy, Safety, and Tolerability of SAR440340/REGN3500/Itepekimab in Chronic Obstructive Pulmonary Disease (COPD)","A Study to Evaluate the Efficacy, Safety, and Pharmacokinetics (PK) of RO7837195 in Participants With Moderately to Severely Active Ulcerative Colitis (UC)","A Comparative Study Of PF-06439535 Plus Paclitaxel-Carboplatin And Bevacizumab Plus Paclitaxel-Carboplatin Patients With Advanced Non-Squamous NSCLC","Evaluation of Sequencing of Anthracyclines and Taxanes for Locally Advanced HER2-negative Breast Cancer","Efficacy and Safety of Belimumab in Black Race Patients With Systemic Lupus Erythematosus (SLE)","Randomization to Extend Stroke Intravenous ThromboLysis In Evolving Non-Large Vessel Occlusion With TNK (RESILIENT","Study of a Candidate Clostridium Difficile Toxoid Vaccine in Subjects at Risk for C. Difficile Infection","Study to Evaluate the Effect of Balcinrenone/Dapagliflozin in Patients With Heart Failure and Impaired Kidney Function","A Study to Learn How PF-06821497 (Mevrometostat) Works in Men With Metastatic Castration-resistant Prostate Cancer.","Study of Efficacy and Safety of Iptacopan in Participants With IC-MPGN","Trastuzumab Deruxtecan (T-DXd) in Patients Who Have Hormone Receptor-negative and Hormone Receptor-positive HER2-low or HER2 IHC 0 Metastatic Breast Cancer"],"STATUS":["RECRUITING","RECRUITING","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","RECRUITING","COMPLETED","COMPLETED","TERMINATED","COMPLETED","COMPLETED","RECRUITING","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","TERMINATED","TERMINATED","COMPLETED","RECRUITING","ACTIVE_NOT_RECRUITING","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","TERMINATED","SUSPENDED","COMPLETED","RECRUITING","COMPLETED","COMPLETED","RECRUITING","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","COMPLETED","UNKNOWN","RECRUITING","COMPLETED","RECRUITING","UNKNOWN","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","ACTIVE_NOT_RECRUITING","COMPLETED","SUSPENDED","RECRUITING","COMPLETED","TERMINATED","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","RECRUITING","RECRUITING","COMPLETED","ACTIVE_NOT_RECRUITING","UNKNOWN","COMPLETED","RECRUITING","RECRUITING","TERMINATED","RECRUITING","COMPLETED","COMPLETED","COMPLETED","COMPLETED","COMPLETED","RECRUITING","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","UNKNOWN","COMPLETED","RECRUITING","WITHDRAWN","RECRUITING","ACTIVE_NOT_RECRUITING","RECRUITING","UNKNOWN","COMPLETED","RECRUITING","RECRUITING","COMPLETED","COMPLETED","TERMINATED","RECRUITING","RECRUITING","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","COMPLETED","TERMINATED","COMPLETED","COMPLETED","RECRUITING","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","RECRUITING","COMPLETED","RECRUITING","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","COMPLETED","RECRUITING","COMPLETED","ACTIVE_NOT_RECRUITING","COMPLETED","RECRUITING","TERMINATED","ACTIVE_NOT_RECRUITING","ACTIVE_NOT_RECRUITING","RECRUITING","RECRUITING"],"FASES":["NA","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE4","PHASE3","PHASE3","","PHASE3","PHASE3","PHASE3","NA","PHASE3","PHASE4","PHASE3","NA","PHASE3","PHASE3","PHASE3","NA","PHASE2, PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE2","PHASE3","PHASE2, PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","","NA","PHASE3","PHASE3","PHASE3","PHASE3","","PHASE2","","PHASE3","PHASE3","PHASE2, PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","","PHASE2","PHASE3","PHASE3","PHASE3","","PHASE3","PHASE3","PHASE3","","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","NA","NA","PHASE3","PHASE3","PHASE3","PHASE3","PHASE2, PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE4","PHASE3","PHASE3","NA","PHASE3","PHASE2","PHASE4","PHASE3","PHASE3","NA","","PHASE4","","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE2, PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","","PHASE3","PHASE3","","PHASE3","PHASE2","PHASE3","PHASE3","PHASE4","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3","PHASE3"],"PATROCINADOR_PRINCIPAL":["Hospital Israelita Albert Einstein","Colorado Prevention Center","Takeda","Hospital Israelita Albert Einstein","Eli Lilly and Company","Colorado Prevention Center","Atea Pharmaceuticals, Inc.","Pfizer","Kowa Research Institute, Inc.","Boehringer Ingelheim","Hoffmann-La Roche","Boehringer Ingelheim","Hoffmann-La Roche","Hoffmann-La Roche","Hoffmann-La Roche","Novo Nordisk A/S","Hospital do Coracao","Novartis Pharmaceuticals","Cardiovascular Research Center, Brazil","Bristol-Myers Squibb","Novartis Pharmaceuticals","AstraZeneca","GlaxoSmithKline","Pfizer","Hospital Israelita Albert Einstein","University of Sao Paulo","Stemline Therapeutics, Inc.","Novartis Pharmaceuticals","Janssen Research & Development, LLC","Akebia Therapeutics","University of Manitoba","Pfizer","University of Manitoba","AstraZeneca","Eli Lilly and Company","Takeda","Janssen Research & Development, LLC","Eli Lilly and Company","Nektar Therapeutics","Hospital Israelita Albert Einstein","Boehringer Ingelheim","Pfizer","Hospital do Coracao","Hoffmann-La Roche","Taiho Oncology, Inc.","Hoffmann-La Roche","Janssen Research & Development, LLC","McMaster University","OBI Pharma, Inc","Population Health Research Institute","Bayer","Estetra","Hospital Moinhos de Vento","AstraZeneca","Cardiovascular Research Center, Brazil","Novo Nordisk A/S","Recombio SL","Janssen Research & Development, LLC","Pfizer","Hospital Israelita Albert Einstein","Bayer","Johnson & Johnson Pharmaceutical Research & Development, L.L.C.","Hospital Universitario Getafe","Janssen Research & Development, LLC","Novo Nordisk A/S","Bristol-Myers Squibb","Hospital Israelita Albert Einstein","Daiichi Sankyo","Janssen Research & Development, LLC","Novo Nordisk A/S","mAbxience Research S.L.","Hospital Moinhos de Vento","Hospital Israelita Albert Einstein","Janssen Research & Development, LLC","Hoffmann-La Roche","Sanofi","Daiichi Sankyo","Milestone Pharmaceuticals Inc.","Ottawa Heart Institute Research Corporation","Bayer","Janssen Research & Development, LLC","Novo Nordisk A/S","Millennium Pharmaceuticals, Inc.","Pfizer","Gilead Sciences","Amgen","Pfizer","InCor Heart Institute","Hospital Israelita Albert Einstein","AstraZeneca","AstraZeneca","Bayer","Regeneron Pharmaceuticals","Eurofarma Laboratorios S.A.","Regeneron Pharmaceuticals","Bayer","AstraZeneca","AstraZeneca","Pfizer","AstraZeneca","Bristol-Myers Squibb","Regeneron Pharmaceuticals","Pró Circulação®","AstraZeneca","Spyre Therapeutics, Inc.","Novartis Pharmaceuticals","Novo Nordisk A/S","Alpine Immune Sciences Inc, A Subsidiary of Vertex","Hospital Alemão Oswaldo Cruz","Beneficência Portuguesa de São Paulo","GlaxoSmithKline","Hospital Israelita Albert Einstein","Novo Nordisk A/S","Portola Pharmaceuticals","Pfizer","Hoffmann-La Roche","Pfizer","Daiichi Sankyo","Bayer","Bayer","Bristol-Myers Squibb","Telik","Bristol-Myers Squibb","Sesen Bio, Inc.","Hospital Israelita Albert Einstein","Hoffmann-La Roche","mAbxience Research S.L.","GlaxoSmithKline","Carelon Research","Janssen Research & Development, LLC","Johnson & Johnson Enterprise Innovation Inc.","Butantan Institute","Eli Lilly and Company","Daiichi Sankyo","Janssen Research & Development, LLC","AstraZeneca","BeiGene","Janssen Research & Development, LLC","Latin American Cooperative Oncology Group","Sanofi","Genentech, Inc.","Pfizer","Latin American Cooperative Oncology Group","Human Genome Sciences Inc., a GSK Company","Hospital Moinhos de Vento","Sanofi Pasteur, a Sanofi Company","AstraZeneca","Pfizer","Novartis Pharmaceuticals","Daiichi Sankyo"],"TOTAL_CENTROS_BRASIL":[79,55,50,50,48,44,44,41,40,39,38,38,37,37,35,35,35,34,32,32,32,31,31,31,30,30,30,30,29,29,29,29,28,28,28,28,28,27,27,27,26,26,26,26,26,26,25,25,25,25,25,25,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,23,23,23,22,22,22,22,22,22,21,21,21,21,21,21,21,20,20,20,20,20,20,20,20,20,20,19,19,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15]},"columns":[{"id":"NCT_ID","name":"Protocolo","type":"character","width":120,"style":{"fontWeight":"bold"}},{"id":"TITULO","name":"Título do Estudo","type":"character","minWidth":220},{"id":"STATUS","name":"Status","type":"character","width":120,"align":"center","style":[{"color":"#15803d","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#64748b","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"},{"color":"#15803d","fontWeight":"bold"}]},{"id":"FASES","name":"Fase","type":"character","width":100,"align":"center"},{"id":"PATROCINADOR_PRINCIPAL","name":"Patrocinador","type":"character","minWidth":150},{"id":"TOTAL_CENTROS_BRASIL","name":"Centros BR","type":"numeric","width":100,"align":"center"}],"resizable":true,"searchable":true,"defaultPageSize":8,"highlight":true,"striped":true,"compact":true,"theme":{"backgroundColor":"transparent","borderColor":"rgba(148, 163, 184, 0.2)","stripedColor":"rgba(148, 163, 184, 0.06)","highlightColor":"rgba(0, 86, 179, 0.08)","headerStyle":{"fontWeight":700,"fontSize":"0.8rem","textTransform":"uppercase","letterSpacing":"0.03em","borderBottom":"2px solid rgba(148, 163, 184, 0.3)"}},"dataKey":"a9b2c78383c13a1c0c93de1554365081"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-title="Registro Brasileiro de Ensaios Clínicos (ReBEC)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Registro Brasileiro de Ensaios Clínicos (ReBEC)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-c80973127c836813c6c3" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-c80973127c836813c6c3">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"rbr_id":["RBR-5qjvcbz","RBR-2252rt9","RBR-10zbpf5g","RBR-49jdkby","RBR-3pm36xx","RBR-4d3f7j7","RBR-4ys9dvn","RBR-2yxtscs","RBR-49j73m8","RBR-3rjtqbq","RBR-4csgrsk","RBR-59848p8","RBR-5tmv2hy","RBR-9xkz5yt","RBR-7bvfyw5","RBR-8pgxpx7","RBR-2nbdk59","RBR-6jt958y","RBR-10jbsyhn","RBR-2sdt2c5","RBR-88s3gx8","RBR-9f9k997","RBR-9fpd7sv","RBR-6yvxntr","RBR-7t8wjhp","RBR-4dd2s4s","RBR-4h3twkd","RBR-34jfmdx","RBR-3jwj24r","RBR-5yqdrvy","RBR-6w4sp66","RBR-8sdkryb","RBR-8zbx7vg","RBR-23y6s49","RBR-3fct793","RBR-10d5fz7n","RBR-64dft37","RBR-4f7ybwh","RBR-466gjnv","RBR-10gmxq9j","RBR-4gc7vxf","RBR-46jvxvq","RBR-48zmgck","RBR-4djng6f","RBR-7kbmnx4","RBR-2b74r7n","RBR-33tv5xk","RBR-38pjsnz","RBR-3k9k9nq","RBR-6qhn9b7","RBR-8h992c8","RBR-4cm7rwt","RBR-8ys55r3","RBR-6ysnkft","RBR-7kd8y4c","RBR-6czksry","RBR-4b8d5tk","RBR-46x2nyr","RBR-53ytdb3","RBR-9gq222c","RBR-3m7m4qs","RBR-10xq7j89","RBR-95cjpkg","RBR-4z2x78d","RBR-3mp7fx4","RBR-8rw6qd2","RBR-10tpsn6h","RBR-8yntk7b","RBR-454dbsh","RBR-3cx6f5v","RBR-28y95tt","RBR-79pghgk","RBR-10fg4cj3","RBR-272czg6","RBR-3w2khgh","RBR-10kqzb36","RBR-58f9cx3","RBR-55qh9fs","RBR-9ywq5cn","RBR-7bjjtdq","RBR-3b6n4k7","RBR-65tkd27","RBR-10hcdy6z","RBR-73p8qvz","RBR-7drqzp9","RBR-87n96tv","RBR-24kskzy","RBR-3pvv97w","RBR-10b42nq5","RBR-4f37kzf","RBR-10jdwz27","RBR-34bs2hf","RBR-4c5ygqr","RBR-5pkfgxt","RBR-5msmh5j","RBR-5ty63y5","RBR-10yp7z2d","RBR-9s89hqx","RBR-4k3d3pz","RBR-832vcgd","RBR-5c9sb6v","RBR-9rzpww4","RBR-2fdytff","RBR-345zm3n","RBR-6kgb4cn","RBR-862yfpw","RBR-6vkh6mm","RBR-72krk55","RBR-6ghmyz7","RBR-10zdt7t5","RBR-4qvqvp5","RBR-6pzhp5w","RBR-7qpkg4j","RBR-89b9zhb","RBR-9btdcs3","RBR-35vp5f5","RBR-5yythrp","RBR-8x65z8y","RBR-6kx427r","RBR-832wjg7","RBR-10h7k5dq","RBR-84dysh6","RBR-4mtsjv6","RBR-39hzthm","RBR-4b5z5t2","RBR-109mnm9w","RBR-8nvn4f9","RBR-2nwj83b","RBR-8wn8dr5","RBR-38djnsg","RBR-56btr83","RBR-8ww69ch","RBR-9vr8vn6","RBR-9cwj92w","RBR-7h8dq4b","RBR-106dh9xz","RBR-82wy676","RBR-8jt49kx","RBR-1029wrkq","RBR-69jbvcs","RBR-104y793r","RBR-7jswsz6","RBR-234ww98","RBR-10rs2b7r","RBR-5j5zz7w","RBR-10cvmw3t","RBR-7j7scqx","RBR-9gkzn9c","RBR-65v7p6v","RBR-6vmg7bj"],"titulo_publico":["Evaluation of a synthetic material that may help bone heal after lower wisdom tooth removal","Exercise effects on blood pressure in people with Kidney Disease","Use of Cannabidiol (CBD) Oil to relieve pain and burning in people with Oral Lichen Planus","Effect of immunomodulatory nutritional supplement use in patients with obesity","Inspiratory muscle training in CrossFit athletes","Effect of laser therapy on urinary leakage and female sexual life following gynecological and breast cancers","Effect of replacing the kneecap surface on walking after total knee replacement surgery","Does the weight of running shoes affect how the body recovers after 5 km and 10 km runs","Effectiveness of Hygiene Methods for aesthetic devices","Effect of compression Stockings on blood vessel health during prolonged periods of Sedentary behavior","Use of artificial intelligence to support dental students in planning the Extraction of lower wisdom teeth","Ear Acupuncture to Relieve Anxiety and Tiredness in Women Undergoing Breast Cancer Treatment","Benefits of Physical Exercise in subjects with Bipolar Disorder","Bleaching efficacy of prefilled dental bleaching systems","Shortened preoperative fasting with a carbohydrate drink before bariatric surgery","Clinical study to evaluate the efficacy and safety of a new treatment for vaginal infections","Less invasive treatments for Temporomandibular Disorders (TMD) and their impact on quality of life","Effect of the bee breathing technique on menstrual pain relief","Using light to treat skin inflammation caused by radiotherapy in Cancer patients","Effects of using active video games on heart and mental health","Evaluation of laser, breast shell and human milk in the treatment of nipple-areolar pain and injury during breastfeeding","How technology helps evaluate gum health","Evaluation of a treatment with Beta-glucan and bacterial components for the prevention of recurrent Urinary Tract infections in women","How wrist straps affect hand strength during back exercises","Cardiovascular Changes after Power Training in older women diagnosed with Arterial Hypertension","Effect of Cyclobenzaprine 10 mg on the activity of masticatory muscles related to Sleep Bruxism","Evaluation of an anti-aging product for improving expression lines","Extended HPV genotyping and vaginal self-sampling in low-risk populations within a screening program","Effect of Manual Therapy associated with Exercise in Chronic Neck Pain","Effects of Empagliflozin on glucose metabolism, cardiovascular and renal parameters in patients with Acromegaly","Comparison between inhaled analgesic gas and oral pain medications to reduce pain during an internal uterine exam","Telerehabilitation and Video Games for the treatment of Stroke Patients","Use of raw Garlic compared to Miconazole cream to treat Vaginal Yeast Infection","Comparison of Tranexamic Acid paste and gel in reducing bleeding after Tooth Extraction in patients with Heart Disease taking Blood-thinning Medications","Effect of osteopathic techniques for breastfeeding on reflux symptoms in babys","Effects of different weekly frequencies of strength training on blood pressure, variation in the intervals between heartbeats, and artery stiffness in older adults with high blood pressure","How physical effort affects serving and reception in young female volleyball players","Assessment of symptoms caused by a double-J stent after surgery to remove urinary stones","Use of etomidate versus midazolam in anesthesic induction in cardiac surgery","Effect of exercise duration and ankle position on pain in people with Achilles tendon problems","Participation, performance and health, including sudden death and cardiac arrest, in long-distance triathlon athletes","The importance of Guidance in reducing Anxiety and improving quality of life before and after gynecological surgery","Use of Propolis in patients with post-COVID syndrome and investigation of microplastics","Efficacy of in-office bleaching with different concentrations of Hydrogen Peroxide and Carbamide Peroxide","Cupping for Back Pain in adults and older adults","Exercise using an Interactive Video Game for children and adolescents undergoing Cancer treatment Copiar","Effects of periodontal treatment on rheumatoid arthritis","Assessment of energy expenditure in people with Severe Obesity using different methods","Cuida Brazil - unified care from pregnancy to hospital-to-home transition for families of preterm infants","Comparison of two air-powder tooth cleaning methods and their effects on tooth sensitivity","How wearing dentures may influence taste perception","Assessment of swallowing, voice, and quality of life in people with head and neck, esophageal, and stomach cancer","How lifting light and heavy weights affects muscle soreness in older adults","Immediate effect of Mobilization with Movement in people with Neck Pain","Effects of touch and sensory stimulation on sleep, pain, and weight gain in premature babies","Development and implementation of educational material for people with kidney disease undergoing hemodialysis","Use of bone marrow-derived products in the treatment of knee Osteoarthritis","How Instagram and an attention task affect the ability to estimate how many more repetitions can be performed during weight training","New technique for closing the communication between the mouth and maxillary sinus: a study using biomaterials","How hospital dental care is provided for people with disabilities in Brazil's public health system (SUS)","Evaluation of a lifestyle change program for people with chronic diseases of the digestive system and liver","Comparison of non- hormonal treatments for genital symptoms of menopause","Using Laser Therapy to treat Ear Conditions: a practical and theoretical approach.","Comparing two treatments without surgery for Urine Leakage in women: Pelvic Floor Exercises or an Electromagnetic Field Chair","Withdrawal of invasive mechanical ventilation in pediatrics: comparison of T-tube versus pressure support as a spontaneous breathing trial in the Brazilian Amazon region","Effects of Stretching Exercises on Symptom Relief and Improvement in Individuals with Restless Legs Syndrome","Managing anxiety with music","The study of the efficacy of low-intensity electric current applied to the scalp of people with migraines.","Health training for older adults: how can we improve understanding of health information and health care?","Effect of bicycle-based Recovery on muscle soreness after exercise for the posterior thigh muscles","Evaluation of brain wave analysis accuracy using different electrode positions during general anesthesia in adults","Comparison of recovery after Below-Knee Amputation using Nerve Blocks or Spinal Anesthesia","Efficacy of Laparoscopy-Guided Abdominal Anesthetic Block versus Surgical Port-Site Anesthetic Infiltration in controlling Postoperative Pain in Bariatric Surgery","Effect of light application on pain reduction during anesthesia in children","Prevention of dementia in the elderly through a physical exercise program","Strength training in dialysis patients with Hypertension","The impact of using a fluoride mouthwash after brushing on fluoride retention in the mouth","Effect of Magnetic Stimulation applied over the upper back on body sensation in healthy people","Effects of caffeine on specific performance of Brazilian Jiu-Jitsu athletes","Treatment to recover denuded tooth roots: patient-centered outcomes","Effects of a respiratory physiotherapy technique assessed by diaphragm ultrasound in infants hospitalized with Bronchiolitis","Effect of Laser applied to lower respiratory muscles in patients with Cardiopulmonary Diseases","Evaluation of bone gain after maxillary graft using blood derivatives","Quality of life and following the prescribed diet in adults with chronic diseases treated at a university hospital in Ribeirão Preto, Brazil","Investigation of the effect of water kefir flavored with fruit juice on blood sugar levels","Exercise during hemodialysis for people with chronic kidney disease","Comparison of dental restorations made by 3D printing and the conventional method","The Effect of a Digital Informational Message on Postmenopausal Bleeding","Evaluation of the use of ozonized sunflower oil to reduce sensitivity during dental bleaching","Buriti-based protein supplement or whey protein combined with strength exercise in older adults with loss of muscle mass and strength","Analysis of protein alterations and mental disorders in patients undergoing cardiac surgery","Vasodilator Supplementation in strength training","How Different Types of Physical Exercise Influence Blood Proteins and Recovery in People After a Stroke","Anxiety, Depression and quality of life assessment in patients with face fractures","Dental Resorption in developing permanent teeth: relationship between Skeletal Development, Hormonal Levels, and alternative Root Canal Treatment protocols","Evaluation of the effects of therapeutic Laser on pain and quality of life in women with Fibromyalgia","Effects of Physiotherapy after Breast Reconstruction surgery in women with Breast cancer","Evaluation of Osteopathic Techniques to improve Constipation in women","T-piece test for breathing without machine support: comparing different gases before removing the tube from critically ill patients","Effect of an educational intervention on knowledge about the use of medicines to prevent blood clots in people with mechanical heart valves","Effect of a pre-operative educational activity on stress and post-operative complications in cardiac surgery","Follow-up of gum healing after surgery to cover exposed tooth roots","Efficacy of Aloe vera gel compared to lip balm in the treatment of actinic cheilitis: a randomized, controlled clinical trial","Efficacy of Xeomin and Belotero combination for periorbital wrinkles","Advances in maxillary dental anesthesia: an approach using buffered Articaine in back teeth during situations of root canal pain","Effect of Cannabigerol Oil in adults with Attention Deficit Hyperactivity Disorder","Physical activity level and clinical, functional, and survival outcomes in patients with lung and/or head and neck Cancer during standard oncological treatment","Comparison between online training and an artificial intelligence tool in pain education: a randomized clinical trial","Use of a mobile device to monitor the baby's well-being during pregnancy in the brazilian public health system","Effect and safety of OnabotulinumtoxinA injection into the penis compared with placebo for the treatment of erectile dysfunction","Analysis of the Efficacy of Two Laser Therapy Protocols in the Treatment of Oral Mucositis in Patients with Head and Neck Cancer","Low-frequency laser therapy to help burn patients recover during surgery: a pilot study","Effect of the contraceptive implant and the hormonal intrauterine device on the endometrium in perimenopausal women using hormone therapy: a 36-month follow-up study","Use of Different Dosages of Laser Therapy in Individuals with Knee Osteoarthritis","The Effects of Carqueja on Blood Pressure and Blood Vessel Health","Adherence and persistence in hormone therapy for Breast Cancer treatment","Evaluation of the effect relaxation practices that promote vagal activation on performance in attention and cognitive tests in children with learning difficulties","Evaluation of dental restorations with antibacterial material","Testing of exercises using an equipment to designed to help children at risk for developmental delays to move and walk","Study of a Ritlecitinib Ointment for the treatment of Vitiligo","Gravitational or flow-regulated valve in ventriculoperitoneal shunting for normal pressure hydrocephalus","Exercise while receiving Chemotherapy before surgery: a study in women with Breast cancer","Prevention of Skin Injuries during Plaster Immobilization","Effects and costs of Exercise Programs using equipment at the hospital or simple materials at the hospital or at home and guidance for people with Interstitial Lung Disease","Impact of switching from polyvinyl chloride to VaPro hydrophilic catheters in patients undergoing clean intermittent catheterization: a retrospective - prospective paired comparison","Evaluation of the effects of a cashew nut spread with ingredients that support gut health on the health of adults","Effects of skin stimulation in postural control after muscle fatigue","Using a patient's own extracted tooth to preserve bone after tooth extraction","Translation and validation of a tool to assess the complexity of medication treatments in children admitted to pediatric intensive care units, with development of an explainable artificial intelligence prototype","Comparison of 3D-Printed and Milled Dental Restorations: Evaluation of Wear, Color Stability, and clinical Performance Over 18 Months","Micro Daily Exercise Sessions for women with Advanced Breast Cancer: a study to assess safety, ease of participation and possible benefits","Evaluation of the Effects of Combining Cannabidiol and Occupational Therapy in Children with Autism Spectrum Disorder (ASD)","Comparison between fixed-frequency and variable-frequency whole-body vibration protocols on balance, mobility, and functionality in type 2 diabetic patients: Randomized clinical trial","Lingual frenulum surgery combined with breastfeeding support versus breastfeeding support alone in infants with tongue-tie and breastfeeding difficulties: a randomized controlled trial","How brain electrical stimulation may help women with Fibromyalgia reduce pain","Use of Ginger and Auriculotherapy to relieve Nausea during Pregnancy","Feasibility of a Robotic Gait Training Protocol Combined with Repetitive Transcranial Magnetic Stimulation in Individuals with Incomplete Spinal Cord Injury","Effects of a spinal manipulation technique on pain and range of motion in university students with chronic low back pain","Brazilian study on the use of Chemotherapy before standard Chemoradiotherapy for women with advanced Cervical Cancer","Effect of low level laser therapy on salivary flow, dry mouth, and quality of life in patients with Sjögren's disease: a randomized controlled clinical trial","Use of ultrasound to improve the effectiveness of medication during root canal treatment","Flunarizine to prevent Hearing Loss caused by Cisplatin Chemotherapy combined with Radiotherapy in patients with Head and Neck Cancer","Use of low-level laser therapy to relieve pain and accelerate recovery after dental implant placement.","Treatment of periorbital Skin Aging using CO2 Laser associated ou not with Infrared Photobiomodulation","How a single strength training session affects the control of heartbeats in people with hypertrophic cardiomyopathy","Emotions and Borderline","Effects of vagus nerve electrical stimulation on heart rate variability in healthy adults with experimentally induced pain.","Effectiveness of Desensitizing Agents in Managing of Hypersensitivity in Hypomineralized Molars: A Randomized Clinical Trial","The Effect of Cannabidiol on Patients with Tempormandibular Dysfunction and Bruxism","Evaluation of the efficacy of mouthwash and topical gel containing coenzyme Q10 and vitamin E for the treatment of diseases associated with dental implants"],"fase_clinica":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"3","N/A","N/A","2","N/A","N/A","N/A","N/A","N/A","N/A","N/A","2"],"status_recrutamento":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"Not yet recruiting","Not yet recruiting","Recruitment completed","Terminated","Recruiting","Recruitment completed","Recruiting","Recruitment completed","Not yet recruiting","Recruiting","Recruitment completed","Recruitment completed"],"patrocinador_principal":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"Liga Norte Riograndense Contra o Câncer","União Brasileira de Educação e Assistência","Faculdade de Odontologia de Bauru – Universidade de São Paulo (FOB-USP)","Fundação Faculdade de Medicina","Sociedade Regional de Ensino e Saúde Ltda.","Faculdade de Odontologia da Universidade de São Paulo (FOUSP)","Fundação Universitária de Cardiologia / Instituto de Cardiologia do Rio Grande do Sul","Hospital das Clínicas da Faculdade de Medicina da Universidade de São Paulo","Clínica Escola de Fisioterapia da Universidade Federal da Bahia","Universidade Federal do Rio Grande do Norte","Suprema - Sociedade Universitária para o Ensino Médico","Universidade Federal do Rio de Janeiro"],"caae_plataforma_brasil":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"92236125.0.0000.5293","99734526.1.0000.5336","08515619.5.0000.5417","13560719.0.0000.0065","96334226.0.0000.5374","90611125.3.0000.0075","81460924.2.0000.5333","90469825.9.0000.0068","98762926.4.0000.5531","81383924.2.0000.5296","75672223.4.0000.5103","82585324.7.0000.0268"]},"columns":[{"id":"rbr_id","name":"Registro RBR","type":"character","width":115,"style":{"fontWeight":"bold"}},{"id":"titulo_publico","name":"Título do Ensaio","type":"character","minWidth":220},{"id":"fase_clinica","name":"Fase","type":"character","width":95,"align":"center"},{"id":"status_recrutamento","name":"Recrutamento","type":"character","width":125,"align":"center","style":[{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"},{"color":"#0369a1","fontWeight":"bold"}]},{"id":"patrocinador_principal","name":"Patrocinador","type":"character","minWidth":140},{"id":"caae_plataforma_brasil","name":"CAAE","type":"character","width":130,"align":"center"}],"resizable":true,"searchable":true,"defaultPageSize":8,"highlight":true,"striped":true,"compact":true,"theme":{"backgroundColor":"transparent","borderColor":"rgba(148, 163, 184, 0.2)","stripedColor":"rgba(148, 163, 184, 0.06)","highlightColor":"rgba(0, 86, 179, 0.08)","headerStyle":{"fontWeight":700,"fontSize":"0.8rem","textTransform":"uppercase","letterSpacing":"0.03em","borderBottom":"2px solid rgba(148, 163, 184, 0.3)"}},"dataKey":"6fcb9721972371ff547881e3766d0f25"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-title="Equipamentos de Imagem e Radioterapia (ANVISA)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Equipamentos de Imagem e Radioterapia (ANVISA)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-c1ee3734edcee11ff5b1" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-c1ee3734edcee11ff5b1">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"NUMERO_REGISTRO_CADASTRO":["10186370050","10212990007","10055310846","10350840013","10009010004","10231810073","10212990031","10158120172","10231810013","10392999008","82474330001","82474339001","82474330002","82282549027","80711800001","10281300006","80120799005","80689090253","81040539015","10345160500","80421079042","80012280064","80071260348","80676929001","80900480002","81832589063","10349000418","10345500050","83072059004","81464759052","82420419001","10392060107","80629370019","80629370020","80676929025","80686360128","10181829020","81504790473","10332340410","80117581281","80943619005","82370420007","10139810072","80012590221","82286180002","82286180003","82286180004","82286180005","83255930002","81872469006","80569320007","80117580654","80970159003","81034250008","80867159016","81861770008","80012590225","80117580988","82187959002","83361979001","80689090109","80676920030","80310289012","80554210002","10341350972","80224390274","80259869004","81658409003","82370420001","81464750210","80342230002","82667170011","80867150212","81346509087","80451969021","81504799267","80117581230","80832479018","82444370214","81464750209","10302869014","80943619063","81535520003","82086779006","80245210198","81805240001","10345160690","83092419001","83092419003","81464759053","80785070007","81691050005","80102512788","82370420004","10303460584","81271570011","81399020001","82444370343","82444370344","80071269022","81782459001","81782459002","81782459003","81782459004","82804920001","8003400091","80569320028","80569320029","81423519010","81464750212","80102519393","80102519394","10411520033","80102513436","80554210039","81037940026","80520570013","80117581220","10332340406","10336460129","81383899001","82533959020","80384720048","81024780006","10345162430","10345160762","81024780007","80117580653","80117580655","80123860015","82228760001","81957759005","10345162244","10247700060","80008950003","80008950004","10345160790","10345160699","10332340531","80978563799","10317499018","10268590126","80718160019","10345162350","81246849008","81546350057","10350530220","10350530221","82187959001","82130519020"],"NOME_TECNICO":["Resina Composta  Fotopolimerizável","Cateteres","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","Cateteres","ESTRADIOL","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","Ultrassom Odontológico","Fonte de radionuclídeos, garantia de qualidade","Fonte de radionuclídeos, garantia de qualidade","Fonte de radionuclídeos, garantia de qualidade","Agulhas Descartaveis","Artigo Para Radioprotecao","Ultrassom Odontológico","Cânula de bloqueio de nervos periféricos por ultrassom","MARCADOR RADIOPACO","Agulhas","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","Dilatadores","CATETER GUIA INTRAVASCULAR","EQUIPAMENTO TOMOGRAFIA POR EMISSAO DE POSITRONS E RESSONANCIA MAGNETICA (PET/MRI)","Ultrassom Odontológico","Sistema de Diagnóstico Radiológico","Equipamento de diagnóstico/imagem por ultrassom","Cateter de eletrocautério vascular periférico, de uso único","Mesa Cirurgica","Compressas","Sistema Ultra-Sonico \"doppler\"","Ultrassom Odontológico","SISTEMAS DE FIXAÇÃO ORTOPÉDICOS EXTERNOS","Equipamento de diagnóstico/imagem por ultrassom","Equipamento de diagnóstico/imagem por ultrassom","Ultrassom Odontológico","Aparelho de ultrassom para oftalmologia","Compressas","Aparelho de raio X odontológico panorâmico","Sonda percutanea eletrocirurgica, de denervacao, monopolar, de uso unico","Aparelho de raio X odontológico panorâmico","Equipamento de diagnóstico/imagem por ultrassom","PONTA DE ULTRA-SOM","Sistema para Injecao de Contraste Radiologico","Equipamento para administração de radiofármaco inalável","MARCADOR RADIOPACO","MARCADOR RADIOPACO","MARCADOR RADIOPACO","MARCADOR RADIOPACO","CABO/ELETRODO PARA ELETROCARDIÓGRAFO","Aplicador para sistema de definição dos contornos da pele por radiofrequência, bipolar","Acelerador Linear","Detector de raios-x de painel plano indireto","Detector de raios-x de painel plano indireto","Ultrassom Odontológico","Equipamento de diagnóstico/imagem por ultrassom","Aspirador de Fluidos Fisiologicos","Sistema de Particulas Radioativas Para Terapia","Aparelho de raio X odontológico panorâmico","Acessórios para Radiologia","Filmes Para Raios X","Kit Guia de Agulha","PONTA DE ULTRA-SOM","Aparelho de Ultra-Som para Oftalmologia","Sistema de Aferese","MARCADOR RADIOPACO","Protecao Plumbifera Para Raios X","Ultrassom Odontológico","Aparelho de Ultra-Som","PONTA DE ULTRA-SOM","Equipamento de Tomografia Computadorizada (TC)","Eletroencefalografo","MARCADOR RADIOPACO","Ampola de Raios-X","Equipamento de diagnóstico/imagem por ultrassom","Equipamento de ultrassom para terapia","Digitalizador de Imagens Radiográficas","Sonda de ablação por radiofrequência epicárdica, endoscópica, monopolar","Estimulador Muscular - Tonificador","ESTRADIOL","MARCADOR OPTICO PARA RADIOTERAPIA","Aparelho para limpeza de instrumental por Ultrassom","Equipamento de diagnóstico/imagem por ultrassom","Equipamento de diagnóstico/imagem por ultrassom","Equipamento Para Angiografia","CONJUNTO DE VESTIMENTA CIRÚRGICA, CAMPO CIRÚRGICO E COMPRESSA DE GAZE","Fonte de radionuclídeos, garantia de qualidade","ESTRADIOL","Compressas","Compressas","Equipamento de Ressonancia Magnetica","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","Compressas","SISTEMA DE ULTRASSOM PARA ABLAÇÃO","PONTA DE ULTRA-SOM","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","MARCADOR RADIOPACO","Sistema de Radioterapia","Instrumento para identificação de micro-organismos ou antibiograma","TAMPÕES, DILUENTES E DEMAIS SOLUÇÕES PARA ANÁLISE LABORATORIAL","Equipamento de diagnóstico/imagem por ultrassom","Fonte de radionuclídeos, garantia de qualidade","Fonte de radionuclídeos, garantia de qualidade","Fonte de radionuclídeos, garantia de qualidade","Fonte de radionuclídeos, garantia de qualidade","Software para sistema de arquivo e comunicação de imagens para radiologia","Compressas","Sistema de Particulas Radioativas Para Terapia","Sistema de Particulas Radioativas Para Terapia","Cateteres","Equipamento de Tomografia Computadorizada (TC)","Cateteres","Cateteres","Equipamento Cirúrgico de Alta Frequência","Equipamento Cirúrgico de Alta Frequência","Kit p/Separacao e Coleta de Componentes Sanguineos","Equipamento Cirúrgico de Alta Frequência","Filmes Para Raios X","Aparelho para Mamografia","Ponteiras de Radiofrequencia Para Cirurgia","Posicionador Radiologico","Chassis Radiograficos","Filmes Para Raios X","Material Restaur.Odontologico a Base de Ceramica","Equipamento de Tomografia Computadorizado","Sistema Fluoroscopico de Raios X","TAMPÕES, DILUENTES E DEMAIS SOLUÇÕES PARA ANÁLISE LABORATORIAL","Aparelho de Raio-X Odontologico Panoramico","Sistema de Radiografia Digital","Sistema de Radiografia Digital","Aparelho móvel de radioscopia de uso geral, digital","Gel Para Ultra-Som","Guia","ESTRADIOL","Cimento Osseo","Tubo Para Raios X","Tubo Para Raios X","TAMPÕES, DILUENTES E DEMAIS SOLUÇÕES PARA ANÁLISE LABORATORIAL","ESTRADIOL","CATETER PARA SISTEMA DE ABLACAO CARDIACA POR RADIOFREQUENCIA","Equipamento de ablação eletrocirúrgica/por radiofrequência","Detector de raios-x de painel plano indireto","GAMA-GLUTAMIL TRANSPEPTIDASE (GGT)","Fixadores Externos","Aparelho Movel Para Raio X","APARELHO DE RADIOFREQUENCIA PARA ESTÉTICA","PROTEÍNA C REATIVA","Equipamento de ablação eletrocirúrgica/por radiofrequência","Equipamento de ablação eletrocirúrgica/por radiofrequência","Protecao Plumbifera Para Raios X","Cabos"],"NOME_COMERCIAL":["TPH SPECTRUM","CATETER PARA ANGIOGRAFIA COOK","Gamma-Glutamyl Transferase / Gama-Glutamil Transferase","GAMA-GT FS*","GAMA GT LIQUIFORM","Y-GLUTAMILTRANSFERASE CINETICA","CONJUNTO PARA COLANGIOGRAFIA INTRA-OPERATORIA","VIDAS ESTRADIOL II","Y-GLUTAMILTRANSFERASE","ULTRASSOM ULTRA X","Fontes Marcadores","Fontes Bastonetes","Fontes Calibradores de dose","Família de Agulha para Piercing Americana Oca Peter GT Taper (aplicável em punção)","Vestimenta de Radioproteção - Fenix","ESCARIFICADOR ULTRA-SONICO MULTIFUNCIONAL NSK VARIOS","SONO BLOCK – CANULA TL - Ecogênica","SenoMark UltraCor MRI Titanium","Agulha de biópsia para ultrassom endoscópico - Soudon","ADVIA CHEMISTRY GGT REAGENTS","CANULA FLEX DILATADORA E DE ASPIRAÇÃO ENDOSCÓPICA RENAL CLEAR PETRA UROLLINE/WELLEAD","RADIFOCUS OPTITORQUE CATETER ANGIOGRAFICO - TERUMO","Sistema Signa. Modelo: Signa PET/MR","Cavitador Sônico - Scaler","SISTEMA DE IMAGENS DIGITAIS POR RAIOS X PAX-I (PCH-2500)","Sistema de Diagnóstico de Ultrassom VINNO Linha R","CATETER DE ABLAÇÃO ENDOVENOSA POR RADIOFREQUÊNCIA CLOSUREFAST™ COVIDIEN","MESA CIRÚRGIA RADIOTRANSPARENTE - ATENA","COMPRESSA CAMPO OPERATÓRIO COM ELEMENTO RADIOPACO","Sistema de ultrassom digital com doppler colorido","PT MASTER - ULTRALIGHT","TRILHOS LRS ADV RADIOTRANSPARENTE ORTHOFIX","Aparelho de Ultrassom","Aparelho de Ultrassom","Ultrassom Odontológico Advance","COMPACT TOUCH","COMPRESSA PARA CAMPO OPERATORIO COM FIO RADIOPACO MEDI HOUSE","Equipamento de Radiografica I-MAX CEPH","Eletrodo Descartável para Radiofrequência Neurotherm","Veraview IC-5","Sistema de Ultrassom Diagnóstico","PONTAS DE ULTRASSOM CH TRINKS","ANGIOMAT ILLUMENA SISTEMA DIGITAL DE INJECAO","Gerador Technegas","POSICIONADOR RADIOPACO TARGET TMJ","POSICIONADOR RADIOPACO TARGET KNEE","POSICIONADOR RADIOPACO TARGET SHOULDER","POSICIONADOR RADIOPACO TARGET HIP","Eletrodo para Monitorização - Espuma /Radiotransparente","REVITALIFT","ACELERADOR LINEAR ELEKTA","Solução de Radiografia de Painel Plano","Detector Digital de Raios-X","VarioSurg3","Familia Sistema de Imagem Ultrassom Leltek/ InnocareDR - Série 128","ASPIRADOR NASAL PEPETA","Fonte de Cobaldo - Co-60","Digital Panoramic & Cephalometric X-ray system","Colchão Imobilizador a Vácuo","Filme Radiológico de Alta Resolução","Kit de Guias/Anguladores de Agulha para Ultrassom","Pontas para Ultrassom","Scanner de Ultrassom Oftalmológico modo A / B","SISTEMA DE AFERESE SPECTRA OPTIA - 61000","LumiCoil™ Marcador Fiducial de Platina","Equipamento de Proteção à Radiação Zero-Gravity Unidade Móvel","Compact S","ULTRASSOM PORTÁTIL SETORIAL VAVE","pontas de ultrassom diamantadas trinks","Sistema de raios-X por tomografia computadorizada","SISTEMAS NEUROFISIOLOGICOS NEURON-SPECTRUM","MATRIZ RADIOPACA FTO 150X150","FAMÍLIA DE AMPOLA DE RAIO X CHRONOS","Sistema de Ultrassom Digital com Doppler Colorido","Rennova Elleva Pro","Sensores para Raio-X Digitais","EPi-Sense Coagulation System","Equipamento de Energia Eletromagnética Focada em Alta Intensidade com Radiofrequência","Estradiol Chemiluminescent Immunoassay Kit","DORADO/DORADOnova","Lavadora Ultrassônica Klare","Sistema de Ultrassom Diagnóstico","Família de Ultrassom Portátil com DoppleR","Tubo para Angiografia","COMPRESSAS DE GAZE HIDRÓFILA NÃO ESTÉRIL COM FIO RADIOPACO","FONTES RADIOATIVAS PARA CALIBRAÇÃO E CONTROLE DE QUALIDADE PARA CALIBRADOR DE DOSE","MODULO CONTROLE DE ESTRADIOL","Compressa Campo Operatório Estéril com Fio Radiopaco","COMPRESSA CAMPO OPERATÓRIO NÃO ESTÉRIL COM FIO RADIOPACO","Sistema de imagem por ressonância magnética","Gama GT","CAMPO OPERATÓRIO NÃO ESTÉRIL COM FIO RADIOPACO","SISTEMA ULTRASÔNICO PARA CIRURGIA PROCISION 1000","PONTAS DE ULTRASSOM TRINKS","Família Gama GT Liquicolor","X-GRID","SISTEMA DE TRATAMENTO TOMOTherapy Accuray","Mass Spectrometer M-Discover 100 Excellence","Mass Spectrometry Microorganism Sample Pretreatment Reagent","Sistema de ultrassom diagnóstico","FONTE FLOOD DZM","FONTE LINEAR CBK","FONTE PONTUAL SPT","FONTE FANTOMA FNT","PACS (Picture Archiving and Communication System) e Plataforma de Teleradiologia Med.Place","Compressa de gaze estéril star com filamento radiopaco","Fontes Flexitron Flexisource (136.147)","FONTES RADIOATIVAS","CATETER PARA INFUSÃO INTRAVENOSA DE USO PERIFÉRICO SOBRE AGULHA, EM FEP, RADIOPACO, COM FILTRO, VITROWIN","Sistema de raios-X por tomografia computadorizada","Dornier Nilo - Cateteres Urinários Radiopacos com fio de sutura","Dornier Nilo - Cateteres Urinários Radiopacos com revestimento hidrofílico e fio de sutura","UNIDADE ELETROCIRÚRGICA DE RADIOFREQUÊNCIA E LED","Sistema de Distribuição de Energia por Radiofrequência (RF)","Equipo de IDL Spectra Optia","Radioblator RF 4MHz","fILME iNSTANTANEO","Tomossíntese Digital da Mama","ELETRODO REUTILIZÁVEL DE RADIOFREQUÊNCIA NEUROTHERM","POSICIONADOR CONE","Detector Digital de Raios-X","Filme Dry","GC Initial Spectrum Stains","TOMOGRAFIA COMPUTADORIZADA DE FEIXE CÔNICO (CBTC)","Sistema Fluoroscópico de Raios-X LUMINOS Impulse","ESTRADIOL IMMULITE 2000 DILUENT","EQUIPAMENTO PARA TOMOGRAFIA VOLUMÉTRICA DENTAL","Detectores de Painéis Planos de Raio-X","Detectores de Painéis Planos de Raio-X","ARCO CIRURGICO ATENA COMPACTO","Smart Gel Neutro - Gel para ultrassom - Smart GR","Guia para agulha de biópsia descartável e capa de sonda de ultrassom uso geral","Família Atellica IM Enhanced Estradiol  (eE2)","CIMENTECH – Cimento Ortopédico Radiopaco","TUBOS DE RAIOS-X DE ANODO FIXO HANGZHOU","TUBOS DE RAIOS-X DE ANODO GIRATORIO HANGZHOU","ESTRADIOL DILUENT-IMMULITE","ESTRADIOL IMMULITE 2000","Cateter de Ablação TactiFlex Duo, Sensor Enabled","Sistema de eletrocirurgia Synergy RF","LG Detector Digital de Raios-X (DR)","GAMA - G TEST CINETICA AA WIENER","FIXADOR EXTERNO ULTRA MODULAR PARA ÚMERO/RADIO-ULNA - UMEF","Aparelho Móvel para Raios-X Digital MOBILETT Elara Max","10Therma","Kit de calibradores Proteína C Reativa ampla gama","GERADOR VIVA MULTI RF","GERADOR DE RF VIVA","Dispositivo de Proteção Radiológica","PROBE PARA RADIOFREQUÊNCIA REUTILIZÁVEL RF SENSOR"],"CLASSE_RISCO":["II","III","II","II","II","II","III","II","II","II","I","II","I","II","I","II","II","IV","II","II","II","IV","II","II","III","II","III","I","II","II","II","I","II","II","II","II","II","III","III","III","II","I","III","III","I","I","I","I","I","II","III","II","II","II","II","I","III","III","II","II","I","I","II","III","III","I","II","II","I","III","II","I","III","II","II","II","IV","II","II","I","I","II","II","II","II","I","II","II","II","II","II","II","III","I","II","I","III","II","I","II","II","II","II","II","II","II","III","III","II","III","II","II","III","III","III","III","II","III","III","I","II","II","II","III","III","I","III","II","II","III","I","II","II","IV","III","III","I","II","IV","III","II","II","I","III","II","II","III","III","II","II"],"DETENTOR_REGISTRO_CADASTRO":["DENTSPLY IND.COM. LTDA","E TAMUSSINO E CIA LTDA","ABBOTT LABORATORIOS DO BRASIL LTDA","BIOSYS LTDA","LABTEST DIAGNOSTICA S/A","DOLES REAGENTES E EQUIPAMENTOS PARA LABORATORIOS LTDA","E TAMUSSINO E CIA LTDA","BIOMERIEUX BRASIL COMERCIO DE PRODUTOS LABORATORIAIS LTDA","DOLES REAGENTES E EQUIPAMENTOS PARA LABORATORIOS LTDA","MK PRODUTOS PARA SAUDE LTDA","MEDICAL ARMAZENAGEM LOGISTICA E DISTRIBUICAO LTDA","MEDICAL ARMAZENAGEM LOGISTICA E DISTRIBUICAO LTDA","MEDICAL ARMAZENAGEM LOGISTICA E DISTRIBUICAO LTDA","JULIO CEZAR NUNEZ GANOZA EPP","HICSOS LEFORT INTERNACIONAL DO BRASIL INDUSTRIA E COMERCIO LTDA - EPP","OLSEN INDUSTRIA E COMÉRCIO S/A","OPTIKA SISTEMAS PARA MEDICINA S/A","BARD BRASIL INDÚSTRIA E COMÉRCIO DE PRODUTOS PARA A SAÚDE LTDA.","PROSURGERY- IMPORTAÇÃO E COMÉRCIO DE MATERIAL CIRÚRGICO LTDA ME","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","MEDHCIR MEDICAL TRADING LTDA","TERUMO MEDICAL DO BRASIL LTDA.","GE HEALTHCARE DO BRASIL COMERCIO E SERVICOS PARA EQUIPAMENTOS MEDICO-HOSPITALARES LTDA","3 - R INDUSTRIA E COMERCIO LTDA","VATECH BRASIL EQUIPAMENTOS DE ODONTOLOGIA & MEDICINA, IMPORTAÇÃO, DISTRIBUIÇÃO E CENTRO DE ASSISTÊNCIA TÉCNICA LTDA","CEDRS - GESTAO EMPRESARIAL LTDA","AUTO SUTURE DO BRASIL LTDA.","BAUMER S.A.","NICKS PHARMA INDUSTRIA E COMERCIO DE PRODUTOS HOSPITALARES LTDA","Domo Salute Consultoria Regulatória Ltda","JP COMERCIO DE EQUIPAMENTOS MEDICOS LTDA","ORTHOFIX DO BRASIL LTDA.","ALFA MED SISTEMAS MEDICOS LTDA","ALFA MED SISTEMAS MEDICOS LTDA","3 - R INDUSTRIA E COMERCIO LTDA","MANDALA BRASIL IMPORTACAO E DISTRIBUICAO DE PRODUTO MEDICO HOSPITALAR LTDA","MEDI HOUSE INDÚSTRIA E COMÉRCIO DE PRODUTOS CIRÚRGICOS E HOSPITALARES LTDA","PASSROD IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS PARA SAÚDE LTDA - ME","ST. JUDE MEDICAL BRASIL LTDA.","EMERGO BRAZIL IMPORT IMPORTACAO E DISTRIBUICAO DE PRODUTOS MEDICOS HOSPITALARES LTDA","MINDRAY DO BRASIL COMÉRCIO E DISTRIBUIÇÃO DE EQUIPAMENTOS MÉDICOS LTDA.","CH TRINKS INDÚSTRIA COMÉRCIO E SERVIÇOS LTDA","GUERBET IMAGEM DO BRASIL LTDA","ECKERT & ZIEGLER BRASIL COMERCIAL LTDA","REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","SOLVENTUM DO BRASIL LTDA.","PHARMAESTHETICS DO BRASIL - INDUSTRIA DE MEDICAMENTOS LTDA","ELEKTA MEDICAL SYSTEMS COMERCIO E SERVICOS PARA RADIOTERAPIA LTDA.","EMERGO BRAZIL IMPORT IMPORTACAO E DISTRIBUICAO DE PRODUTOS MEDICOS HOSPITALARES LTDA","Domak Distribuidora Ltda - EPP","NSK NAKANISHI AMERICA LATINA LTDA.","BIOMOLECULAR TECHNOLOGY COMÉRCIO, IMPORTAÇÃO, EXPORTAÇÃO E DISTRIBUIÇÃO DE MATERIAIS MÉDICOS E LABORATORIAIS LTDA - EPP","SILLMED INDUSTRIA E COMÉRCIO DE PRODUTOS EM SILICONE LTDA","ECKERT & ZIEGLER BRASIL COMERCIAL LTDA","EMERGO BRAZIL IMPORT IMPORTACAO E DISTRIBUICAO DE PRODUTOS MEDICOS HOSPITALARES LTDA","POLYPLUS INDUSTRIA E COMERCIO DE ARTEFATOS DE BORRACHA E PLASTICOS LTDA","INNOVA MEDICS PRODUTOS PARA SAUDE LTDA","BARD BRASIL INDÚSTRIA E COMÉRCIO DE PRODUTOS PARA A SAÚDE LTDA.","3 - R INDUSTRIA E COMERCIO LTDA","RAMOS MEJIA COMERCIO IMPORTAÇÃO E EXPORTAÇÃO LTDA","TERUMO BCT TECNOLOGIA MEDICA LTDA.","BOSTON SCIENTIFIC DO BRASIL LTDA","BIOTRONIK COMERCIAL MÉDICA LTDA.","IMPLACIL OSSTEM - MATERIAL ODONTOLOGICO S.A.","TEKMARKET INDUSTRIA, COMERCIO E SERVICOS LIMITADA","CH TRINKS INDÚSTRIA COMÉRCIO E SERVIÇOS LTDA","Domo Salute Consultoria Regulatória Ltda","NEUROSOFT EQUIPAMENTOS E SUPRIMENTOS MEDICOS LTDA","FIXX INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS E ODONTOLOGICOS LTDA","BIOMOLECULAR TECHNOLOGY COMÉRCIO, IMPORTAÇÃO, EXPORTAÇÃO E DISTRIBUIÇÃO DE MATERIAIS MÉDICOS E LABORATORIAIS LTDA - EPP","CML- Centro Médico Logístico Ltda","NUTRIEX IMPORTACAO E EXPORTACAO DE PRODUTOS NUTRICIONAIS E FARMOQUIMICOS LTDA","PASSROD IMPORTAÇÃO E EXPORTAÇÃO DE PRODUTOS PARA SAÚDE LTDA - ME","EMERGO BRAZIL IMPORT IMPORTACAO E DISTRIBUICAO DE PRODUTOS MEDICOS HOSPITALARES LTDA","CONTOURLINE EQUIPAMENTOS MEDICOS E DIAGNOSTICOS LTDA","Enzytec Biotecnologia Ltda.","Domo Salute Consultoria Regulatória Ltda","H STRATTNER E CIA LTDA","MINDRAY DO BRASIL COMÉRCIO E DISTRIBUIÇÃO DE EQUIPAMENTOS MÉDICOS LTDA.","MOBISSOM COMERCIO DE EQUIPAMENTO LTDA - EPP","ICD Imagem Contraste Diagnóstico Representações LTDA","CREMER S/A","THEIA NUCLEAR COMERCIAL LTDA.","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","TEXTIL INES LTDA","TEXTIL INES LTDA","Domo Salute Consultoria Regulatória Ltda","Vida Biotecnologia Ltda - ME","ULTRAMED INDUSTRIA DE PRODUTOS HOSPITALARES LTDA","VR MEDICAL IMPORTADORA E DISTRIBUIDORA DE PRODUTOS MÉDICOS LTDA","CH TRINKS INDÚSTRIA COMÉRCIO E SERVIÇOS LTDA","IN VITRO DIAGNOSTICA LTDA","innport comércio e distribuição de produtos para saúde ltda.","ACCURAY BRASIL COMERCIO, IMPORT. E EXPORT. DE EQUIPAMENTOS MEDICOS LTDA","Enzytec Biotecnologia Ltda.","Enzytec Biotecnologia Ltda.","GE HEALTHCARE DO BRASIL COMERCIO E SERVICOS PARA EQUIPAMENTOS MEDICO-HOSPITALARES LTDA","CENTER OF MOLECULAR RESEARCH BRASIL LTDA","CENTER OF MOLECULAR RESEARCH BRASIL LTDA","CENTER OF MOLECULAR RESEARCH BRASIL LTDA","CENTER OF MOLECULAR RESEARCH BRASIL LTDA","MED.PLACE TECNOLOGIA LTDA","POLAR FIX INDUSTRIA E COMERCIO DE PRODUTOS HOSPITALARES LTDA","ELEKTA MEDICAL SYSTEMS COMERCIO E SERVICOS PARA RADIOTERAPIA LTDA.","ELEKTA MEDICAL SYSTEMS COMERCIO E SERVICOS PARA RADIOTERAPIA LTDA.","Viva Care Material Medico Hospitalar Ltda","Domo Salute Consultoria Regulatória Ltda","VR MEDICAL IMPORTADORA E DISTRIBUIDORA DE PRODUTOS MÉDICOS LTDA","VR MEDICAL IMPORTADORA E DISTRIBUIDORA DE PRODUTOS MÉDICOS LTDA","PAGANIN E CIA LTDA","VR MEDICAL IMPORTADORA E DISTRIBUIDORA DE PRODUTOS MÉDICOS LTDA","TERUMO BCT TECNOLOGIA MEDICA LTDA.","RICHARD WOLF BRASIL EQUIPAMENTOS MEDICINAIS LTDA","GNATUS PRODUTOS MEDICOS E ODONTOLOGICOS LTDA - EPP","EMERGO BRAZIL IMPORT IMPORTACAO E DISTRIBUICAO DE PRODUTOS MEDICOS HOSPITALARES LTDA","ST. JUDE MEDICAL BRASIL LTDA.","DPO-IMP. EXP. E COM. DE PROD. ODONTOLÓGICOS LTDA","CHROME TECNOLOGIA INDUSTRIA COMERCIO IMPORTACAO EXPORTACAO LTDA","MR SAUDE LTDA","GC SOUTH AMERICA COMÉRCIO DE PRODUTOS DENTAIS LTDA","DMM ODONTOLOGIA LTDA - ME","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","DMM ODONTOLOGIA LTDA - ME","EMERGO BRAZIL IMPORT IMPORTACAO E DISTRIBUICAO DE PRODUTOS MEDICOS HOSPITALARES LTDA","EMERGO BRAZIL IMPORT IMPORTACAO E DISTRIBUICAO DE PRODUTOS MEDICOS HOSPITALARES LTDA","lotus industria e comercio ltda","KLUG INDUSTRIA QUIMICA E DE COSMETICOS LTDA","safe life distribuidora de produtos para saude ltda","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","GM DOS REIS INDUSTRIA E COMERCIO LTDA","RAIO MUNDIAL COMERCIAL IMPORTAÇÃO E EXPORTAÇÃO LTDA.","RAIO MUNDIAL COMERCIAL IMPORTAÇÃO E EXPORTAÇÃO LTDA.","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","ST. JUDE MEDICAL BRASIL LTDA.","ARTHREX DO BRASIL IMPORTACAO E COMERCIO DE EQUIPAMENTOS MÉDICOS LTDA","LABOR MED APARELHAGEM DE PRECISAO LTDA","LABINBRAZ COMERCIAL LTDA","MEDIMPLAN COMÉRCIO DE PRODUTOS MÉDICOS LTDA","SIEMENS HEALTHCARE DIAGNÓSTICOS LTDA","PREMIUM TECH LTDA","Nanosens Ltda","LINE LIFE CARDIOVASCULAR COM DE PROD MED E HOSP LTDA","LINE LIFE CARDIOVASCULAR COM DE PROD MED E HOSP LTDA","POLYPLUS INDUSTRIA E COMERCIO DE ARTEFATOS DE BORRACHA E PLASTICOS LTDA","ITS DO BRASIL INDUSTRIA E COMÉRCIO DE PRODUTOS MÉDICOS LTDA"],"NOME_FABRICANTE":["DENTSPLY IND.COM. LTDA","COOK INCORPORATED","ABBOTT GMBH","DIASYS DIAGNOSTIC SYSTEMS GMBH & CO.","LABTEST DIAGNOSTICA S/A","DOLES REAGENTES E EQUIPAMENTOS PARA LABORATORIOS LTDA",null,"BIOMERIEUX SA","DOLES REAGENTES E EQUIPAMENTOS PARA LABORATORIOS LTDA","MK PRODUTOS PARA SAUDE LTDA","RADQUAL, LLC","RADQUAL, LLC","RADQUAL, LLC","YIWU LIHANG IMPORT & EXPORT CO., LTD","HICSOS LEFORT INTERNACIONAL DO BRASIL INDUSTRIA E COMERCIO LTDA - EPP","NSK NAKANISHI INC.","ZEEK MEDICAL DEVICES, LLC (MIAMI)","SENORX, INC.","ZHEJIANG SOUDON MEDICAL TECHNOLOGY CO.,LTD","SIEMENS HEALTHCARE DIAGNOSTICS INC.","WELL LEAD MEDICAL CO., LTD.","TERUMO CORPORATION","GE MEDICAL SYSTEMS LLC","3 - R INDUSTRIA E COMERCIO LTDA","VATECH CO., LTD","VINNO TECHNOLOGY (SUZHOU) CO., LTD.","MEDTRONIC, INC.","BAUMER S.A.","NICKS PHARMA INDUSTRIA E COMERCIO DE PRODUTOS HOSPITALARES LTDA","SONOSCAPE MEDICAL CORP.","FOSHAN COXO MEDICAL INSTRUMENT CO., LTD.","ORTHOFIX SRL","ALFA MED SISTEMAS MEDICOS LTDA","ALFA MED SISTEMAS MEDICOS LTDA","GUILIN REFINE MEDICAL INSTRUMENT CO., LTD","QUANTEL MEDICAL (1 RUE DU BOIS JOLI)","MEDI HOUSE INDÚSTRIA E COMÉRCIO DE PRODUTOS CIRÚRGICOS E HOSPITALARES LTDA","OWANDY RADIOLOGY","ABBOTT MEDICAL","J. MORITA MFG. CORP.","SHENZHEN MINDRAY BIO-MEDICAL ELETRONICS CO.","CH TRINKS INDÚSTRIA COMÉRCIO E SERVIÇOS LTDA","LIEBEL FLARSHEIM COMPANY LLC",null,"REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","REACT TECHNOLOGY INDUSTRIA COMERCIO IMPORTACAO E EXPORTACAO DE PRODUTOS MEDICOS E HOSPITALARES LTDA","3M COMPANY","EUNSUNG GLOBAL CORPORATION",null,"DRTECH CORPORATION","IRAY TECHNOLOGY COMPANY LIMITED","NSK NAKANISHI INC.","LELTEK INC.","SILLMED INDUSTRIA E COMÉRCIO DE PRODUTOS EM SILICONE LTDA",null,null,"POLYPLUS INDUSTRIA E COMERCIO DE ARTEFATOS DE BORRACHA E PLASTICOS LTDA","NINGBO YUANYUAN 3F CO., LTD","BARD ACCESS SYSTEMS, INC.","3 - R INDUSTRIA E COMERCIO LTDA","XUZHOU KAIXIN ELECTRONIC INSTRUMENT CO., LTD.","TERUMO BCT INC",null,"TIDI® Products, LLC","DMETEC CO., LTD.","VAVE HEALTH INC.","CH TRINKS INDÚSTRIA COMÉRCIO E SERVIÇOS LTDA","SHANGHAI UNITED IMAGING HEALTHCARE CO. LTD.","NEUROSOFT LTD","FIXX INDUSTRIA E COMERCIO DE PRODUTOS MEDICOS E ODONTOLOGICOS LTDA",null,"CHISON MEDICAL TECHNOLOGIES CO., LTD.","ZHENGZHOU PZ LASER SLIM TECHNOLOGY CO., LTD.","OWANDY RADIOLOGY","ATRICURE, INC","CONTOURLINE EQUIPAMENTOS MEDICOS E DIAGNOSTICOS LTDA","MACCURA BIOTECHNOLOGY CO LTD","LAP GMBH LASER APPLIKATIONEN","ECEL INDUSTRIA E COMERCIO LTDA.","SHENZHEN MINDRAY BIO-MEDICAL ELECTRONICS CO., LTD","GUANGZHOU SONOSTAR TECHNOLOGIES CO","ANNTOM MEDICA LIMITED","Cremer S.A","INTERNATIONAL ISOTOPES, INC","SIEMENS HEALTHCARE DIAGNOSTICS PRODUCTS LIMITED","TEXTIL INES LTDA","TEXTIL INES LTDA","SHANGHAI UNITED IMAGING HEALTHCARE CO. LTD.","Vida Biotecnologia Ltda - ME","ULTRAMED INDUSTRIA DE PRODUTOS HOSPITALARES LTDA",null,"CH TRINKS INDÚSTRIA COMÉRCIO E SERVIÇOS LTDA","IN VITRO DIAGNOSTICA LTDA","Target Tape Inc.","ACCURAY INCORPORATED","ZHUHAI MEIHUA MEDICAL TECHNOLOGY LIMITED","ZHUHAI MEIHUA MEDICAL TECHNOLOGY LIMITED","GE MEDICAL SYSTEMS ULTRASOUND AND PRIMARY CARE DIAGNOSTICS, LLC.","EPSILON ELETRONIK SAN VE TIC A.S.","EPSILON ELETRONIK SAN VE TIC A.S.","EPSILON ELETRONIK SAN VE TIC A.S.","EPSILON ELETRONIK SAN VE TIC A.S.","MED.PLACE TECNOLOGIA LTDA","POLAR FIX INDUSTRIA E COMERCIO DE PRODUTOS HOSPITALARES LTDA",null,null,"VITROMED HEALTHCARE",null,"MICROPORT UROCARE (JIAXING) CO., LTD.","MICROPORT UROCARE (JIAXING) CO., LTD.","PAGANIN E CIA LTDA",null,"TERUMO BCT INC","RICHARD WOLF GMBH","DENTALFILM SRL","DRTECH CORPORATION",null,"BDP - BIODINÂMICA DENTAL PRODUCTS LDA","IRAY TECHNOLOGY COMPANY LTD.","SHENZHEN KENID MEDICAL DEVICES CO., LTD","GC Europe N.V.","CEFLA S.C.",null,"SIEMENS HEALTHCARE DIAGNOSTICS PRODUCTS LIMITED",null,"CARERAY DIGITAL MEDICAL TECHNOLOGY CO., LTD.","CARERAY DIGITAL MEDICAL TECHNOLOGY CO., LTD.","lotus industria e comercio ltda","KLUG INDUSTRIA QUIMICA E DE COSMETICOS LTDA","safe life distribuidora de produtos para saude ltda","SIEMENS HEALTHCARE DIAGNOSTICS INC.","GM DOS REIS INDUSTRIA E COMERCIO LTDA",null,"HANGZHOU WANDONG ELECTRONIC CO. LTD","SIEMENS HEALTHCARE DIAGNOSTICS PRODUCTS LIMITED","SIEMENS HEALTHCARE DIAGNOSTICS PRODUCTS LIMITED","ABBOTT MEDICAL","SUTTER MEDIZINTECHNIK GMBH","LG ELECTRONICS INC.","WIENER LABORATÓRIOS S.A.I.C.","TST RAKOR VE TIBBI ALETLER SANAYI VE TICARET LIMITED SIRKETI","SIEMENS HEALTHCARE GMBH","TENTECH INC","Nanosens Ltda",null,null,"POLYPLUS INDUSTRIA E COMERCIO DE ARTEFATOS DE BORRACHA E PLASTICOS LTDA","ITS DO BRASIL INDUSTRIA E COMÉRCIO DE PRODUTOS MÉDICOS LTDA"]},"columns":[{"id":"NUMERO_REGISTRO_CADASTRO","name":"Reg. ANVISA","type":"character","width":125,"style":{"fontWeight":"bold"}},{"id":"NOME_TECNICO","name":"Classificação","type":"character","minWidth":170,"style":{"fontWeight":"bold"}},{"id":"NOME_COMERCIAL","name":"Nome Comercial","type":"character","minWidth":160},{"id":"CLASSE_RISCO","name":"Risco","type":"character","width":75,"align":"center"},{"id":"DETENTOR_REGISTRO_CADASTRO","name":"Detentor","type":"character","minWidth":150},{"id":"NOME_FABRICANTE","name":"Fabricante","type":"character","minWidth":150}],"resizable":true,"searchable":true,"defaultPageSize":8,"highlight":true,"striped":true,"compact":true,"theme":{"backgroundColor":"transparent","borderColor":"rgba(148, 163, 184, 0.2)","stripedColor":"rgba(148, 163, 184, 0.06)","highlightColor":"rgba(0, 86, 179, 0.08)","headerStyle":{"fontWeight":700,"fontSize":"0.8rem","textTransform":"uppercase","letterSpacing":"0.03em","borderBottom":"2px solid rgba(148, 163, 184, 0.3)"}},"dataKey":"a742c85c7530136fce21ac61e9a7280b"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-title="Contratações Públicas em Saúde (PNCP)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Contratações Públicas em Saúde (PNCP)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-ceaf17ebdf4ee6dc416e" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-ceaf17ebdf4ee6dc416e">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"ORGAO_NOME":["SECRETARIA DE ESTADO DA SAUDE - SES","FUNDACAO DE CULTURA E ARTE APERIPE DE SERGIPE - FUNCAP/SE","MUNICIPIO DE SAO MIGUEL DAS MISSOES","FUNDO ESTADUAL DE DEFESA DOS DIREITOS DO CONSUMIDOR","FUNDO ESTADUAL DE DEFESA DOS DIREITOS DO CONSUMIDOR","MUNICIPIO DE PARAISO DO SUL","FUNDACAO ESPACO CULTURAL DA PARAIBA FUNESC","SECRETARIA DE ESTADO DA SAUDE - SES","MUNICIPIO DE PADRE MARCOS","SECRETARIA DE ESTADO DA SAUDE - SES","MUNICIPIO DE PRINCESA","SECRETARIA DE ESTADO DA SAUDE - SES","SECRETARIA DE ESTADO DA SAUDE - SES","SECRETARIA DE ESTADO DA SAUDE - SES","TRIBUNAL REGIONAL ELEITORAL DE RORAIMA","SECRETARIA DE ESTADO DA SAUDE - SES","SECRETARIA DE ESTADO DA SAUDE - SES","FUNDO ESTADUAL DE DEFESA DOS DIREITOS DO CONSUMIDOR","FUNDO ESTADUAL DE DEFESA DOS DIREITOS DO CONSUMIDOR","MUNICIPIO DE MONCAO - CAMARA MUNICIPAL","MUNICIPIO DE MONCAO - CAMARA MUNICIPAL","CAMARA MUNICIPAL DE SERRINHA DOS PINTOS","FUNDO ESTADUAL DE DEFESA DOS DIREITOS DO CONSUMIDOR","MUNICIPIO DE WESTFALIA","MUNICIPIO DE WESTFALIA","COMANDO DO EXERCITO","MUNICIPIO DE WESTFALIA","MUNICIPIO DE WESTFALIA","MUNICIPIO DE LENCOIS PAULISTA","TRIBUNAL REGIONAL ELEITORAL DE RORAIMA","MUNICIPIO DE LENCOIS PAULISTA","MUNICIPIO DE WESTFALIA","MUNICIPIO DE LENCOIS PAULISTA","MUNICIPIO DE LENCOIS PAULISTA","MUNICIPIO DE LENCOIS PAULISTA","MUNICIPIO DE LENCOIS PAULISTA","MUNICIPIO DE LENCOIS PAULISTA","MUNICIPIO DE SETE DE SETEMBRO","POLICIA MILITAR DO ESTADO DE MINAS GERAIS","FUNDACAO OSWALDO CRUZ","MUNICIPIO DE SAO JOSE DO MANTIMENTO","PMSP - EMPRESA DE TEC. DA INFORMAÇÃO - PRODAM","MINISTERIO DA SAUDE","MUNICIPIO DE MARAU","MUNICIPIO DE GODOFREDO VIANA","SECRETARIA DE ESTADO DE GOVERNO","COMANDO DO EXERCITO","MUNICIPIO DE INHAPIM","MUNICIPIO DE SOURE","MUNICIPIO DE MAR VERMELHO","EMPRESA BRASILEIRA DE SERVICOS HOSPITALARES - EBSERH","MUNICIPIO DE JUQUIA","UNIVERSIDADE FEDERAL DO AGRESTE DE PERNAMBUCO - UFAPE","CIEDEPAR - CONSORCIO INTERMUNICIPAL DE EDUCACAO E ENSINO DO PARANA","UNIVERSIDADE FEDERAL DE SAO PAULO","EMPRESA BRASILEIRA DE SERVICOS HOSPITALARES - EBSERH","TRIBUNAL REGIONAL ELEITORAL DE ALAGOAS","UNIVERSIDADE FEDERAL DA BAHIA","MINISTERIO DA SAUDE","MUNICIPIO DE ROLANTE","COMANDO DO EXERCITO","MUNICIPIO DE SOURE","SUPERIOR TRIBUNAL DE JUSTICA","MUNICIPIO DE PALMEIRAS","COMANDO DO EXERCITO","MINISTERIO DA SAUDE","MUNICIPIO DE ITAPARICA","TRIBUNAL REGIONAL ELEITORAL DE SAO PAULO","MUNICIPIO DE AREIA BRANCA","FUNDACAO MUNICIPAL DE SAUDE DE SAO LEOPOLDO","ESTADO DO MARANHAO - SECRETARIA DE ESTADO DE GOVERNO","SECRETARIA DE ESTADO DA SAUDE - SES","UNIVERSIDADE FEDERAL DA BAHIA","UNIVERSIDADE FEDERAL FLUMINENSE","MUNICIPIO DE FLORES DO PIAUI","COMANDO DO EXERCITO","MUNICIPIO DE GODOFREDO VIANA","MINISTERIO DA SAUDE","AGENCIA NACIONAL DO PETROLEO, GAS NATURAL E BIOCOMBUSTIVEIS","COMANDO DA AERONAUTICA","UNIVERSIDADE FEDERAL DA BAHIA","MINISTERIO DA CIDADANIA","JUSTICA FEDERAL DE PRIMEIRA INSTANCIA","PMSP - EMPRESA DE TEC. DA INFORMAÇÃO - PRODAM","MINISTERIO DA SAUDE","MUNICIPIO DE CARLOS BARBOSA","MUNICIPIO DE AFRANIO","MUNICIPIO DE SOURE","INSTITUTO FEDERAL DE EDUCACAO, CIENCIA E TECNOLOGIA DE GOIAS","MUNICIPIO DE INHAPIM","POLICIA MILITAR DO ESTADO DE MINAS GERAIS","CANGUARETAMA CAMARA MUNICIPAL","FUNDACAO DE SAUDE SAPUCAIA DO SUL","COMANDO DA MARINHA","MUNICIPIO DE CAPAO DO CIPO","MUNICIPIO DE SANTO CRISTO","POLICIA MILITAR DO ESTADO DE MINAS GERAIS","MUNICIPIO DE SAO JOSE DO MANTIMENTO","PRESIDENCIA DA REPUBLICA","INSTITUTO FEDERAL DE EDUCACAO, CIENCIA E TECNOLOGIA DE SAO PAULO"],"OBJETO_COMPRA":["AQUISIÇÃO EMERGENCIAL DE MATERIAIS MÉDICOS ","AQUISIÇÃO DE 16 (DEZESSEIS) APARELHOS DE AR-CONDICIONADO, DESTINADOS ÀS UNIDADES ADMINISTRATIVAS, OPERACIONAIS E CULTURAIS DA FUNDAÇÃO DE CULTURA E ARTE APERIPÊ DE SERGIPE – FUNCAP, REUNIDOS EM LOTE ÚNICO, NOS TERMOS DA TABELA ABAIXO, CONFORME ESPECIFICAÇÕES ESTABELECIDAS NESTE INSTRUMENTO. O OBJETO COMPREENDE EXCLUSIVAMENTE O FORNECIMENTO DOS BENS, COM ENTREGA NOS LOCAIS INDICADOS PELA FUNCAP, NÃO ABRANGENDO SERVIÇOS DE INSTALAÇÃO, INFRAESTRUTURA ELÉTRICA, TUBULAÇÃO, SUPORTES, DRENO OU QUALQUER OUTRO SERVIÇO.","Alienação direta dos lotes n°02, 03 e 04 da quadra 49, os referidos lotes são remanescentes do leilão 02/2026, ocorrido no dia 26/08/2026, ocasião em que restou deserto/fracassado por ausência de arrematantes durante a sessão pública.","CONTRATAÇÃO DE EMPRESA PARA MONTAGEM DE ESTRUTURA FÍSICA ADEQUADA PARA A REALIZAÇÃO DE MUTIRÃO EM CG","MATERIAIS DESCARTÁVEIS E NUTRIÇÃO PARA ATENDER O PROCON-PB E SEUS NÚCLEOS.","Contratação de empresa especializada para prestação de serviços de manutenção corretiva de carroceria.","OUTROS SERVIÇOS DE TERCEIROS - PESSOA JURIDICA (CONTRATAÇÃO DE EMPRESA ESPECIALIZADA EM SERVIÇOS GRÁFICOS)","AQUISIÇÃO DE ÁGUA DESTILADA","Contratação de empresa para implantação, instalação, locação e manutenção de sistema de radiocomunicação para a Base do SAMU de Padre Marcos-PI, com integração à Central de Regulação. Lote 01: implantação e instalação; Lote 02: locação e manutenção de equipamentos por 12 meses. Processo Administrativo nº 070/2026.","AQUISIÇÃO DE FIOS CIRURGICOS","CONTRATAÇÃO DE SERVIÇOS MÉDICOS PERICIAIS PRESENCIAIS PARA COMPOSIÇÃO DE JUNTAS MÉDICAS DESTINADAS À AVALIAÇÃO PARA READAPTAÇÃO FUNCIONAL E À REAVALIAÇÃO DE SERVIDORES READAPTADOS DO MUNICÍPIO DE PRINCESA/SC, INCLUSIVE PARA VERIFICAÇÃO DA POSSIBILIDADE DE RETORNO ÀS ATRIBUIÇÕES DO CARGO DE ORIGEM, COM EMISSÃO DE LAUDO ÚNICO CONJUNTO.","AQUISIÇÃO DE SONDAS DE HIPOSPÁDIA","AQUISIÇÃO DE SONDAS DE GASTROSTOMIA","AQUISIÇÃO DE SONDAS DE GASTROSTOMIA","O objeto do presente instrumento é a contratação de empresa especializada para prestação de serviços de limpeza/manutenção de 1.180 painéis fotovoltaicos instalados na Sede do Tribunal Regional Eleitoral de Roraima e nos Cartórios Eleitorais da 1ª à 8ª Zona Eleitoral, com fornecimento de mão de obra, equipamentos, materiais, insumos e todos os recursos necessários à execução, conforme condições e exigências estabelecidas neste instrumento e no Termo de Referência.","AQUISIÇÃO DE MATERIAL MÉDICO E HOSPITALAR","AQUISIÇÃO DE GÁS LIQUEFEITO DE PETRÓLEO, COM BOTIJÃO EM COMODATO, CARGA COM 45 KG","CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS DE PUBLICIDADE E DIVULGAÇÃO INSTITUCIONAL POR MEIO DE MÍDIA EXTERIOR OUTDOOR","SERVIÇO DE FORNECIMENTO E INSTALAÇÃO DE VIDROS CONFORME TR, PARA NÚCLEO DO CITIMIX E SEDE DO PROCON EM CG","Aquisição de eletrodomésticos e portáteis: liquidificador, micro-ondas, sanduicheira e correlatos","Contratação de empresa para fornecimento de link para acesso à internet a ser instalado em ponto central da Câmara Municipal de Monção – MA, com disponibilidade do Serviço 07 dias por semana/24 horas por dia","CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS COM FORNECIMENTO E INSTALAÇÃO DE MÓVEL PROJETADO DESTINADO AO GABINETE PRESIDENCIAL DO PODER LEGISLATIVO DE SERRINHA DOS PINTOS/RN, CONFORME ESPECIFICAÇÕES DO TERMO DE REFERÊNCIA","AQUISIÇÃO DE MATERIAL DE EXPEDIENTE PARA ATENDER O PROCON-PB E SEUS NÚCLEOS.","Aquisição de peças e serviços para manutenção da escavadeira ESC0003","Aquisição de peças e serviços para manutenção da retroescavadeira placa IQZ6414","Contratação de serviço técnico especializado de manutenção corretiva por escopo fechado para Aeronave Remotamente Pilotada (RPA/Drone), modelo DJI Mavic 2, incluindo fornecimento e substituição de peças estruturais originais (braço de propulsão e carcaça), recomposição elétrica, atualização de firmware, calibração de sensores via software oficial (DJI Assistant 2), testes operacionais de bancada/voo e emissão de laudo técnico, com garantia mínima de 90 dias.","Aquisição de peça para manutenção da retroescavadeira IQZ6414","Aquisição de peças e serviços para manutenção do caminhão placa IVQ9F42","AQUISICAO DE PECAS DE REPOSICAO PARA VEICULOS E MAQUINAS","O objeto do presente instrumento é a contratação de empresa especializada para prestação, sob demanda, de serviços de coleta, lavagem, higienização, passadoria, pequenos reparos e entrega de togas e pelerines pertencentes ao Tribunal Regional Eleitoral de Roraima, conforme condições e exigências estabelecidas neste instrumento e no Termo de Referência.","AQUISICAO DE PECAS DE REPOSICAO PARA VEICULOS E MAQUINAS","Aquisição de peças e serviços para manutenção da escavadeira ESC0001","AQUISICAO DE PECAS DE REPOSICAO PARA VEICULOS E MAQUINAS","AQUISICAO DE PECAS DE REPOSICAO PARA VEICULOS E MAQUINAS","AQUISICAO DE PECAS DE REPOSICAO PARA VEICULOS E MAQUINAS","AQUISICAO DE BATERIA AUTOMOTIVA ","AQUISICAO DE PECAS DE REPOSICAO PARA VEICULOS E MAQUINAS","Aquisição de luvas de látex descartáveis para proteção das mãos durante a realização de pinturas e demais atividades desenvolvidas nas oficinas de artesanato do CRAS.","Compra de mobiliário para o Colégio Tiradentes da Polícia Militar (CTPM Uberlândia)","PRESTAÇÃO DE SERVIÇO DE LOCAÇÃO DE CONTEINER","Aquisição de materiais de construção, consistentes em telhas de concreto, tipo clássica/Slim, cor cinza, e cumeeiras de concreto compatíveis, destinados à execução e/ou conclusão das coberturas de 09 (nove) unidades habitacionais populares, no Município de São José do Mantimento/MG.","ontratação de empresa para prestação de serviços de SOC (Security Operations Center), SIEM (Security Information and Event Management), Implementação, Serviço Técnico Especializado, Serviços de Inteligência de Ameaças Cibernéticas (CTI) e Treinamento, para o período de 24 (vinte e quatro) meses, conforme edital e seus anexos.","REGISTRO DE PREÇOS PARA AQUISIÇÃO DE MATERIAL DE CONSUMO (EMBALAGEM DE PERFIL REGULAR (BOMBONA) E OUTROS), POR REPETIÇÃO","Aquisição de instrumentos musicais, equipamentos de sonorização, audiovisuais, de informática e demais materiais de apoio destinados ao desenvolvimento das atividades culturais da Secretaria Municipal de Cultura, Turismo e Eventos de Marau/RS, com recursos provenientes da Emenda Parlamentar nº 202628620017, vinculada ao Plano de Ação nº 09032026-095075.","Contratação de empresa para o futuro e eventual fornecimento de frutas e verduras para atender as necessidades da Secretaria Municipal de Assistência Social","Compra de SSD Interno Sata III, para compor o servidor de dados Dell PowerEdge R730, com garantia de 12 (doze) meses, sob a forma de entrega integral.","Contratação destinada à aquisição de equipamentos de movimentação e escavação de terra, conforme itens demandados no DFD 167/2026","REGISTRO DE PREÇOS PARA A CONTRATAÇÃO DE CLINICA ESPECIALIZADA PARA PRESTAR SERVIÇO EM CONSULTAS ORTOPÉDICAS COM SESSÕES DE NO MÍNIMO 30 MINUTOS, PARA ATENDERA AS NECESSIDADES DA SECRETARIA MUNICIPAL DE SAÚDE.","Contratação de empresa para prestação de serviços de locação de van (diária), visando atender as necessidades da prefeitura municipal de Soure/PA.","Registro de Preços para futura e eventual contratação de empresa especializada na prestação de serviços de locação de veículos destinados ao transporte de passageiros, compreendendo ônibus rodoviário tipo leito e vans com capacidade para 16 (dezesseis) e 20 (vinte) passageiros, todos com disponibilização de motorista, ao atendimento das demandas de deslocamento principalmente em viagens de Mar Vermelho/AL para Juazeiro do Norte/CE, em atendimento das necessidades do Município de Mar Vermelho/AL.","Registro de Preços para aquisição de produtos para saúde - Insumos da Endoscopia, a fim de atender às necessidades do Hospital Universitário Antônio Pedro (HUAP/UFF), Unidade Gestora (UG) 155915, pertencente à Rede da Empresa Brasileira de Serviços Hospitalares (Rede Ebserh), por um período de 12 (doze) meses","REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL AQUISIÇÃO DE GÊNEROS ALIMENTÍCIOS HORTIFRUTIGRANJEIROS PARA USO DA SECRETARIA MUNICIPAL DE ASSISTÊNCIA E DESENVOLVIMENTO SOCIAL DA PREFEITURA DO MUNICIPIO DE JUQUIÁ/SP","Aquisição de equipamentos de Tecnologia da Informação e Comunicação (TIC), destinados ao STI da Universidade Federal do Agreste de Pernambuco, Campus Garanhuns/PE. ","Registro de preços para futura e eventual aquisição de kits de materiais escolares e de conjuntos de estojo e mochila, destinados às redes públicas municipais de educação dos municípios consorciados ao CIEDEPAR, conforme as especificações, os quantitativos e as condições estabelecidas no Termo de Referência (Anexo II) e no Estudo Técnico Preliminar (Anexo I).","Contratação de serviços continuados de coleta, transporte externo e destinação final ambientalmente adequada de Resíduos Sólidos Urbanos (Classe II-A - Não Perigosos), para o Campus Guarulhos da Universidade Federal de São Paulo - UNIFESP","Registro de Preços para a aquisição de Produtos para Saúde - Insumos para o laboratório de análises clínicas para atender as necessidades do Hospital Universitário de Brasília.","Registro de Preços de CADEIRAS DE RODAS, conforme as especificações técnicas do Termo de Referência e seus anexos.,","OPME","AQUISIÇÃO DE MATERIAL DE CONSUMO (TUBO ENDOTRAQUEAL E OUTROS) - REPETIÇÃO DE LICITAÇÃO","Aquisição de materiais permanentes, equipamentos eletrônicos, equipamentos médicos e mobiliários destinados às Unidades Básicas de Saúde (UBS) do Município de Rolante/RS, com recursos financeiros repassados pelo Governo do Estado do Rio Grande do Sul, vinculados à execução das Portarias SES/RS nº 1.228/2025, nº 1.253/2025 e nº 160/2024.\n","Aquisição de equipamentos e materiais de instrução, balizamento e patrulha, para atender as necessidades do 6º Batalhão de Polícia do Exército eUnidades Gestoras participantes que integram o GCAL da 6ª RM, conforme condições, quantidades e exigências estabelecidas em Edital e seus anexos.","Contratação de empresa para prestação de serviços de locação de equipamentos laboratoriais, através de pregão eletrônico, visando suprir as necessidades da Secretaria Municipal de Saúde do Município de Soure/PA, todos com manutenção preventiva, assistência técnica e treinamento inclusos","Fornecimento de móveis em aço inoxidável.","Contratação de pessoa jurídica especializada para prestação de serviços de avaliação funcional domiciliar e elaboração de diagnóstico epidemiológico da população com 50 anos ou mais, visando subsidiar políticas públicas de longevidade e envelhecimento ativo e saudável do Município de Palmeiras/BA","Aquisição de material de expediente e limpeza para possibilitar o pleno funcionamento das atividades da vida vegetativa do Centro de Logística de Mísseis e Foguetes.","AQUISIÇÃO DE MATERIAL DE CONSUMO (ÁCIDOS GRAXOS ESSENCIAIS, CURATIVO E OUTROS) POR REPETIÇÃO","[LICITANET] - Registro de Preços para futura e eventual aquisição de veículos para\natender às necessidades dos órgãos municipais do Município de Itaparica/BA.","Contratação de serviços de copeiragem, garçonaria e respectiva supervisão a serem executados com regime de dedicação exclusiva de mão de obra.","Sistema de Registro de preços para futura e eventual contratação de empresa especializada na prestação de serviços de manutenção preventiva e corretiva de aparelhos de ar-condicionado, cortinas de ar, refrigeradores, geladeiras, frigobares, freezers e bebedouros, incluindo a instalação, desinstalação e o remanejamento de aparelhos de ar-condicionado e cortinas de ar, bem como o fornecimento e a substituição de peças, componentes e acessórios e a recarga de gás refrigerante, quando necessária, destinados ao atendimento das necessidades das Secretarias e demais órgãos da Prefeitura Municipal de Areia Branca/SE, conforme especificações do Anexo I – Termo de Referência.","Contratação de pessoa jurídica especializada para a prestação de serviços médicos assistenciais, de caráter complementar e sob demanda — destinada à transição assistencial durante a fase de convocação e posse dos aprovados no Processo Seletivo Simplificado (Legalle Concursos), à cobertura de especialidades sem quadro próprio e ao suprimento de ausências pontuais e absenteísmo —, por meio da disponibilização de profissionais médicos legalmente habilitados — abrangendo Psiquiatria, Medicina de Família e Comunidade, Clínica Geral, Plantão Médico no SAMU, Neuropediatria e Cardiologia — para atuação na Rede de Atenção Psicossocial (RAPS), na Atenção Primária à Saúde (APS) e na Rede de Urgência e Emergência (RUE/SAMU) sob gestão da Fundação Municipal de Saúde de São Leopoldo (FMS-SL).","Aquisição de equipamentos de vídeo, áudio, iluminação, informática e materiais funcionais, com os serviços acessórios de entrega, instalação, configuração, integração e treinamento operacional, destinados à montagem e à operação do estúdio audiovisual da Fundação Escola de Governo do Maranhão – Fundação EGMA, em 3 (três) lotes e 30 (trinta) itens, totalizando 101 (cento e uma) unidades, conforme as condições, as quantidades e as exigências estabelecidas no Edital e em seus anexos.","AQUISIÇÃO DE PAPEL A4","Aquisição de materiais médico hospitalares e Órteses, Próteses e Materiais Especiais (OPME)","Aquisição e Instalação de Transformador Trifásico a Seco de Potência 1000 kVA","[LICITANET] - Contratação de empresa especializada para a prestação de serviços de manutenção preventiva e corretiva de equipamentos odontológicos (gabinetes odontológicos, compressores, autoclaves odontológicas, fotopolimerizadores e canetas de alta e baixa rotação), sob demanda, mediante chamado técnico, no âmbito das unidades de saúde vinculadas à Secretaria Municipal de Saúde de Flores do Piauí – PI, conforme especificações, quantidades e valores constantes do Termo de Referência (Anexo I).","Aquisição de infraestrutura de Tecnologia da Informação (TI) para processamento de Inteligência Artificial on-premise.","Contratação de empresa para o futuro e eventual fornecimento de frutas e verduras para atender as necessidades da Secretaria Municipal de Saúde","A presente contratação tem por finalidade a futura aquisição de materiais destinados à realização de procedimentos de Medicina Regenerativa, visando atender às demandas assistenciais do serviço hospitalar e assegurar a disponibilidade de insumos específicos necessários à execução de terapias voltadas à reparação tecidual, recuperação funcional e controle da dor.","Solução de tecnologia da informação e comunicação de de manutenção corretiva, adaptativa, evolutiva e suporte técnico à solução integrada que contempla os sistemas de gestão do acervo de amostras de rochas e fluidos, e de dados técnicos georreferenciados da ANP","AQUISIÇÃO DE MATERIAIS PARA MANUTENÇÃO DE VIATURAS, MÁQUINAS E EQUIPAMENTOS DOTADOS DE MOTOR À COMBUSTÃO INTERNA, VISANDO ATENDER ÀS NECESSIDADES DO GAP-RF E ORGANIZAÇÕES MILITARES APOIADAS. ","MATERIAL MÉDICO HOSPITALAR (COM EQUIPAMENTO","Serviços de apoio à garantia da qualidade, gestão e governança de Tecnologia da Informação.","Registro de Preço, de microcomputadores padrão “mini desktop”, com suporte técnico on-site pelo prazo de 60 meses, para a Justiça Federal do Paraná e órgãos participantes: Justiça Federal de Santa Catarina, Justiça Federal do Rio Grande do Sul e Tribunal Regional Federal da 4ª Região.","Contratação de empresa especializada para a prestação de serviço comum de engenharia, de natureza continuada, com dedicação exclusiva de mão de obra, destinado à execução de serviços de manutenção preventiva e corretiva dos sistemas de climatização (ar-condicionado) instalados nas Unidades da PRODAM-SP, mediante disponibilização de 01 (um) Técnico de Refrigeração, incluindo a elaboração, implementação, atualização e acompanhamento do Plano de Manutenção, Operação e Controle – PMOC, a realização das atividades relacionadas à Qualidade do Ar Interior – QAI, bem como os demais serviços correlatos, pelo período de 12 (doze) meses, conforme Edital e seus anexos.","REGISTRO DE PREÇOS PARA AQUISIÇÃO DE MATERIAL DE CONSUMO (GEL ELETROCONDUTOR E OUTROS) REPETIÇÃO DE LICITAÇÃO\n","AQUISIÇÃO DE 01 (UM) BEBEDOURO DE ÁGUA POTÁVEL EM AÇO INOXIDÁVEL, COM 02 (DUAS) SAÍDAS PARA CONSUMO HUMANO, SENDO 01 (UMA) ACESSÍVEL APCD, E 01 (UMA) SAÍDA COM BACIA PARA ANIMAIS DE ESTIMAÇÃO (PET), COM SISTEMA DE FILTRAGEM E PREPAROS HIDRÁULICOS INCLUSOS.","[Portal de Compras Públicas] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NO FORNECIMENTO DE RECARGA DE GÁS GLP E AQUISIÇÃO VASILHAMES que a Secretaria Municipal de Saúde tem em atender as demandas das Unidades Básicas de Saúde, Hospital Municipal Maria Coelho Cavalcanti Rodrigues, CAPS, casa de apoio do programa TFD e Secretaria Municipal de visando atender as necessidades da população usuária do SUS do município de Afrânio/PE.","Contratação de empresa para fornecimento de bens de consumo (gêneros alimentícios), visando atender as demandas da Secretaria Municipal de Saúde do Município de Soure/PA.","Contratação de serviços de dedetização para Câmpus Goiânia do IFG","REGISTRO DE PREÇOS PARA A PRESTAÇÃO DE SERVIÇOS DE LANTERNAGEM, SOLDA AUTOMOTIVA E MECÂNICA ELÉTRICA, PARA ATENDER AS NECESSIDADES DESTE MUNICÍPIO.","Aquisição de materiais de informática para a 9ª Região da Polícia Militar","Registro de Preços para Contratação de pessoa jurídica para fabricar e fornecer mobiliário planejado sob medida, com entrega, montagem e instalação, e para fornecer mobiliário de linha, com entrega e montagem quando aplicável, conforme as especificações e os quantitativos dos anexos técnicos, no tocante à aquisição de bens permanentes, com atividades de montagem e instalação associadas ao fornecimento, para atender as necessidade do Poder Legislativo do Município de Canguaretama/RN.","CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA A EXECUÇÃO DE SERVIÇOS CONTÍNUOS DE COLETA, TRANSPORTE, TRATAMENTO AMBIENTALMENTE ADEQUADO E DESTINAÇÃO FINAL DOS RESÍDUOS DE SERVIÇOS DE SAÚDE (ABRANGENDO OS RESÍDUOS DO GRUPO \"A\" (INFECTANTES), GRUPO \"B\" (QUÍMICOS`) E GRUPO \"E\" (PERFUROCORTANTES E ESCARIFICANTES), INCLINDO O FORNECIMENTO DE BOMBONAS EM COMODATO E CAIXA COLETORAS PARA OS PERFUROCORTANTES), GERADOS NAS UNIDADES DE SAÚDE ADMINISTRADAS PELA FUNDAÇÃO DE SAÚDE DE SAPUCAIA DO SUL - HOSPITAL MUNICIPAL GETÚLIO VARGAS, CLINICA DA SAÚDE DA MULHER (CLISAM) E UNIDADE DE PRONTO ATENDIMENTO (UPA 24hs) DE SAPUCAIA DO SUL/RS","Aquisição de 1 (um) soprador de folhas a gasolina e de 1 (uma) roçadeira a gasolina para a manutenção do gramado e das áreas externas da Capitania Fluvial de Porto Velho.","AQUISIÇÃO EMERGENCIAL DE MATERIALDE CONSTRUÇÃO","SOLICITO CONTRATAÇÃO DE EMPRESA PARA MANUTENÇÃO CORRETIVA DO VEÍCULO MICROONIBUS M.BENZ SPRINTER ANO 2014 PLACA IVU-1836 .\nAÇÃO:2050 ACESSO:452(R$ 5.619,000\nAÇÃO: 2050 ACESSO: 457(R$ 1.650,00)","materiais de construção e de granitos","Contratação de empresa especializada para a prestação de serviços continuados de manutenção preventiva e corretiva de computadores, servidores, equipamentos de rede e demais componentes da infraestrutura de tecnologia da informação do Município de São José do Mantimento/MG.","Contratação de empresa especializada para a realização de manutenção preventiva e corretiva, com reposição de peças, nas bombas e filtro de combustível do Posto de Combustível da Presidência da República.","Contratação de serviços contínuos de copeiragem e auxílio administrativo, a serem executados com regime de dedicação exclusiva de mãode obra, com o fornecimento de materiais/insumos"],"MODALIDADE":["Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Dispensa","Pregão - Eletrônico","Pregão - Eletrônico","Dispensa","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Dispensa","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Dispensa","Pregão - Eletrônico","Pregão - Eletrônico","Dispensa","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Pregão - Eletrônico","Dispensa","Dispensa","Pregão - Eletrônico","Dispensa","Pregão - Eletrônico","Dispensa","Pregão - Eletrônico","Pregão - Eletrônico","Dispensa","Dispensa","Dispensa","Pregão - Eletrônico","Dispensa","Pregão - Eletrônico","Pregão - Eletrônico"],"VALOR_HOMOLOGADO":[9875718.62,64900,62000,46700,43337.6,39200,35880,30100,27500,25296,25000,21600,20800,20800,18006.8,17580,15920,14000,13100,10376,9000,8520,8193.74,5364.85,3728.83,3500,3000,2731.06,2680,2280,1351.63,1104.79,600,520,491.3,490,380,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"DATA_PUBLICACAO":["2026-12-12T02:00:07","2026-12-12T10:07:03","2026-12-12T03:00:41","2026-12-12T02:00:45","2026-12-12T02:00:41","2026-12-12T00:10:57","2026-12-12T02:00:32","2026-12-12T02:00:27","2026-12-12T11:07:15","2026-12-12T02:00:22","2026-12-12T07:49:01","2026-12-12T02:00:24","2026-12-12T02:00:16","2026-12-12T02:00:18","2026-12-12T08:44:51","2026-12-12T02:00:20","2026-12-12T02:00:29","2026-12-12T02:00:43","2026-12-12T02:00:34","2026-12-12T11:39:24","2026-12-12T10:30:38","2026-12-12T07:51:59","2026-12-12T02:00:37","2026-12-12T00:10:14","2026-12-12T00:10:35","2026-12-12T12:29:24","2026-12-12T00:10:30","2026-12-12T00:10:20","2026-12-12T13:20:32","2026-12-12T10:12:05","2026-12-12T13:23:37","2026-12-12T00:10:26","2026-12-12T13:28:08","2026-12-12T13:26:51","2026-12-12T13:24:36","2026-12-12T13:22:53","2026-12-12T13:25:47","2026-12-12T03:21:18","2026-12-12T09:11:45","2026-12-14T04:00:08","2026-12-12T11:56:52","2026-12-12T00:59:16","2026-12-14T04:00:09","2026-12-12T07:02:35","2026-12-13T22:59:31","2026-12-12T08:27:14","2026-12-14T04:00:08","2026-12-13T16:57:57","2026-12-12T08:42:08","2026-12-12T06:38:49","2026-12-14T04:00:07","2026-12-13T10:01:56","2026-12-12T08:01:55","2026-12-12T11:33:08","2026-12-14T04:00:06","2026-12-14T04:00:09","2026-12-14T04:00:06","2026-12-14T04:00:06","2026-12-14T04:00:06","2026-12-12T03:00:01","2026-12-14T04:00:05","2026-12-12T08:32:50","2026-12-14T04:00:04","2026-12-12T17:49:06","2026-12-14T04:00:04","2026-12-14T04:00:03","2026-12-14T00:14:13","2026-12-14T04:00:07","2026-12-13T23:58:12","2026-12-14T00:10:49","2026-12-12T15:29:43","2026-12-12T02:00:14","2026-12-14T04:00:05","2026-12-14T04:00:05","2026-12-12T07:14:19","2026-12-14T04:00:06","2026-12-13T22:52:26","2026-12-14T04:00:07","2026-12-14T04:00:07","2026-12-14T04:00:06","2026-12-14T04:00:08","2026-12-14T04:00:09","2026-12-14T04:00:09","2026-12-12T00:42:43","2026-12-14T04:00:08","2026-12-12T03:00:02","2026-12-12T11:46:26","2026-12-12T08:22:46","2026-12-12T09:52:01","2026-12-13T22:18:55","2026-12-12T09:47:13","2026-12-13T11:31:41","2026-12-14T00:10:55","2026-12-12T11:38:48","2026-12-12T03:06:07","2026-12-12T03:11:10","2026-12-12T14:50:36","2026-12-12T12:13:56","2026-12-14T04:00:07","2026-12-14T04:00:08"]},"columns":[{"id":"ORGAO_NOME","name":"Órgão","type":"character","minWidth":170,"style":{"fontWeight":"bold"}},{"id":"OBJETO_COMPRA","name":"Objeto","type":"character","minWidth":200},{"id":"MODALIDADE","name":"Modalidade","type":"character","width":120,"align":"center"},{"id":"VALOR_HOMOLOGADO","name":"Valor Homologado","type":"numeric","format":{"cell":{"digits":2,"separators":true,"currency":"BRL"},"aggregated":{"digits":2,"separators":true,"currency":"BRL"}},"width":140,"align":"right"},{"id":"DATA_PUBLICACAO","name":"Publicação","type":"character","width":105,"align":"center"}],"resizable":true,"searchable":true,"defaultPageSize":8,"highlight":true,"striped":true,"compact":true,"theme":{"backgroundColor":"transparent","borderColor":"rgba(148, 163, 184, 0.2)","stripedColor":"rgba(148, 163, 184, 0.06)","highlightColor":"rgba(0, 86, 179, 0.08)","headerStyle":{"fontWeight":700,"fontSize":"0.8rem","textTransform":"uppercase","letterSpacing":"0.03em","borderBottom":"2px solid rgba(148, 163, 184, 0.3)"}},"dataKey":"69c2cc5aac571463285aea88ab3eac20"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden">
+
+</div>
+</div>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+</div> <!-- /content -->
+
+<script type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (_event) {
+  if (window.bslib.Card) {
+    window.bslib.Card.initializeAllCards();
+  }
+}); 
+</script>
+  
+
+
+
+</body></html>

@@ -31,10 +31,8 @@ deploy-site:
   stage: deploy
   image: alpine:latest
   script:
-    # Garante a existência do diretório de dashboards
-    - mkdir -p /storage/cinas-website/html/dashboards
-    # Limpa o destino no ZFS preservando o diretório dashboards
-    - find /storage/cinas-website/html/ -mindepth 1 -maxdepth 1 ! -name 'dashboards' -exec rm -rf {} +
+    # Limpa o destino no ZFS e copia o site completo (incluindo docs/dashboards/)
+    - rm -rf /storage/cinas-website/html/*
     # Copia o conteúdo do site (docs) para o servidor web
     - cp -R docs/* /storage/cinas-website/html/
     # Obtém o GID do servidor web (ex: www-data) a partir da pasta raiz html

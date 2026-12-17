@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Medicamentos, Regulação &amp; SUS – Data Lake</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b3fc5994b94c9e0fb6e4210487198430.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d6b197428ad7f324efe281e92408ec1b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-b3fc5994b94c9e0fb6e4210487198430.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-dashboard/quarto-dashboard.js"></script>
+<script src="site_libs/quarto-dashboard/stickythead.js"></script>
+
+
+
+<script src="site_libs/quarto-dashboard/web-components.js" type="module"></script>
+<script src="site_libs/quarto-dashboard/components.js"></script>
+
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<script src="site_libs/core-js-2.5.3/shim.min.js"></script>
+<script src="site_libs/react-18.2.0/react.min.js"></script>
+<script src="site_libs/react-18.2.0/react-dom.min.js"></script>
+<script src="site_libs/reactwidget-2.0.0/react-tools.js"></script>
+<link href="site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+<script src="site_libs/reactable-binding-0.4.5/reactable.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="quarto-dashboard nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-content">Pular para o conteúdo principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/logo_CINAS_e_IPEN_160x83.png" alt="Logo CINAS e IPEN" class="navbar-logo light-content">
+    <img src="./images/logo_CINAS_e_IPEN_160x83.png" alt="Logo CINAS e IPEN" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Data Lake</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Panorama</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-saúde-pública" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Saúde Pública</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-saúde-pública">    
+        <li>
+    <a class="dropdown-item" href="./datasus.html">
+ <span class="dropdown-text">DATASUS (SIH, SIA, SINAN, SIM, CNES)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./oncologia.html">
+ <span class="dropdown-text">Oncologia (FOSP &amp; POBR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./regulacao.html">
+ <span class="dropdown-text">Medicamentos &amp; SUS (ANVISA, CMED, CONITEC)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ans.html">
+ <span class="dropdown-text">Saúde Suplementar (ANS)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-clima--social" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Clima &amp; Social</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-clima--social">    
+        <li>
+    <a class="dropdown-item" href="./demografia.html">
+ <span class="dropdown-text">Demografia &amp; Inquéritos (IBGE, PNS, Vigitel)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./clima.html">
+ <span class="dropdown-text">Clima &amp; Meio Ambiente (INMET, INPE, CETESB)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./ipea.html">
+ <span class="dropdown-text">Vulnerabilidade &amp; IDHM (IPEA)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./pesquisa.html"> 
+<span class="menu-text">Pesquisa</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./governanca.html"> 
+<span class="menu-text">Governança</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./../datalake.html"> 
+<span class="menu-text">← Voltar ao Site</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://git.cinas.ipen.br"> <i class="bi bi-gitlab" role="img" aria-label="GitLab CINAS">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/company/cinasgroup"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn CINAS">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro" aria-label="Alternar modo escuro"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+<header id="quarto-dashboard-header">
+<nav class="navbar navbar-expand-md slim" data-bs-theme="dark">
+  <div class="navbar-container container-fluid">
+    <button class="navbar-toggler hidden" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-collapse" aria-controls="dashboard-collapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>    
+
+
+    <div class="navbar-brand-container">
+
+
+      <div class="navbar-title">
+        <div class="navbar-title-text"><a href="#">Medicamentos, Regulação &amp; SUS</a></div>
+        
+        
+      </div>
+    </div>
+</div>
+</nav>
+</header></header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar quarto-dashboard-content bslib-gap-spacing html-fill-container dashboard-scrolling" tabindex="-1" role="main">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+
+<div class="bslib-grid-item html-fill-item bslib-grid" data-layout="flow" style="display: grid; grid-template-rows: 115px minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-primary html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-capsule"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">Preços CMED (Apresentações)</div><div class="cinas-kpi-value html-fill-item html-fill-container">26.634</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-success html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-patch-check-fill"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">Registros Ativos ANVISA</div><div class="cinas-kpi-value html-fill-item html-fill-container">32.973</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-info html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-shield-exclamation"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">Notificações VigiMed</div><div class="cinas-kpi-value html-fill-item html-fill-container">378.201</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="cinas-kpi-card tone-warning html-fill-item html-fill-container"><div class="cinas-kpi-icon html-fill-item html-fill-container"><i class="bi bi-journal-check"></i></div><div class="cinas-kpi-body html-fill-item html-fill-container"><div class="cinas-kpi-title html-fill-item html-fill-container">Deliberações SUS (CONITEC)</div><div class="cinas-kpi-value html-fill-item html-fill-container">1.128</div></div></div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-title="Apresentações CMED por Tipo de Produto" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Apresentações CMED por Tipo de Produto
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-487dca580ff56c56e710" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-487dca580ff56c56e710">{"x":{"data":[{"orientation":"h","width":0.60000000000000009,"base":0,"x":[3],"y":[1],"text":"reorder(tipo_produto, total): Radiofármaco<br />total:    3<br />total:    3","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(222,245,229,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999987,"base":0,"x":[44],"y":[2],"text":"reorder(tipo_produto, total): Produto de Terapia Avançada<br />total:   44<br />total:   44","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(220,244,228,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[50],"y":[3],"text":"reorder(tipo_produto, total): -<br />total:   50<br />total:   50","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(219,244,228,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[321],"y":[4],"text":"reorder(tipo_produto, total): Fitoterápico<br />total:  321<br />total:  321","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(203,239,220,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[1605],"y":[5],"text":"reorder(tipo_produto, total): Biológico<br />total: 1605<br />total: 1605","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(123,213,182,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[2090],"y":[6],"text":"reorder(tipo_produto, total): Específico<br />total: 2090<br />total: 2090","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(94,202,172,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[3751],"y":[7],"text":"reorder(tipo_produto, total): Novo<br />total: 3751<br />total: 3751","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(57,156,169,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000053,"base":0,"x":[8945],"y":[8],"text":"reorder(tipo_produto, total): Similar<br />total: 8945<br />total: 8945","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(33,24,42,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000142,"base":0,"x":[9825],"y":[9],"text":"reorder(tipo_produto, total): Genérico<br />total: 9825<br />total: 9825","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(11,4,5,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[9825,8945,3751,2090,1605,321,50,44,3],"y":[9,8,7,6,5,4,3,2,1],"text":["9.825","8.945","3.751","2.090","1.605","  321","   50","   44","    3"],"hovertext":["reorder(tipo_produto, total): Genérico<br />total: 9825<br />total: 9825<br />format(total, big.mark = \".\"): 9.825","reorder(tipo_produto, total): Similar<br />total: 8945<br />total: 8945<br />format(total, big.mark = \".\"): 8.945","reorder(tipo_produto, total): Novo<br />total: 3751<br />total: 3751<br />format(total, big.mark = \".\"): 3.751","reorder(tipo_produto, total): Específico<br />total: 2090<br />total: 2090<br />format(total, big.mark = \".\"): 2.090","reorder(tipo_produto, total): Biológico<br />total: 1605<br />total: 1605<br />format(total, big.mark = \".\"): 1.605","reorder(tipo_produto, total): Fitoterápico<br />total:  321<br />total:  321<br />format(total, big.mark = \".\"):   321","reorder(tipo_produto, total): -<br />total:   50<br />total:   50<br />format(total, big.mark = \".\"):    50","reorder(tipo_produto, total): Produto de Terapia Avançada<br />total:   44<br />total:   44<br />format(total, big.mark = \".\"):    44","reorder(tipo_produto, total): Radiofármaco<br />total:    3<br />total:    3<br />format(total, big.mark = \".\"):     3"],"textfont":{"size":12.09448818897638,"color":"rgba(100,116,139,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":29.283520132835207,"r":53.134080531340821,"b":43.23785803237859,"l":174.74470734744716},"plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)","font":{"color":"#64748b","family":"Open Sans, sans-serif","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0,11790],"tickmode":"array","ticktext":["0","3000","6000","9000"],"tickvals":[0,3000,6000,9000],"categoryorder":"array","categoryarray":["0","3000","6000","9000"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"<b> Apresentações <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,9.5999999999999996],"tickmode":"array","ticktext":["Radiofármaco","Produto de Terapia Avançada","-","Fitoterápico","Biológico","Específico","Novo","Similar","Genérico"],"tickvals":[1,2,3,4,5,6,6.9999999999999991,8,9],"categoryorder":"array","categoryarray":["Radiofármaco","Produto de Terapia Avançada","-","Fitoterápico","Biológico","Específico","Novo","Similar","Genérico"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"<b>  <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"transparent","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative","autosize":true},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"source":"A","attrs":{"2fac45c2eb47":{"x":{},"y":{},"fill":{},"type":"bar"},"2fac42d9d7f02":{"x":{},"y":{},"fill":{},"label":{}}},"cur_data":"2fac45c2eb47","visdat":{"2fac45c2eb47":["function (y) ","x"],"2fac42d9d7f02":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-title="Top 10 Substâncias por Variedade Comercial (CMED)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Top 10 Substâncias por Variedade Comercial (CMED)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-c03b34cc5a4bcaa1c58c" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-c03b34cc5a4bcaa1c58c">{"x":{"data":[{"orientation":"h","width":0.60000000000000009,"base":0,"x":[174],"y":[1],"text":"reorder(str_trunc(substancia, 24), total): CLORIDRATO DE CICLOBE...<br />total: 174<br />total: 174","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(253,231,37,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999987,"base":0,"x":[192],"y":[2],"text":"reorder(str_trunc(substancia, 24), total): LEVETIRACETAM<br />total: 192<br />total: 192","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(217,225,55,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[205],"y":[3],"text":"reorder(str_trunc(substancia, 24), total): OXALATO DE ESCITALOPRAM<br />total: 205<br />total: 205","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(190,221,64,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[208],"y":[4],"text":"reorder(str_trunc(substancia, 24), total): HEMITARTARATO DE ZOLP...<br />total: 208<br />total: 208","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(184,219,66,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[215],"y":[5],"text":"reorder(str_trunc(substancia, 24), total): IBUPROFENO<br />total: 215<br />total: 215","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(169,217,71,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[220],"y":[6],"text":"reorder(str_trunc(substancia, 24), total): PREGABALINA<br />total: 220<br />total: 220","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(157,215,73,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[225],"y":[7],"text":"reorder(str_trunc(substancia, 24), total): ROSUVASTATINA CÁLCICA<br />total: 225<br />total: 225","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(145,213,76,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000053,"base":0,"x":[256],"y":[8],"text":"reorder(str_trunc(substancia, 24), total): CLORIDRATO DE ONDANSE...<br />total: 256<br />total: 256","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(100,194,102,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000142,"base":0,"x":[388],"y":[9],"text":"reorder(str_trunc(substancia, 24), total): RIVAROXABANA<br />total: 388<br />total: 388","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(60,92,138,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000142,"base":0,"x":[475],"y":[10],"text":"reorder(str_trunc(substancia, 24), total): COLECALCIFEROL<br />total: 475<br />total: 475","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(68,1,84,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[475,388,256,225,220,215,208,205,192,174],"y":[10,9,8,7,6,5,4,3,2,1],"text":[475,388,256,225,220,215,208,205,192,174],"hovertext":["reorder(str_trunc(substancia, 24), total): COLECALCIFEROL<br />total: 475<br />total: 475<br />total: 475","reorder(str_trunc(substancia, 24), total): RIVAROXABANA<br />total: 388<br />total: 388<br />total: 388","reorder(str_trunc(substancia, 24), total): CLORIDRATO DE ONDANSE...<br />total: 256<br />total: 256<br />total: 256","reorder(str_trunc(substancia, 24), total): ROSUVASTATINA CÁLCICA<br />total: 225<br />total: 225<br />total: 225","reorder(str_trunc(substancia, 24), total): PREGABALINA<br />total: 220<br />total: 220<br />total: 220","reorder(str_trunc(substancia, 24), total): IBUPROFENO<br />total: 215<br />total: 215<br />total: 215","reorder(str_trunc(substancia, 24), total): HEMITARTARATO DE ZOLP...<br />total: 208<br />total: 208<br />total: 208","reorder(str_trunc(substancia, 24), total): OXALATO DE ESCITALOPRAM<br />total: 205<br />total: 205<br />total: 205","reorder(str_trunc(substancia, 24), total): LEVETIRACETAM<br />total: 192<br />total: 192<br />total: 192","reorder(str_trunc(substancia, 24), total): CLORIDRATO DE CICLOBE...<br />total: 174<br />total: 174<br />total: 174"],"textfont":{"size":12.09448818897638,"color":"rgba(100,116,139,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":29.283520132835207,"r":46.492320464923218,"b":43.23785803237859,"l":157.21046077210468},"plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)","font":{"color":"#64748b","family":"Open Sans, sans-serif","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0,560.5],"tickmode":"array","ticktext":["0","100","200","300","400","500"],"tickvals":[0,100,200,300,400,500],"categoryorder":"array","categoryarray":["0","100","200","300","400","500"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"<b> Total de Apresentações <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,10.6],"tickmode":"array","ticktext":["CLORIDRATO DE CICLOBE...","LEVETIRACETAM","OXALATO DE ESCITALOPRAM","HEMITARTARATO DE ZOLP...","IBUPROFENO","PREGABALINA","ROSUVASTATINA CÁLCICA","CLORIDRATO DE ONDANSE...","RIVAROXABANA","COLECALCIFEROL"],"tickvals":[1,2,3,4,5,6.0000000000000009,7,8,9,10],"categoryorder":"array","categoryarray":["CLORIDRATO DE CICLOBE...","LEVETIRACETAM","OXALATO DE ESCITALOPRAM","HEMITARTARATO DE ZOLP...","IBUPROFENO","PREGABALINA","ROSUVASTATINA CÁLCICA","CLORIDRATO DE ONDANSE...","RIVAROXABANA","COLECALCIFEROL"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"<b>  <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"transparent","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative","autosize":true},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"source":"A","attrs":{"2fac44354ebf7":{"x":{},"y":{},"fill":{},"type":"bar"},"2fac443052583":{"x":{},"y":{},"fill":{},"label":{}}},"cur_data":"2fac44354ebf7","visdat":{"2fac44354ebf7":["function (y) ","x"],"2fac443052583":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-title="Catálogo de Medicamentos e Preços Teto CMED (Amostra Interativa)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Catálogo de Medicamentos e Preços Teto CMED (Amostra Interativa)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-70af0f4a32306c05225e" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-70af0f4a32306c05225e">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"substancia":["21-ACETATO DE DEXAMETASONA;CLOTRIMAZOL","ABATACEPTE","ABATACEPTE","ABEMACICLIBE","ABEMACICLIBE","ABEMACICLIBE","ABEMACICLIBE","ABEMACICLIBE","ABEMACICLIBE","ABROCITINIBE","ABROCITINIBE","ABROCITINIBE","ACARBOSE","ACARBOSE","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACEPONATO DE METILPREDNISOLONA","ACEPONATO DE METILPREDNISOLONA","ACEPONATO DE METILPREDNISOLONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ATOSIBANA","ACETATO DE ATOSIBANA","ACETATO DE ATOSIBANA","ACETATO DE BAZEDOXIFENO;ESTROGÊNIOS CONJUGADOS","ACETATO DE BETAMETASONA;FOSFATO DISSÓDICO DE BETAMETASONA","ACETATO DE BETAMETASONA;FOSFATO DISSÓDICO DE BETAMETASONA","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","ACETATO DE CETRORRELIX","ACETATO DE CIPROTERONA","ACETATO DE CIPROTERONA","ACETATO DE CIPROTERONA","ACETATO DE CIPROTERONA","ACETATO DE CIPROTERONA","ACETATO DE DEGARELIX","ACETATO DE DEGARELIX","ACETATO DE DESMOPRESSINA","ACETATO DE DESMOPRESSINA","ACETATO DE DESMOPRESSINA","ACETATO DE DESMOPRESSINA","ACETATO DE DESMOPRESSINA","ACETATO DE DESMOPRESSINA","ACETATO DE DESMOPRESSINA","ACETATO DE DESMOPRESSINA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA;CLOTRIMAZOL","ACETATO DE FLUDROCORTISONA","ACETATO DE FLUORMETOLONA","ACETATO DE FLUORMETOLONA","ACETATO DE GANIRRELIX","ACETATO DE GLATIRÂMER","ACETATO DE GLATIRÂMER","ACETATO DE GOSSERRELINA","ACETATO DE GOSSERRELINA","ACETATO DE HIDROCORTISONA","ACETATO DE HIDROCORTISONA","ACETATO DE HIDROCORTISONA","ACETATO DE HIDROCORTISONA","ACETATO DE HIDROCORTISONA","ACETATO DE ICATIBANTO","ACETATO DE ICATIBANTO","ACETATO DE ICATIBANTO","ACETATO DE LANREOTIDA","ACETATO DE LANREOTIDA","ACETATO DE LANREOTIDA","ACETATO DE LEUPRORRELINA","ACETATO DE LEUPRORRELINA","ACETATO DE LEUPRORRELINA","ACETATO DE LEUPRORRELINA","ACETATO DE LEUPRORRELINA","ACETATO DE LEUPRORRELINA","ACETATO DE MAGNÉSIO;FENILALANINA;GLICOSE;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;CLORIDRATO DE HISTIDINA;TRIPTOFANO;ISOLEUCINA;LEUCINA;PROLINA;LEVOVALINA;ÁCIDO GLUTÂMICO;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;HIDRÓXIDO DE POTÁSSIO;SERINA;CLORIDRATO DE LISINA;GLICINA;ACETATO DE SÓDIO;HIDRÓXIDO DE SÓDIO","ACETATO DE MEDROXIPROGESTERONA","ACETATO DE MEDROXIPROGESTERONA","ACETATO DE MEDROXIPROGESTERONA","ACETATO DE MEDROXIPROGESTERONA","ACETATO DE MEDROXIPROGESTERONA","ACETATO DE MEDROXIPROGESTERONA","ACETATO DE MEDROXIPROGESTERONA","ACETATO DE MEDROXIPROGESTERONA;BETACIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA;CIPIONATO DE ESTRADIOL","ACETATO DE MEGESTROL","ACETATO DE METILPREDNISOLONA","ACETATO DE METILPREDNISOLONA","ACETATO DE NORETISTERONA","ACETATO DE NORETISTERONA;ESTRADIOL","ACETATO DE NORETISTERONA;ESTRADIOL","ACETATO DE NORETISTERONA;ESTRADIOL","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ESTRADIOL HEMI-HIDRATADO","ACETATO DE NORETISTERONA;ETINILESTRADIOL","ACETATO DE NORETISTERONA;ETINILESTRADIOL","ACETATO DE OCTREOTIDA","ACETATO DE OCTREOTIDA","ACETATO DE OCTREOTIDA","ACETATO DE OCTREOTIDA","ACETATO DE OCTREOTIDA","ACETATO DE OCTREOTIDA","ACETATO DE OCTREOTIDA","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;ISOLEUCINA;PROLINA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;LEVOVALINA;ALANINA;LEVOMETIONINA;ACETATO DE ZINCO DI-HIDRATADO;SERINA;ÓLEO DE SOJA;GLICINA","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEUCINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEUCINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEUCINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEUCINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEUCINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEUCINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ACETATO DE SÓDIO TRI-HIDRATADO ;LEUCINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;FENILALANINA;ACETATO DE MAGNÉSIO TETRAIDRATADO;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;LEVOVALINA;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ACETATO DE ZINCO DI-HIDRATADO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;ÓLEO DE SOJA;CLORIDRATO DE LISINA;GLICINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;FENILALANINA;ACETATO DE MAGNÉSIO TETRAIDRATADO;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;ISOLEUCINA;GLICOSE MONOIDRATADA;LEUCINA;PROLINA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;LEVOVALINA;CLORETO DE CÁLCIO DI-HIDRATADO;CLORETO DE SÓDIO;ALANINA;LEVOMETIONINA;ARGININA;ACETATO DE ZINCO DI-HIDRATADO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;ÓLEO DE SOJA;CLORIDRATO DE LISINA;GLICINA;HIDRÓXIDO DE SÓDIO","ACETATO DE POTÁSSIO;FENILALANINA;ACETATO DE MAGNÉSIO TETRAIDRATADO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;ALANINA;LEVOMETIONINA;ACETATO DE ZINCO DI-HIDRATADO;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;ÓLEO DE SOJA;GLICINA","ACETATO DE POTÁSSIO;FENILALANINA;TREONINA;ACETATO DE MAGNÉSIO TETRAIDRATADO;FOSFATO DE SÓDIO MONOBÁSICO DI-HIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;ACETATO DE SÓDIO TRI-HIDRATADO ;ISOLEUCINA;LEUCINA;PROLINA;TRIGLICERÍDEOS DE ÁCIDOS GRAXOS ÔMEGA-3;LEVOVALINA;CLORETO DE SÓDIO;ÁCIDO GLUTÂMICO;ALANINA;LEVOMETIONINA;ARGININA;ACETATO DE ZINCO DI-HIDRATADO;SERINA;ÓLEO DE SOJA;CLORIDRATO DE LISINA","ACETATO DE POTÁSSIO;HISTIDINA;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;LISINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;ALANINA;LEVOMETIONINA;ARGININA;ÁCIDO ASPÁRTICO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;TIROSINA;LEUCINA;TAURINA;LEVOVALINA;ÁCIDO GLUTÂMICO;CISTEÍNA;CLORIDRATO DE ORNITINA;SERINA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE PREDNISOLONA","ACETATO DE RACEALFATOCOFEROL","ACETATO DE RACEALFATOCOFEROL","ACETATO DE RACEALFATOCOFEROL","ACETATO DE RACEALFATOCOFEROL","ACETATO DE RACEALFATOCOFEROL","ACETATO DE RACEALFATOCOFEROL","ACETATO DE RACEALFATOCOFEROL","ACETATO DE RACEALFATOCOFEROL;BETACAROTENO;NITRATO DE TIAMINA;ÓXIDO DE ZINCO;COLECALCIFEROL;ÁCIDO ASCÓRBICO;CLORIDRATO DE PIRIDOXINA;RIBOFLAVINA;ÁCIDO FÓLICO;FUMARATO FERROSO","ACETATO DE RACEALFATOCOFEROL;BIOTINA;ERGOCALCIFEROL;NICOTINAMIDA;ÁCIDO ASCÓRBICO;CLORIDRATO DE PIRIDOXINA;CLORIDRATO DE TIAMINA;DEXPANTENOL;FOSFATO SÓDICO DE RIBOFLAVINA;PALMITATO DE RETINOL","ACETATO DE RACEALFATOCOFEROL;COLECALCIFEROL;ALANTOÍNA;PALMITATO DE RETINOL","ACETATO DE RACEALFATOCOFEROL;COLECALCIFEROL;PALMITATO DE RETINOL","ACETATO DE RACEALFATOCOFEROL;COLECALCIFEROL;PALMITATO DE RETINOL","ACETATO DE RACEALFATOCOFEROL;COLECALCIFEROL;PALMITATO DE RETINOL","ACETATO DE RACEALFATOCOFEROL;NICOTINAMIDA;COLECALCIFEROL;ÁCIDO ASCÓRBICO;CLORIDRATO DE PIRIDOXINA;RIBOFLAVINA;DEXPANTENOL;PALMITATO DE RETINOL","ACETATO DE RACEALFATOCOFEROL;SILYBUM MARIANUM (L.) GAERTN","ACETATO DE RACEALFATOCOFEROL;ÁCIDO FÓLICO","ACETATO DE RETINOL;COLECALCIFEROL","ACETATO DE RETINOL;COLECALCIFEROL","ACETATO DE RETINOL;COLECALCIFEROL","ACETATO DE RETINOL;COLECALCIFEROL","ACETATO DE RETINOL;COLECALCIFEROL","ACETATO DE REZAFUNGINA","ACETATO DE SÓDIO TRIHIDRATADO","ACETATO DE SÓDIO TRIHIDRATADO","ACETATO DE SÓDIO TRIHIDRATADO","ACETATO DE SÓDIO TRIHIDRATADO;ACETATO DE POTÁSSIO;ACETATO DE MAGNÉSIO TETRAIDRATADO;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;GLICOSE MONOIDRATADA;PROLINA;CLORETO DE SÓDIO;ALANINA;ARGININA;ÁCIDO ASPÁRTICO;ACETATO DE ZINCO DI-HIDRATADO;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;LEUCINA;LEVOVALINA;FOSFATO DE SÓDIO MONOBÁSICO DIIDRATADO;ÁCIDO GLUTÂMICO;METIONINA;CLORIDRATO DE HISTIDINA MONOIDRATADO;SERINA;CLORIDRATO DE LISINA;GLICOSE ANIDRA;HIDRÓXIDO DE SÓDIO","ACETATO DE SÓDIO TRIHIDRATADO;FENILALAMINA;CLORETO DE CÁLCIO DIIDRATADO;HISTIDINA;TRIPTOFANO;ISOLEUCINA;TIROSINA;LEUCINA;PROLINA;CLORETO DE MAGNÉSIO HEXAIDRATADO;LEVOVALINA;ÓLEO DE OLIVA;ÁCIDO GLUTÂMICO;ALANINA;LEVOMETIONINA;ARGININA;CLORETO DE POTÁSSIO;GLICINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;SULFATO DE MAGNÉSIO HEPTA-HIDRATADO;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;SULFATO DE MAGNÉSIO HEPTAIDRATADO;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;SULFATO DE MAGNÉSIO HEPTAIDRATADO;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;SULFATO DE MAGNÉSIO HEPTAIDRATADO;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;SULFATO DE MAGNÉSIO HEPTAIDRATADO;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;SULFATO DE MAGNÉSIO HEPTAIDRATADO;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;SULFATO DE MAGNÉSIO HEPTAIDRATADO;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA","ACETATO DE SÓDIO TRIHIDRATADO;HISTIDINA;TRIGLICERÍDEOS DE CADEIA MÉDIA;TRIPTOFANO;ISOLEUCINA;PROLINA;GLICEROFOSFATO DE SÓDIO;ÓLEO DE OLIVA;SULFATO DE ZINCO HEPTAIDRATADO;ALANINA;LEVOMETIONINA;ARGININA;ÓLEO DE SOJA;GLICINA;FENILALANINA;TREONINA;CLORETO DE CÁLCIO DIIDRATADO;ACETATO DE LISINA;SULFATO DE MAGNÉSIO HEPTAIDRATADO;TIROSINA;GLICOSE MONOHIDRATADA;LEUCINA;TAURINA;ÓLEO DE PEIXE;LEVOVALINA;CLORETO DE POTÁSSIO;SERINA"],"produto":["BAYCUTEN N","ORENCIA","ORENCIA","VERZENIOS","VERZENIOS","VERZENIOS","VERZENIOS","VERZENIOS","VERZENIOS","CIBINQO","CIBINQO","CIBINQO","AGLUCOSE","AGLUCOSE","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","ACEBROFILINA","BRONCOLEX","BRONCOLEX","BRONCOMUCOL","BRONCOMUCOL","BRONDILAT","BRONDILAT","BRONDILAT","BRONDILAT","BRONTEK","BRONTEK","FILINAR","FILINAR","FILINAR G","LISOMUC","LISOMUC","LISOMUC","LISOMUC","MELYSSE","MELYSSE","MELYSSE","MELYSSE","RESPIRAN","RESPIRAN","ACECLO-GRAN","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACECLOFENACO","ACEFLOR","ACEFLOR","ACEFLOR","ACEFLOR","ACEFLOR","ACEFLOR","ACEFLOR","ACEFLOR","PROFLAM","PROFLAM","PROFLAM","ADVANTAN","ADVANTAN","ADVANTAN","ABMETHA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","ACETATO DE ABIRATERONA","BALEFIO","BALEFIO","BALEFIO","BALEFIO","MATIZ","RARIJA","SPYLGLEN","ZOSTIDE","ZYTIGA","ZYTIGA®","ACETATO DE ATOSIBANA","TRACTOCILE","TRACTOCILE","DUAVIVE","BETA-LONG","CELESTONE SOLUSPAN","ACETATO DE CASPOFUNGINA","ACETATO DE CASPOFUNGINA","BERK","BERK","CANCIDAS","CANCIDAS","KAZFONA","KAZFONA","CETROTIDE","ACETATO DE CIPROTERONA","ANDROCUR","ANDROCUR","ANDROCUR","ANDROCUR","FIRMAGON","FIRMAGON","ACETATO DE DESMOPRESSINA","DDAVP","DDAVP","DDAVP","DDAVP","DOSYX","DOSYX","FURP-DESMOPRESSINA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","ACETATO DE DEXAMETASONA","CETADEX","CORTITOP","CORTITOP","CORTITOP","DEXADERMIL","DEXAGREEN","DEXAGREEN","DEXAMETRAT","DEXAMEX","FURP-DEXAMETASONA","METADEX","METADEX","METADEX","CLOTRIMAZOL + ACETATO DE DEXAMETASONA","FLORINEFE","FLORATE","FLUTINOL","ORGALUTRAN","COPAXONE","GLAMETIX","ZOLADEX","ZOLADEX","ACETATO DE HIDROCORTISONA","ACETATO DE HIDROCORTISONA","ACETATO DE HIDROCORTISONA","CORTIGEN","CORTIGEN","ACETATO DE ICATIBANTO","FIRAZYR","GULANDARIPA","SOMATULINE AUTOGEL","SOMATULINE AUTOGEL","SOMATULINE AUTOGEL","ELIGARD","ELIGARD","ELIGARD","LECTRUM","LECTRUM","LUPRON","NUTRIFLEX PLUS","CONTRACEP","CONTRACEP","DEMEDROX","DEMEDROX","DEPO-PROVERA","DEPO-PROVERA","PROVERA","CYCLOFEMINA","ACETATO DE MEDROXIPROGESTERONA +CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA +CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA +CIPIONATO DE ESTRADIOL","ACETATO DE MEDROXIPROGESTERONA +CIPIONATO DE ESTRADIOL","CYCLOFEMINA","CYCLOFEMINA","CYCLOFEMINA","LYNDAVELUNO","NAOMI","NAOMI","NAOMI","NAOMI","FEMIGESTROL","DEPO-MEDROL","PREDI-MEDROL","PRIMOLUT-NOR","ESTALIS","ESTRADIOL+ACETATO DE NORETISTERONA","SUPREMA","ESTRADIOL + ACETATO DE NORETISTERONA","NATIFA PRO","NATIFA PRO","NATIFA PRO UBD","NATIFA PRO UBD","SUPRELLE","SUPRELLE","SYSTEN CONTI","SYSTEN SEQUI","PRIMOSISTON","PRIMOSISTON","OCTRIDE","SANDOSTATIN","SANDOSTATIN","SANDOSTATIN","SANDOSTATIN","SANDOSTATIN","SANDOSTATIN","NUTRIFLEX","NUTRIFLEX LIPID","NUTRIFLEX LIPID","NUTRIFLEX LIPID","NUTRIFLEX LIPID","NUTRIFLEX LIPID","NUTRIFLEX","NUTRIFLEX","NUTRIFLEX","NUTRIFLEX","NUTRIFLEX","NUTRIFLEX","NUTRIFLEX","NUMETA NEO","ACETATO DE PREDNISOLONA","OFTPRED","PRED","PRED","PRED","PREDOPTIC","STER","STER","VISIOPRED","EMAMA","EPHYNAL","TEUTOVIT E","VITA E","VITAMIN E","VITAMINA E","VITAMINA E","DAMATER","PROTOVIT PLUS","VITADERME","ADEFORTE","ADEFORTE","ADEFORTE","FRUTOVITAM","SILIMALON VITA E","ENVID","AD-TIL","AD-TIL","AD-TIL","AD-VITAM","AD-VITAM","REZZAYO","ACETATO DE SÓDIO","ACETATO DE SÓDIO","ACETATO DE SÓDIO","NUTRIFLEX LIPID","OLIMEL","SMOFKABIVEN","SMOFKABIVEN","SMOFKABIVEN","SMOFKABIVEN","SMOFKABIVEN","SMOFKABIVEN","SMOFKABIVEN","SMOFKABIVEN"],"apresentacao":["10 MG/G + 0,443 MG/G CREM DERM CT BG AL X 40 G","125 MG/ML SOL INJ SC CT 4 SER PREENC VD TRANS + DISPOSITIVO ULTRASAFE PASSIVE + EXTENSORES DE APOIO","250 MG PO LIOF SOL INJ CT 1 FA + SER DESCARTÁVEL","100 MG COM REV CT BL AL AL X 30","150 MG COM REV CT BL AL AL X 30","150 MG COM REV CT BL AL AL X 60","200 MG COM REV CT BL AL AL X 30","200 MG COM REV CT BL AL AL X 60","50 MG COM REV CT BL AL AL X 30","100 MG COM REV CT FR PLAS PEAD OPC X 30","200 MG COM REV CT FR PLAS PEAD OPC X 30","50 MG COM REV CT FR PLAS PEAD OPC X 30","100 MG COM CT BL AL AL X 30","50 MG COM CT BL AL AL X 30","10 MG/ML XPE CT FR PLAS AMB X 120 ML + COP","10 MG/ML XPE CT FR PLAS AMB X 120 ML + COP","10 MG/ML XPE CT FR PLAS AMB X 120 ML + COP","10 MG/ML XPE CT FR PLAS AMB X 120 ML + CP MED","10 MG/ML XPE CT FR PLAS AMB X 120 ML + CP MED","10 MG/ML XPE CT FR PLAS PEAD OPC X 120 ML + COP","10 MG/ML XPE CT FR PLAS PET AMB X 120 ML + COP","10 MG/ML XPE CT FR PLAS PET AMB X 120 ML + COP","10 MG/ML XPE CT FR VD AMB X 120 ML + COP","10 MG/ML XPE CT FR VD AMB X 120 ML + COP","10 MG/ML XPE CT FR VD AMB X 120 ML + COP","10 MG/ML XPE CT FR VD AMB X 120 ML + COP","10 MG/ML XPE CT FR VD AMB X 120 ML + CP MED","10 MG/ML XPE CX 50 FR PLAS PET AMB X 120 ML + 50 COP","10 MG/ML XPE CX 50 FR VD AMB X 120 ML + 50 COP","10MG/ML XPE CT FR VD AMB X 120ML + COP","5 MG/ML XPE CT FR PLAS AMB X 120 ML + COP","5 MG/ML XPE CT FR PLAS AMB X 120 ML + COP","5 MG/ML XPE CT FR PLAS AMB X 120 ML + COP","5 MG/ML XPE CT FR PLAS AMB X 120 ML + CP MED","5 MG/ML XPE CT FR PLAS AMB X 120 ML + CP MED","5 MG/ML XPE CT FR PLAS PEAD OPC X 120 ML + COP","5 MG/ML XPE CT FR PLAS PET AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CX 50 FR PLAS PET AMB X 120 ML + 50 COP","5 MG/ML XPE CX 50 FR VD AMB X 120 ML + 50 COP","5MG/ML XPE CT FR PLAS PET AMB X 120ML + COP","5MG/ML XPE CT FR VD AMB X 120ML + COP","10 MG/ML XPE AD CT FR PLAS AMB X 120 ML + COP","5 MG/ML XPE INF CT FR PLAS AMB X 120 ML + COP","10 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","10 MG/ML XPE CT FR PLAS AMB X 120 ML + COP X 10 ML","10 MG/ML XPE CT FR PLAS AMB X 60 ML + COP X 10 ML","5 MG/ML XPE CT FR PLAS AMB X 120 ML + COP X 10 ML","5 MG/ML XPE CT FR PLAS AMB X 60 ML + COP X 10 ML","10 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","10 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML XPE CT FR VD AMB X 120 ML + COP","5 MG/ML GEL OR CT FR PLAS TRANS X 120ML + COL","10 MG / ML XPE CT FR PET AMB X 120 ML + COP","10 MG / ML XPE CT FR VD AMB X 100 ML + COP","5 MG / ML XPE CT FR PET AMB X 120 ML + COP","5 MG / ML XPE CT FR VD AMB X 100 ML + COP","10 MG/ML XPE CT FR PLAS AMB X 120 ML + COP X 10 ML","10 MG/ML XPE CT FR PLAS AMB X 60 ML + COP X 10 ML","5 MG/ML XPE CT FR PLAS AMB X 120 ML + COP X 10 ML","5 MG/ML XPE CT FR PLAS AMB X 60 ML + COP X 10 ML","10 MG/ML XPE CT FR PLAS AMB X 120 ML + CP MED","5 MG/ML XPE CT FR PLAS AMB X 120 ML + CP MED","100 MG COM REV CT BL AL AL X 12","100 MG COM CT BL AL/AL X 12","100 MG COM REV CT BL AL AL X 12","100 MG COM REV CT BL AL AL X 12","100 MG COM REV CT BL AL AL X 12","100 MG COM REV CT BL AL AL X 12","100 MG COM REV CT BL AL AL X 24","100 MG COM REV CT BL AL AL X 24","100 MG COM REV CT BL AL/AL X 12","100 MG COM REV CT ENV AL X 12","100 MG COM REV CT STR AL X 12","100 MG COM REV CT STR AL X 24","15 MG/G CREM DERM CT BG AL X 30 G","100 MG COM REV CT BL AL AL X 12","100 MG COM REV CT BL AL AL X 16","100 MG COM REV CT BL AL AL X 24","100 MG COM REV CT BL AL AL X 6","100 MG COM REV CT BL AL PLAS OPC X 12","100 MG COM REV CT BL AL PLAS OPC X 16","100 MG COM REV CT BL AL PLAS OPC X 24","100 MG COM REV CT BL AL PLAS OPC X 6","100 MG COM REV CT BL AL / AL X 6","100 MG COM REV CT BL AL/AL X 12","15 MG/G CREM CT TB AL X 30 G","1 MG/G CREM DERM CT BG AL X 15 G","1 MG/G EMU DERM CT BG AL X 20 G","1 MG/ML SOL TOP CT FR PLAS OPC GOT X 20 ML","250 MG COM CT FR PLAS PEAD OPC X 120","250 MG COM CT FR PLAS PEAD OPC X 120","250 MG COM CT FR PLAS PEAD OPC X 120","250 MG COM REV CT FR PLAS PEAD OPC X 120","250 MG COM REV CT FR PLAS PEAD OPC X 120","500 MG COM REV CT FR PLAS PEAD OPC X 60","500 MG COM REV CT FR PLAS PEAD OPC X 60","250 MG COM REV CT FR PLAS PEAD OPC X 120","250 MG COM REV CT FR PLAS PEAD OPC X 30","250 MG COM REV CT FR PLAS PEAD OPC X 60","500 MG COM REV CT FR PLAS PEAD OPC X 60","250 MG COM CT BL AL PLAS TRANS X 120","250 MG COM REV CT FR PLAS PEAD OPC X 120","500 MG COM REV CT FR PLAS PEAD OPC X 60","250 MG COM CT BL AL PLAS PVC/PVDC TRANS X 120","250 MG COM CT FR PLAS PEAD OPC X 120","500 MG COM REV CT FR PLAS PEAD OPC X 60","7,50 MG/ML SOL DIL INJ CT FA VD TRANS X 5 ML","7,5 MG/ML SOL DIL INFUS CT FA VD TRANS X 5 ML","7,5 MG/ML SOL INJ CT FA VD TRANS X 0,9 ML","0,45 MG + 20 MG COM REV LIB PROL CT ENV AL BL AL PLAS TRANS X 30","(3,00+3,00) MG/ML SUS INJ CT 25 AMP VD AMB X 1ML","3,0 MG/ML + 3,945 MG/ML SUS INJ CT 1 AMP VD TRANS X 1 ML","50 MG PO LIOF SOL INFUS IV CT FA VD TRANS","70 MG PO LIOF SOL INFUS IV CT FA VD TRANS","50 MG PO LIOF SOL INFUS IV CT FA VD TRANS","70 MG PO LIOF SOL INFUS IV CT FA VD TRANS","50 MG PO LIOF SOL INFUS IV CT FA VD TRANS","70 MG PO LIOF SOL INFUS IV CT FA VD TRANS","50 MG PO LIOF SOL INFUS IV CT FA VD TRANS","70 MG PO LIOF SOL INFUS IV CT FA VD TRANS","0,25 MG PO LIOF SOL SC INJCT FA VD TRANS + 1 SER DIL + 2 AGU+ 2 LEN","50 MG COM CT BL AL PLAS TRANS X 20","100 MG COM CT BL AL PLAS TRANS X 20","100 MG COM CT BL AL PLAS TRANS X 20","50 MG COM CT BL AL PLAS TRANS X 20","50 MG COM CT BL AL PLAS TRANS X 20","120 MG PO LIOF SOL INJ SC CT 2 FA VD TRANS + 2 DIL SER PRENC VD TRANS X 3 ML + 2 ADAPT + 2 AGU","80 MG PO LIOF SOL INJ SC CT FA VD TRANS + DIL SER PRENC VD TRANS X 4,2 ML + ADAPT + AGU","0,1 MG/ML SOL NAS CT FR SPR VD AMB X 2,5 ML","0,1 MG COM CT FR PLAS PEAD OPC X 30","0,1 MG/ML SOL SPR NAS CT FR SPR VD AMB 2,5ML","0,2 MG COM CT FR PLAS PEAD OPC X 30","4 MCG/ML SOL INJ CT 10 AMP VD TRANS X 1 ML","0,1 MG/ML SOL NAS CT FR SPR VD AMB X 2,5 ML","0,1 MG/ML SOL NAS CT FR SPR VD AMB X 5 ML","0,1 MG/ML SOL NAS CT FR VD AMB X 5ML + CAN","1 MG/ G CREM DERM CT BG AL X 10 G","1 MG/G CREM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 20 G","1 MG/G CREM DERM CT BG AL X 30 G","1 MG/G CREM DERM CX 100 BG AL X 10 G (EMB HOSP)","1 MG/G CREM DERM CX 50 BG AL X 10 G","1,0 MG/G CREM DERM CT BG AL X 10 G","1,00 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 20 G","1 MG/G CREM DERM CT BG AL X 30 G","1MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT 50 BG AL X 10 G (EMB HOSP)","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1,0 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CR DERM CX 50 BG AL X 10 G","1 MG/G CREM DERM CT BG AL X 10 G","1 MG/G CREM DERM CX 100 BG AL X 10 G","1 MG/G CREM DERM CX 200 BG AL X 10 G","(10 + 0,4) MG/G CREM DERM CT BG AL X 40G","0,1 MG COM CT FR VD AMB X 100","1,0 MG/ML SUS OFT CT FR GOT PLAS OPC X 5 ML","1 MG/ML SUS OFT CT FR GOT PLAS TRANS X 5 ML","0,5 MG/ML SOL INJ SC CT SER PREENC VD TRANS X 0,5 ML","40 MG/ML SOL INJ SC CT 12 SER PREENC VD TRANS X 1 ML","20 MG/ML SOL INJ SC CT 28 SER PREENC VD TRANS X 1 ML","10,8 MG DEPOT + SER PREENC PLAS TRANS BS CT ENV AL POLIET X 1","3,6 MG DEPOT + SER PREENC PLAS TRANS BS CT ENV AL POLIET X 1","10 MG/G CREM DERM CT BG AL X 15 G","10 MG/G CREM DERM CT BG AL X 20 G","10 MG/G CREM DERM CT BG AL X 30 G","10 MG/G CREM DERM CT BG AL X 10 G","10 MG/G CREM DERM CT BG AL X 20 G","10 MG/ML SOL INJ SC CT SER PREENC VD TRANS X 3 ML + AGULHA","10 MG/ML CT 1 SER X 3 ML + AGULHA","10 MG/ML SOL INJ SC CT SER PREENC VD TRANS X 3 ML + AGULHA","120 MG SUS INJ LIB PROL SC CT ENVOL SER PREENC PLAS PP TRANS","60 MG SUS INJ LIB PROL SC CT ENVOL SER PREENC PLAS PP TRANS","90 MG SUS INJ LIB PROL SC CT ENVOL SER PREENC PLAS PP TRANS","22,5 MG PO LIOF SUS INJ SC LIB PROL CT BL AL PLAS TRANS SER B + AGU DISP SEGUR + DESSEC + BL AL PLAS TRANS DIL SER A + EMB + DESSEC","45 MG PO LIOF SUS INJ SC LIB PROL CT BL AL PLAS TRANS SER B + AGU DISP SEGUR + BL AL PLAS TRANS DIL SER A + EMB + 2 DESSEC","7,5 MG PO LIOF SUS INJ SC LIB PROL CT BL AL PLAS TRANS SER B + AGU DISP SEGUR + DESSEC + BL AL PLAS TRANS DIL SER A + EMB + DESSEC","3,75 MG PO LIOF SUS INJ CT FA VD TRANS AMP DIL X 1,5 ML + SER + 2 AGU","7,50 MG PO LIOF SUS INJ CT FA VD TRANS AMP DIL X 1,5 ML + SER + 2 AGU","11,25 MG PO LIOF SUS INJ CT FA VD TRANS + SOL DIL AMP VD TRANS X 2 ML + SER + 2 AGU+ 2 SACHETS DE ÁLCOOL","SOL AA + SOL GLIC INFUS IV CX 5 BOLS PLAS PP TRANS BIP SIST FECH X 1000 ML","150 MG/ML SUS INJ CT AMP VD INC X 1 ML","150 MG/ML SUSP INJ CT FA VD INC X 1 ML","150 MG/ML SUS INJ IM AMP VD TRANS X 1 ML","150 MG/ML SUS INJ IM SER PREENC VD TRANS X 1 ML","150 MG/ML SUS INJ CT BL PLAS PLAS TRANS X SER VD TRANS PREENC X 1 ML + AG DESC","150 MG/ML SUS INJ CT FA VD TRANS X 1 ML","10 MG COM CT BL AL PLAS TRANS X 14","25 MG/0,5ML + 5 MG/0,5ML SUS INJ CT AMP VD INC","25 MG + 5 MG SUS INJ CX 50 AMP VD INC X 0,5 ML","25 MG+ 5 MG SUS INJ CX 2 AMP VD INC X 0,5 ML","25 MG+ 5 MG SUS INJ CX 3 AMP VD INC X 0,5 ML","25 MG/0,5ML + 5 MG/0,5ML SUS INJ CT AMP VD INC","25 MG + 5 MG SUS INJ CX 50 AMP VD INC X 0,5 ML","25 MG+ 5 MG SUS INJ CX 2 AMP VD INC X 0,5 ML","25 MG+ 5 MG SUS INJ CX 3 AMP VD INC X 0,5 ML","25 MG/0,5ML + 5 MG/0,5ML SUS INJ CT AMP VD INC","25 MG + 5 MG SUS INJ CX 50 AMP VD INC X 0,5 ML","25 MG+ 5 MG SUS INJ CX 2 AMP VD INC X 0,5 ML","25 MG+ 5 MG SUS INJ CX 3 AMP VD INC X 0,5 ML","25 MG/0,5ML + 5 MG/0,5ML SUS INJ CT AMP VD INC","160 MG COM CT BL AL PLAS TRANS X 30","40 MG/ML SUS INJ CT FA VD TRANS X 2 ML","40 MG/ML SUS INJ IM CT FA VD TRANS X 2 ML","10 MG COM CT BL AL PLAS TRANS X 30","50 MCG + 140 MCG STT CT 8 ENV X 1","2 MG + 1 MG COM REV CT BL AL PLAS OPC X 28","2 MG + 1 MG COM REV CT BL AL PLAS INC CALEND X 28","(1 + 0,5) MG COM REV CT BL AL PLAS PVC/PVDC TRANS X 28","1 MG + 0,5 MG COM REV CT BL AL PLAS TRANS CALEND X 28","1 MG + 0,5 MG COM REV CT BL AL PLAS TRANS CALEND X 84","(0,5 + 0,1) MG COM REV CT BL AL PLAS PCTFE TRANS X 28","(0,5 + 0,1) MG COM REV CT BL AL PLAS PCTFE TRANS X 84","(1 + 0,5) MG COM REV CT BL AL PLAS PVC/PVDC TRANS X 28","(1 + 0,5) MG COM REV CT BL AL PLAS PVC/PVDC TRANS X 84","3,2 MG + 11,2 MG ADES TRANSD CT 8 ENV X 1","3,2 MG ADES CT 4 ENV X 1 / (3,2 + 11,2) MG ADES CT 4 ENV X 1","(2 + 0,01) MG COM CT BL AL PLAS PVC/PCTFE TRANS X 30","(2 + 0,01) MG COM CT BL AL PLAS TRANS X 30","0,10 MG/ML SOL INJ CT 5 AMP VD TRANS X 1 ML","0,05 MG/ML SOL INJ CT 5 AMP VD TRANS X 1 ML","0,1 MG/ML SOL INJ CT 5 AMP VD TRANS X 1 ML","0,5 MG/ML SOL INJ CT 5 AMP VD TRANS X 1 ML","10 MG PO SUS INJ CT FA VD TRANS + 1 SER DIL X 2 ML + SIST APLIC","20 MG PO SUS INJ CT FA VD TRANS + 1 SER DIL X 2 ML + SIST APLIC","30 MG PO SUS INJ CT FA VD TRANS + 1 SER DIL X 2 ML + SIST APLIC","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1875 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 625 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1875 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1250 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1875 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1250 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1250 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1875 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 2500 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1250 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1875 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 1250 ML","SOL AA + SOL GLIC + EMU LIP INFUS CX 5 BOLS PLAS PP TRANS TRIP SIST FECH X 625 ML","SOL AA + SOL GLIC + EMU LIP INFUS IV BOLS PLAS TRANS TRIP SIST FECH X 300 ML","10MG/ML SUSP OFT CT FR PLAS OPC GOT X 5ML","10 MG/ML SUS OFT CT FR GOT PLAS OPC X 5 ML","1,2 MG/ML SUS OC FR PLAS OPC GOT X 10 ML","1,2 MG/ML SUS OFT FR PLAS OPC GOT X 5 ML","10 MG/ML SUS OC FR PLAS OPC GOT X 5 ML","10MG/ML SUSP OFT CT FR PLAS OPC GOT X 5ML","1,2 MG/ML SUS OFT CT FR GOT PLAS OPC X 10 ML","10 MG/ML SUS OFT CT FR GOT PLAS OPC X 5 ML","10MG/ML SUSP OFT CT FR PLAS OPC GOT X 5ML","400 MG CAP MOLE CT BL AL PLAS TRANS X 30","400 MG CAP MOLE CT BL AL PLAS PVC TRANS X 30","400 MG CAP MOLE CT FR PLAS PEAD OPC X 30","400 MG CAP MOLE CT FR PLAS OPC X 30","400 MG CAP GEL MOLE CT FR PLAS OPC X 30","400 MG CAP GEL MOLE CT BL AL PLAS TRANS X 30","400 MG CAP GEL MOLE CT BL AL PLAS TRANS X 60","CAP MOLE CT BL AL AL X 30","SOL OR CT FR VD AMB X 20 ML + CTG","CREM DERM CT TB PLAS X 50 G","10 + 0,02 + 15 MG/ML SOL OR CT 25 AMP VD INC X 3 ML","10 + 0,02 + 15 MG/ML SOL OR CT AMP VD INC X 3 ML","11,76 + 0,04 + 30 MG/ML SOL OR CT FR VD AMB CGT X 15 ML","SOL INJ IV CX 100 AMP VD AMB X 10 ML (EMB HOSP)","(215 + 200) MG COM CT BL AL/AL X 30","800 MCG + 20 MG CAP MOLE CT BL AL PLAS OPC X 30","(50000 + 10000) UI/ML SOL OR CT FR GOT PLAS AMB X 10 ML","(50000 + 10000) UI/ML SOL OR CT FR GOT PLAS PET AMB X 10 ML","(50000 + 10000) UI/ML SOL OR CT FR GOT PLAS PET AMB X 20 ML","(50000 + 10000) UI/ML SOL OR CT 200 FR GOT PLAS AMB X 10 ML","(50000 + 10000) UI/ML SOL OR CT FR GOT PLAS AMB X 20 ML","200 MG PO LIOF SOL INFUS IV CT FA VD TRANS","2 MEQ/ML SOL INJ IV CX 10 FA VD TRANS X 50 ML","2 MEQ/ML SOL INJ IV CX 25 FA VD TRANS X 50 ML","2 MEQ/ML SOL INJ IV CX 50 FA VD TRANS X 50 ML","EMU INJ IV CX 5 BOLS PLAS CAMARA TRIPLA X 1250 ML","142 MG/ML SOL AA + 275 MG/ML SOL GLIC + 175 MG/ML EMU LIP INFUS IV BOLS PLAS PO TRANS TRIP SIST FECH X 2000 ML","EMU INJ IV CX 3 BOLS PLAS BIOFINA TRANS X 2463 ML SIST FECH","EMU INJ IV BOLS PLAS BIOFINA TRANS X 1012 ML SIST FECH","EMU INJ IV BOLS PLAS BIOFINA TRANS X 1206 ML SIST FECH","EMU INJ IV BOLS PLAS BIOFINA TRANS X 1448 ML SIST FECH","EMU INJ IV BOLS PLAS BIOFINA TRANS X 1518 ML SIST FECH","EMU INJ IV BOLS PLAS BIOFINA TRANS X 1904 ML SIST FECH","EMU INJ IV BOLS PLAS BIOFINA TRANS X 1970 ML SIST FECH","EMU INJ IV BOLS PLAS BIOFINA TRANS X 2025 ML SIST FECH"],"laboratorio":["BAYER S.A.","BRISTOL-MYERS SQUIBB FARMACÊUTICA LTDA","BRISTOL-MYERS SQUIBB FARMACÊUTICA LTDA","ELI LILLY DO BRASIL LTDA","ELI LILLY DO BRASIL LTDA","ELI LILLY DO BRASIL LTDA","ELI LILLY DO BRASIL LTDA","ELI LILLY DO BRASIL LTDA","ELI LILLY DO BRASIL LTDA","PFIZER BRASIL LTDA","PFIZER BRASIL LTDA","PFIZER BRASIL LTDA","EMS SIGMA PHARMA LTDA","EMS SIGMA PHARMA LTDA","EMS S/A","GERMED FARMACEUTICA LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","LABORATORIO GLOBO SA","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","PRATI DONADUZZI & CIA LTDA","LABORATORIO TEUTO BRASILEIRO S/A","CIMED INDUSTRIA S.A","EUROFARMA LABORATORIOS S.A.","EMS S/A","PRATI DONADUZZI & CIA LTDA","BRAINFARMA INDÚSTRIA QUÍMICA E FARMACÊUTICA S.A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","CIMED INDUSTRIA S.A","PRATI DONADUZZI & CIA LTDA","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","EMS S/A","GERMED FARMACEUTICA LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","LABORATORIO GLOBO SA","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","PRATI DONADUZZI & CIA LTDA","CIMED INDUSTRIA S.A","EUROFARMA LABORATORIOS S.A.","EMS S/A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","PRATI DONADUZZI & CIA LTDA","BRAINFARMA INDÚSTRIA QUÍMICA E FARMACÊUTICA S.A","CIMED INDUSTRIA S.A","PRATI DONADUZZI & CIA LTDA","LABORATORIO TEUTO BRASILEIRO S/A","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","LEGRAND PHARMA INDUSTRIA FARMACEUTICA LTDA","LEGRAND PHARMA INDUSTRIA FARMACEUTICA LTDA","CIFARMA CIENTÍFICA FARMACÊUTICA LTDA","CIFARMA CIENTÍFICA FARMACÊUTICA LTDA","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","EUROFARMA LABORATORIOS S.A.","EUROFARMA LABORATORIOS S.A.","EUROFARMA LABORATORIOS S.A.","LABORATÓRIO FARMACÊUTICO ELOFAR LTDA","LABORATÓRIO FARMACÊUTICO ELOFAR LTDA","LABORATÓRIO FARMACÊUTICO ELOFAR LTDA","LABORATÓRIO FARMACÊUTICO ELOFAR LTDA","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","GALLIA INDUSTRIA FARMACEUTICA LTDA","GALLIA INDUSTRIA FARMACEUTICA LTDA","LEGRAND PHARMA INDUSTRIA FARMACEUTICA LTDA","ZYDUS NIKKHO FARMACÊUTICA LTDA","EMS S/A","GERMED FARMACEUTICA LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","CIMED INDUSTRIA S.A","GERMED FARMACEUTICA LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","EUROFARMA LABORATORIOS S.A.","VITAMEDIC INDUSTRIA FARMACEUTICA LTDA","RANBAXY FARMACÊUTICA LTDA","RANBAXY FARMACÊUTICA LTDA","GERMED FARMACEUTICA LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","EUROFARMA LABORATORIOS S.A.","EUROFARMA LABORATORIOS S.A.","EUROFARMA LABORATORIOS S.A.","LEO PHARMA LTDA","LEO PHARMA LTDA","LEO PHARMA LTDA","CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA.","SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA","SUN FARMACÊUTICA DO BRASIL LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","TEVA FARMACÊUTICA LTDA.","GLENMARK FARMACÊUTICA LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","EUROFARMA LABORATORIOS S.A.","TEVA FARMACÊUTICA LTDA.","GLENMARK FARMACÊUTICA LTDA","LIBBS FARMACÊUTICA LTDA","JANSSEN-CILAG FARMACEUTICA LTDA","JANSSEN-CILAG FARMACEUTICA LTDA","ACCORD FARMACÊUTICA LTDA","LABORATÓRIOS FERRING LTDA","LABORATÓRIOS FERRING LTDA","PFIZER BRASIL LTDA","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","COSMED INDUSTRIA DE COSMETICOS E MEDICAMENTOS S.A.","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","EUROFARMA LABORATORIOS S.A.","EUROFARMA LABORATORIOS S.A.","MERCK SHARP & DOHME FARMACEUTICA LTDA.","MERCK SHARP & DOHME FARMACEUTICA LTDA.","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","DR. REDDYS FARMACÊUTICA DO BRASIL LTDA","MERCK S/A","LABORATORIO QUIMICO FARMACEUTICO BERGAMO LTDA","LABORATÓRIOS BAGÓ DO BRASIL S/A","BAYER S.A.","LABORATÓRIOS BAGÓ DO BRASIL S/A","BAYER S.A.","LABORATÓRIOS FERRING LTDA","LABORATÓRIOS FERRING LTDA","LABORATORIO QUIMICO FARMACEUTICO BERGAMO LTDA","LABORATÓRIOS FERRING LTDA","LABORATÓRIOS FERRING LTDA","LABORATÓRIOS FERRING LTDA","LABORATÓRIOS FERRING LTDA","LABORATORIO QUIMICO FARMACEUTICO BERGAMO LTDA","LABORATORIO QUIMICO FARMACEUTICO BERGAMO LTDA","FUNDAÇÃO PARA O REMÉDIO POPULAR - FURP","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","GERMED FARMACEUTICA LTDA","EMS S/A","LABORATORIO TEUTO BRASILEIRO S/A","LABORATORIO GLOBO SA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","PRATI DONADUZZI & CIA LTDA","PHARLAB INDÚSTRIA FARMACÊUTICA S.A.","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","PRATI DONADUZZI & CIA LTDA","HIPOLABOR FARMACEUTICA LTDA","VITAMEDIC INDUSTRIA FARMACEUTICA LTDA","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA","LEGRAND PHARMA INDUSTRIA FARMACEUTICA LTDA","GREENPHARMA QUÍMICA E FARMACÊUTICA LTDA","GREENPHARMA QUÍMICA E FARMACÊUTICA LTDA","LABORATORIO GLOBO SA","VITAMEDIC INDUSTRIA FARMACEUTICA LTDA","FUNDAÇÃO PARA O REMÉDIO POPULAR - FURP","LABORATÓRIOS OSÓRIO DE MORAES LTDA","LABORATÓRIOS OSÓRIO DE MORAES LTDA","LABORATÓRIOS OSÓRIO DE MORAES LTDA","GERMED FARMACEUTICA LTDA","ASPEN PHARMA INDÚSTRIA FARMACÊUTICA LTDA","NOVARTIS BIOCIENCIAS S.A","CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA.","ORGANON FARMACEUTICA LTDA.","TEVA FARMACÊUTICA LTDA.","LABORATÓRIOS BAGÓ DO BRASIL S/A","ASTRAZENECA DO BRASIL LTDA","ASTRAZENECA DO BRASIL LTDA","LABORATORIO TEUTO BRASILEIRO S/A","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","LABORATORIO TEUTO BRASILEIRO S/A","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","CIPLA BRASIL IMPORTADORA E DISTRIBUIDORA DE MEDICAMENTOS LTDA","TAKEDA PHARMA LTDA.","CIPLA BRASIL IMPORTADORA E DISTRIBUIDORA DE MEDICAMENTOS LTDA","BEAUFOUR IPSEN FARMACÊUTICA LTDA","BEAUFOUR IPSEN FARMACÊUTICA LTDA","BEAUFOUR IPSEN FARMACÊUTICA LTDA","ADIUM S.A.","ADIUM S.A.","ADIUM S.A.","SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA","SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA","ABBVIE FARMACÊUTICA LTDA.","LABORATORIOS B. BRAUN S/A","GERMED FARMACEUTICA LTDA","GERMED FARMACEUTICA LTDA","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","PFIZER BRASIL LTDA","PFIZER BRASIL LTDA","PFIZER BRASIL LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","HEMAFARMA COM. E IND. FARM. LTDA","LABORATORIO QUIMICO FARMACEUTICO BERGAMO LTDA","PFIZER BRASIL LTDA","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA","EMS S/A","BIOLAB SANUS FARMACEUTICA LTDA","BIOLAB SANUS FARMACEUTICA LTDA","LIBBS FARMACÊUTICA LTDA","LIBBS FARMACÊUTICA LTDA","LIBBS FARMACÊUTICA LTDA","LIBBS FARMACÊUTICA LTDA","BIOLAB SANUS FARMACEUTICA LTDA","BIOLAB SANUS FARMACEUTICA LTDA","THERAMEX FARMACEUTICA LTDA.","THERAMEX FARMACEUTICA LTDA.","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","BAYER S.A.","SUN FARMACÊUTICA DO BRASIL LTDA","NOVARTIS BIOCIENCIAS S.A","NOVARTIS BIOCIENCIAS S.A","NOVARTIS BIOCIENCIAS S.A","NOVARTIS BIOCIENCIAS S.A","NOVARTIS BIOCIENCIAS S.A","NOVARTIS BIOCIENCIAS S.A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","LABORATORIOS B. BRAUN S/A","BAXTER HOSPITALAR LTDA","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA.","ALLERGAN PRODUTOS FARMACÊUTICOS LTDA","ALLERGAN PRODUTOS FARMACÊUTICOS LTDA","ALLERGAN PRODUTOS FARMACÊUTICOS LTDA","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A","GEOLAB INDÚSTRIA FARMACÊUTICA S/A","EUROFARMA LABORATORIOS S.A.","BAYER S.A.","LABORATORIO TEUTO BRASILEIRO S/A","ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A","NATULAB LABORATORIO S.A","SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA","SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA","ALTHAIA S.A. INDUSTRIA FARMACEUTICA","BAYER S.A.","CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA.","LABORATÓRIO GROSS S. A.","LABORATÓRIO GROSS S. A.","LABORATÓRIO GROSS S. A.","CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA.","ZYDUS NIKKHO FARMACÊUTICA LTDA","BIOLAB SANUS FARMACEUTICA LTDA","TAKEDA PHARMA LTDA.","COSMED INDUSTRIA DE COSMETICOS E MEDICAMENTOS S.A.","COSMED INDUSTRIA DE COSMETICOS E MEDICAMENTOS S.A.","NATULAB LABORATORIO S.A","NATULAB LABORATORIO S.A","MUNDIPHARMA BRASIL PRODUTOS MÉDICOS E FARMACÊUTICOS LTDA","VASCONCELOS INDUSTRIA FARMACEUTICA E COMERCIO LTDA","VASCONCELOS INDUSTRIA FARMACEUTICA E COMERCIO LTDA","VASCONCELOS INDUSTRIA FARMACEUTICA E COMERCIO LTDA","LABORATORIOS B. BRAUN S/A","BAXTER HOSPITALAR LTDA","FRESENIUS KABI BRASIL LTDA","FRESENIUS KABI BRASIL LTDA","FRESENIUS KABI BRASIL LTDA","FRESENIUS KABI BRASIL LTDA","FRESENIUS KABI BRASIL LTDA","FRESENIUS KABI BRASIL LTDA","FRESENIUS KABI BRASIL LTDA","FRESENIUS KABI BRASIL LTDA"],"tipo_produto":["Novo","Biológico","Biológico","Novo","Novo","Novo","Novo","Novo","Novo","Novo","Novo","Novo","Similar","Similar","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Novo","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Novo","Novo","Novo","Novo","Novo","Novo","Similar","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Novo","Novo","Genérico","Novo","Novo","Biológico","Similar","Novo","Genérico","Genérico","Similar","Similar","Novo","Novo","Similar","Similar","Novo","Genérico","Novo","Novo","Novo","Novo","Novo","Novo","Genérico","Novo","Novo","Novo","Novo","Similar","Similar","Similar","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Genérico","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Similar","Genérico","Novo","Novo","Similar","Novo","Novo","Similar","Novo","Novo","Genérico","Genérico","Genérico","Similar","Similar","Genérico","Novo","Similar","Novo","Novo","Novo","Novo","Novo","Novo","Similar","Similar","Novo","Específico","Similar","Similar","Similar","Similar","Novo","Novo","Novo","Novo","Genérico","Genérico","Genérico","Genérico","Novo","Novo","Novo","Similar","Similar","Similar","Similar","Similar","Similar","Novo","Similar","Novo","Novo","Genérico","Similar","Genérico","Similar","Similar","Novo","Novo","Similar","Similar","Similar","Similar","Novo","Novo","Similar","Novo","Novo","Novo","Novo","Novo","Novo","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Genérico","Similar","Novo","Novo","Novo","Similar","Similar","Similar","Similar","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Similar","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Novo","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico","Específico"],"regime_preco":["Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Liberado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Liberado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Liberado","Regulado","Liberado","Liberado","Liberado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Liberado","Liberado","Liberado","Liberado","Liberado","Liberado","Liberado","Regulado","Liberado","Liberado","Liberado","Liberado","Liberado","Regulado","Liberado","Liberado","Regulado","Regulado","Regulado","Liberado","Liberado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado","Regulado"],"pf_sem_impostos":[27.44,6662.98,2098.2,5634.72,8090.99,16181.97,10104.23,20208.45,2817.37,4430.04,6399.23,2215.02,40.39,26.61,26.78,26.21,29.84,18.37,27.22,29.82,26.5,25.16,26.78,26.78,29.82,25.71,27.22,470.67,1490.7,29.78,18.97,19.23,20.18,15.45,19.22,20.16,18.14,19,18.97,19.22,20.16,18.94,460.49,1007.77,19,20.14,27.22,19.98,23.89,17.13,45.91,22.91,30.99,15.51,36.75,26.37,26.98,19.69,19,32.84,27.37,22.69,18.9,33.45,16.75,25.12,12.55,30.33,21.02,38.6,32.48,32.51,30.74,32.51,29.9,61.4,65.04,31.93,29.35,30.24,56.59,21.18,32.51,43.35,65.04,16.27,32.51,43.35,65.04,16.27,24.1,50.04,30.24,49.59,63.53,67.92,10132.66,7336.32,7336.31,7335.79,7336.11,7336.24,7336.34,7335.79,1833.95,3667.9,11285.72,11149.38,10439.83,9969.44,10894.9,11451.58,11451.58,539.22,846.93,272.35,64.56,435.67,20.85,2584.69,3329.62,3976.45,5122.51,3976.45,5122.51,3976.45,5122.51,261.55,92.34,283.77,280.06,150.7,148.73,1079.33,592.89,157.12,176.15,241.71,176.15,261.28,157.12,314.22,334.15,7.7,8.79,8.78,8.68,4.37,8.79,8.68,8.78,17.58,26.36,569.04,437.85,7.63,8.11,13.23,13.6,27.07,40.59,11.24,141.02,8.58,4.37,7.66,225.69,12.89,763.44,1526.88,18.7,262.42,22.41,25.19,304.46,5058.82,5902.14,2147.54,838.75,10.2,9.48,16.12,6.46,15.71,4355.13,6775.91,4355.13,3587.04,3337.82,3587.04,4214.73,9718.74,1834.66,632.77,1636.9,2150.43,1365.62,20.4,20.4,31.69,32.26,41.15,31.76,27.97,27.27,886.57,35.46,53.19,17.73,1364.02,54.55,81.83,27.27,1125.17,45,67.51,22.5,216.75,18.32,17.8,67.7,103.65,30.8,30.21,37.84,58.89,172.59,58.89,176.66,37.84,113.52,90.57,82.96,34.19,8.93,345.16,241.25,411.1,1791.26,4532.36,6972.4,9412.66,5572.63,1642.08,4926.24,3284.16,4926.24,3284.16,3668.22,4303.45,5737.95,3715.09,5572.63,2868.97,1857.54,360.4,20.5,30.28,32.7,16.34,31.58,26.62,29.7,18.05,20.5,45.45,38.09,24.82,25.39,39.76,18.33,33.03,39.56,15.96,44.83,362.32,14.5,53.48,503.14,82.29,48.71,5.82,6.31,12.67,2862.79,12.07,6378.92,368.93,922.36,1844.71,2715.54,1826.41,3897.98,767.88,567.97,681.96,1151.83,896.73,926.39,1536.54],"pmc_sem_impostos":[37.93,9211.18,"NA",7789.67,11185.32,22370.63,13968.51,27937,3894.86,6124.28,8846.56,3062.13,55.84,36.78,37.03,36.24,41.25,25.39,37.63,41.22,36.63,34.79,37.03,37.03,41.22,35.54,37.63,650.68,2060.81,41.17,26.22,26.58,27.9,21.36,26.57,27.86,25.08,26.27,26.22,26.57,27.86,26.18,636.6,1393.18,26.27,27.84,37.63,27.62,33.03,23.68,63.47,31.67,42.85,21.44,50.81,36.45,37.3,27.22,26.27,45.4,37.83,31.37,26.13,46.25,23.15,34.73,17.35,41.93,29.07,53.36,44.9,44.94,42.49,44.94,41.33,84.89,89.91,44.14,40.58,41.81,78.24,29.28,44.94,59.93,89.91,22.5,44.94,59.93,89.91,22.5,33.31,69.18,41.81,68.55,87.82,93.89,14007.81,10142.03,10142.02,10141.3,10141.74,10141.92,10142.06,10141.3,2535.32,5070.66,15601.85,15413.37,14432.45,13782.16,15061.56,15831.14,15831.14,"NA","NA","NA",89.25,602.29,28.82,"NA","NA","NA","NA","NA","NA","NA","NA",361.58,127.65,392.3,387.16,208.33,205.62,1492.11,819.63,217.21,243.52,334.16,243.52,361.2,217.21,434.4,"NA",10.64,12.16,12.14,12.01,6.04,12.16,12.01,12.14,24.3,36.44,"NA",605.3,10.54,11.21,18.29,18.81,37.42,56.11,15.54,194.95,11.86,6.04,10.59,"NA",17.82,1055.41,2110.83,25.85,362.78,30.98,34.82,420.9,6993.52,8159.37,2968.84,1159.53,14.1,13.11,22.28,8.92,21.72,6020.72,9367.3,6020.72,4958.88,4614.34,4958.88,5826.62,13435.59,2536.31,874.77,2262.92,2972.85,"NA",28.2,28.2,43.8,44.6,56.89,43.91,38.67,37.7,1225.63,49.02,73.54,24.52,1885.68,75.41,113.12,37.7,1555.49,62.21,93.33,31.1,299.64,25.32,24.61,93.59,143.29,42.57,41.77,52.31,81.42,238.6,81.42,244.23,52.31,156.94,125.21,114.69,47.27,12.35,477.16,333.51,568.32,2476.32,6265.72,9638.93,13012.45,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",28.34,41.86,45.2,22.59,43.66,36.81,41.05,24.96,28.34,62.83,52.66,34.31,35.1,54.96,25.34,45.66,54.69,22.07,61.98,500.89,20.05,73.94,"NA",113.77,67.34,8.05,8.73,17.52,"NA",16.69,"NA",510.02,1275.1,2550.21,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"tarja":["- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha sob restrição","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha sob restrição","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha sob restrição","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha sob restrição","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","- (*)","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","- (*)","Tarja Vermelha","- (*)","- (*)","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","- (*)","- (*)","- (*)","Tarja Vermelha","- (*)","- (*)","- (*)","- (*)","- (*)","- (*)","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Sem Tarja","Tarja Sem Tarja","Tarja Sem Tarja","Tarja Sem Tarja","Tarja Sem Tarja","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","- (*)","- (*)","- (*)","- (*)","- (*)","Tarja Vermelha","Tarja Vermelha","- (*)","- (*)","Tarja Vermelha","Tarja Sem Tarja","Tarja Sem Tarja","- (*)","- (*)","- (*)","Tarja Vermelha","Tarja Sem Tarja","- (*)","- (*)","- (*)","- (*)","- (*)","Tarja Vermelha","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Sem Tarja","Tarja Sem Tarja","Tarja Vermelha","Tarja Vermelha sob restrição","Tarja Vermelha sob restrição","Tarja Vermelha sob restrição","- (*)","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha","Tarja Vermelha"]},"columns":[{"id":"substancia","name":"Substância","type":"character","minWidth":170,"style":{"fontWeight":"bold"}},{"id":"produto","name":"Produto","type":"character","minWidth":130},{"id":"apresentacao","name":"Apresentação","type":"character","minWidth":190},{"id":"laboratorio","name":"Laboratório","type":"character","minWidth":140},{"id":"tipo_produto","name":"Tipo","type":"character","width":105},{"id":"regime_preco","name":"Regime","type":"character","width":95,"align":"center"},{"id":"pf_sem_impostos","name":"PF s/ Imp.","type":"numeric","format":{"cell":{"digits":2,"separators":true,"currency":"BRL"},"aggregated":{"digits":2,"separators":true,"currency":"BRL"}},"width":115,"align":"right"},{"id":"pmc_sem_impostos","name":"PMC s/ Imp.","type":"numeric","format":{"cell":{"digits":2,"separators":true,"currency":"BRL"},"aggregated":{"digits":2,"separators":true,"currency":"BRL"}},"width":115,"align":"right"},{"id":"tarja","name":"Tarja","type":"character","width":105,"align":"center"}],"resizable":true,"searchable":true,"defaultPageSize":8,"highlight":true,"striped":true,"compact":true,"theme":{"backgroundColor":"transparent","borderColor":"rgba(148, 163, 184, 0.2)","stripedColor":"rgba(148, 163, 184, 0.06)","highlightColor":"rgba(0, 86, 179, 0.08)","headerStyle":{"fontWeight":700,"fontSize":"0.8rem","textTransform":"uppercase","letterSpacing":"0.03em","borderBottom":"2px solid rgba(148, 163, 184, 0.3)"}},"dataKey":"98a0aa7ecb6170f5db131892f4956a9c"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-title="Top 10 Classes Terapêuticas Registradas (ANVISA)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Top 10 Classes Terapêuticas Registradas (ANVISA)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-c659b57d2696791b8123" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-c659b57d2696791b8123">{"x":{"data":[{"orientation":"h","width":0.60000000000000009,"base":0,"x":[506],"y":[1],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTILIPEMICOS<br />total:  506<br />total:  506","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(222,245,229,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999987,"base":0,"x":[542],"y":[2],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTI-HISTAMINICOS SISTEMICOS<br />total:  542<br />total:  542","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(195,236,215,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[582],"y":[3],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTICONVULSIVANTES<br />total:  582<br />total:  582","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(163,226,200,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[652],"y":[4],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTI-HIPERTENSIVOS<br />total:  652<br />total:  652","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(102,208,174,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[702],"y":[5],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTIDIABETICOS<br />total:  702<br />total:  702","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(85,190,171,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[822],"y":[6],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTIDEPRESSIVOS<br />total:  822<br />total:  822","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(54,146,168,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[842],"y":[7],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTINEOPLASICO<br />total:  842<br />total:  842","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(56,138,166,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000053,"base":0,"x":[914],"y":[8],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANALGESICOS NAO NARCOTICOS<br />total:  914<br />total:  914","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(58,111,160,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000142,"base":0,"x":[958],"y":[9],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTINFLAMATORIOS<br />total:  958<br />total:  958","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(57,94,156,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000142,"base":0,"x":[1265],"y":[10],"text":"reorder(str_trunc(classe_terapeutica, 28), total): ANTIBIOTICOS SISTEMICOS S...<br />total: 1265<br />total: 1265","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(11,4,5,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1265,958,914,842,822,702,652,582,542,506],"y":[10,9,8,7,6,5,4,3,2,1],"text":["1.265","  958","  914","  842","  822","  702","  652","  582","  542","  506"],"hovertext":["reorder(str_trunc(classe_terapeutica, 28), total): ANTIBIOTICOS SISTEMICOS S...<br />total: 1265<br />total: 1265<br />format(total, big.mark = \".\"): 1.265","reorder(str_trunc(classe_terapeutica, 28), total): ANTINFLAMATORIOS<br />total:  958<br />total:  958<br />format(total, big.mark = \".\"):   958","reorder(str_trunc(classe_terapeutica, 28), total): ANALGESICOS NAO NARCOTICOS<br />total:  914<br />total:  914<br />format(total, big.mark = \".\"):   914","reorder(str_trunc(classe_terapeutica, 28), total): ANTINEOPLASICO<br />total:  842<br />total:  842<br />format(total, big.mark = \".\"):   842","reorder(str_trunc(classe_terapeutica, 28), total): ANTIDEPRESSIVOS<br />total:  822<br />total:  822<br />format(total, big.mark = \".\"):   822","reorder(str_trunc(classe_terapeutica, 28), total): ANTIDIABETICOS<br />total:  702<br />total:  702<br />format(total, big.mark = \".\"):   702","reorder(str_trunc(classe_terapeutica, 28), total): ANTI-HIPERTENSIVOS<br />total:  652<br />total:  652<br />format(total, big.mark = \".\"):   652","reorder(str_trunc(classe_terapeutica, 28), total): ANTICONVULSIVANTES<br />total:  582<br />total:  582<br />format(total, big.mark = \".\"):   582","reorder(str_trunc(classe_terapeutica, 28), total): ANTI-HISTAMINICOS SISTEMICOS<br />total:  542<br />total:  542<br />format(total, big.mark = \".\"):   542","reorder(str_trunc(classe_terapeutica, 28), total): ANTILIPEMICOS<br />total:  506<br />total:  506<br />format(total, big.mark = \".\"):   506"],"textfont":{"size":12.09448818897638,"color":"rgba(100,116,139,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":29.283520132835207,"r":53.134080531340821,"b":43.23785803237859,"l":180.58945620589466},"plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)","font":{"color":"#64748b","family":"Open Sans, sans-serif","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0,1518],"tickmode":"array","ticktext":["0","500","1000","1500"],"tickvals":[0,500,1000,1500],"categoryorder":"array","categoryarray":["0","500","1000","1500"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"<b> Produtos Registrados <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,10.6],"tickmode":"array","ticktext":["ANTILIPEMICOS","ANTI-HISTAMINICOS SISTEMICOS","ANTICONVULSIVANTES","ANTI-HIPERTENSIVOS","ANTIDIABETICOS","ANTIDEPRESSIVOS","ANTINEOPLASICO","ANALGESICOS NAO NARCOTICOS","ANTINFLAMATORIOS","ANTIBIOTICOS SISTEMICOS S..."],"tickvals":[1,2,3,4,5,6.0000000000000009,7,8,9,10],"categoryorder":"array","categoryarray":["ANTILIPEMICOS","ANTI-HISTAMINICOS SISTEMICOS","ANTICONVULSIVANTES","ANTI-HIPERTENSIVOS","ANTIDIABETICOS","ANTIDEPRESSIVOS","ANTINEOPLASICO","ANALGESICOS NAO NARCOTICOS","ANTINFLAMATORIOS","ANTIBIOTICOS SISTEMICOS S..."],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"<b>  <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"transparent","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative","autosize":true},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"source":"A","attrs":{"2fac432b8381f":{"x":{},"y":{},"fill":{},"type":"bar"},"2fac41c7da52e":{"x":{},"y":{},"fill":{},"label":{}}},"cur_data":"2fac432b8381f","visdat":{"2fac432b8381f":["function (y) ","x"],"2fac41c7da52e":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell bslib-card html-fill-container" data-title="Notificações de Farmacovigilância VigiMed por UF" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Notificações de Farmacovigilância VigiMed por UF
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-7625595b7e521a4715fd" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-7625595b7e521a4715fd">{"x":{"data":[{"orientation":"h","width":0.60000000000000009,"base":0,"x":[7995],"y":[1],"text":"reorder(uf, total): GO<br />total:   7995<br />total:   7995","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(252,255,164,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999987,"base":0,"x":[9149],"y":[2],"text":"reorder(uf, total): PR<br />total:   9149<br />total:   9149","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(253,251,159,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[9969],"y":[3],"text":"reorder(uf, total): CE<br />total:   9969<br />total:   9969","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(253,249,155,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[11463],"y":[4],"text":"reorder(uf, total): RS<br />total:  11463<br />total:  11463","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(254,244,148,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[12375],"y":[5],"text":"reorder(uf, total): SC<br />total:  12375<br />total:  12375","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,241,143,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[13478],"y":[6],"text":"reorder(uf, total): DF<br />total:  13478<br />total:  13478","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,237,138,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.59999999999999964,"base":0,"x":[13796],"y":[7],"text":"reorder(uf, total): RJ<br />total:  13796<br />total:  13796","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,236,136,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000053,"base":0,"x":[14522],"y":[8],"text":"reorder(uf, total): BA<br />total:  14522<br />total:  14522","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,234,133,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000142,"base":0,"x":[26884],"y":[9],"text":"reorder(uf, total): MG<br />total:  26884<br />total:  26884","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,194,72,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.60000000000000142,"base":0,"x":[146031],"y":[10],"text":"reorder(uf, total): SP<br />total: 146031<br />total: 146031","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(0,0,4,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[146031,26884,14522,13796,13478,12375,11463,9969,9149,7995],"y":[10,9,8,7,6,5,4,3,2,1],"text":["146.031"," 26.884"," 14.522"," 13.796"," 13.478"," 12.375"," 11.463","  9.969","  9.149","  7.995"],"hovertext":["reorder(uf, total): SP<br />total: 146031<br />total: 146031<br />format(total, big.mark = \".\"): 146.031","reorder(uf, total): MG<br />total:  26884<br />total:  26884<br />format(total, big.mark = \".\"):  26.884","reorder(uf, total): BA<br />total:  14522<br />total:  14522<br />format(total, big.mark = \".\"):  14.522","reorder(uf, total): RJ<br />total:  13796<br />total:  13796<br />format(total, big.mark = \".\"):  13.796","reorder(uf, total): DF<br />total:  13478<br />total:  13478<br />format(total, big.mark = \".\"):  13.478","reorder(uf, total): SC<br />total:  12375<br />total:  12375<br />format(total, big.mark = \".\"):  12.375","reorder(uf, total): RS<br />total:  11463<br />total:  11463<br />format(total, big.mark = \".\"):  11.463","reorder(uf, total): CE<br />total:   9969<br />total:   9969<br />format(total, big.mark = \".\"):   9.969","reorder(uf, total): PR<br />total:   9149<br />total:   9149<br />format(total, big.mark = \".\"):   9.149","reorder(uf, total): GO<br />total:   7995<br />total:   7995<br />format(total, big.mark = \".\"):   7.995"],"textfont":{"size":12.09448818897638,"color":"rgba(100,116,139,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":29.283520132835207,"r":53.134080531340821,"b":43.23785803237859,"l":28.625985886259869},"plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)","font":{"color":"#64748b","family":"Open Sans, sans-serif","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0,175237.20000000001],"tickmode":"array","ticktext":["0","50000","100000","150000"],"tickvals":[0,50000.000000000007,100000.00000000001,150000],"categoryorder":"array","categoryarray":["0","50000","100000","150000"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"<b> Notificações <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,10.6],"tickmode":"array","ticktext":["GO","PR","CE","RS","SC","DF","RJ","BA","MG","SP"],"tickvals":[1,2,3,4,5,6.0000000000000009,7,8,9,10],"categoryorder":"array","categoryarray":["GO","PR","CE","RS","SC","DF","RJ","BA","MG","SP"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(100,116,139,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(148,163,184,0.149)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"<b>  <\/b>","font":{"color":"rgba(100,116,139,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"transparent","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(100,116,139,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative","autosize":true},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false,"responsive":true},"source":"A","attrs":{"2fac44cba975a":{"x":{},"y":{},"fill":{},"type":"bar"},"2fac47e39f44":{"x":{},"y":{},"fill":{},"label":{}}},"cur_data":"2fac44cba975a","visdat":{"2fac44cba975a":["function (y) ","x"],"2fac47e39f44":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell bslib-card html-fill-container" data-title="Deliberações e Avaliações de Tecnologias (CONITEC)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Deliberações e Avaliações de Tecnologias (CONITEC)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-05b047d8c32a1d230ec9" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-05b047d8c32a1d230ec9">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"nome_tecnologia":["Adalimumabe","Etanercepte","Infliximabe","Ustequinumabe","Telaprevir","Boceprevir","Sildenafila","Tacrolimo","Trastuzumabe","Trastuzumabe","Biotina","Mastectomia Simples bilateral em usuário sob processo transexualizador","Histerectomia com anexectomia bilateral","Colpectomia em usuário sob processo sexualizador","Cirurgia complementar de redesignação sexual","Administração hormonal Testosterona","Naproxeno","Clobetasol","Maraviroque","Vacina contra influenza","Exame diagnóstico","Budesonida","Beclometasona","Fenoterol","Salbutamol","Formoterol","Salmeterol","Oxigenoterapia domiciliar","Alfainterferona","Oclusores septais","Teste de dosagem de adenosina deaminase (ADA)","Tomografia de coerência óptica (OCT)","Heparina de baixo peso molecular","Vacina tetraviral","CID K51.4 PCDT da Retocolite Ulcerativa","Pesquisa de fração C4D e imunoglobulina","Dosagem do antígeno CA125","Polivitamínico","Teste de amplificação de ácidos nucléicos (NAT)","Metotrexato injetável","Flucitosina","Etinil estradiol + levonorgestrel","Teste do suor Dosagem de cloreto","Vacina adsorvida difteria, tétano e pertussis (acelular) dTpa","Fator VIII de origem recombinante","Linfadenectomia seletiva guiada (Linfonodo sentinela)","Fórmula extensamente hidrolisada","Fórmula a base de soja","Fórmula de aminoácidos","Adaptação postural em cadeiras de rodas","Cadeira de rodas para banho em concha infantil","Cadeira de rodas para banho com encosto reclinável","Cadeira de rodas para banho com aro de propulsão","Cadeira de rodas tipo monobloco","Cadeira de rodas (acima de 90kg)","Cadeira de rodas motorizada","Processo transexualizador Mastectomia Simples bilateral; histerectomia com anexectomia bilateral e colpectomia; cirurgias complementares de redesignação sexual; administração hormonal de testosterona e acompanhamento de usuários no processo transexualizador apenas para tratamento clínico","Teste Xpert MTB/RIF","Doxiciclina injetável","Cloranfenicol suspensão","Sistema de frequência modulada pessoal (FM)","Penicilina oral","Hidroxiureia","TSH recombinante","Ambrisentana e bosentana","Metotrexato injetável","Terapia por pressão subatmosférica (VAC)","Rituximabe","Avaliação diagnóstica, procedimentos laboratoriais e aconselhamento genético","Análise de DNA pela técnica Southern Blot","Mesilato de imatinibe","Materiais especiais Materiais elásticos para modelagem de cotos","Materiais especiais Tábua/prancha para transferência","Cinta para transferência","Mesa de atividade para cadeiras de rodas (tábua mesa)","Almofadas de assento com células de ar interconectadas","Almofada de assento para cadeira de rodas","Bengala de 4 pontas","Bota imobilizadora para tornozelo","Avaliação diagnóstica, procedimentos laboratoriais e aconselhamento genético","Temozolamida","Azatioprina","Naproxeno","Adalimumabe","Certolizumabe pegol","Etanercepte","Infliximabe","Golimumabe","Rituximabe","Abatacepte","Tocilizumabe","Leflunomida","Cloroquina","Hidroxicloroquina","Metotrexato","Sulfassalazina","Ciclosporina","Vacina contra HPV","Isoeletrofocalização para transferrina deficiente em carboidrato","Dosagem quantitativa de carnitina perfil de acilcarnitinas","Identificação de oligassacarídeos e sialossacarídeos por cromatografia (camada delgada)","Identificação de glicídios urinários por cromatografia (camada delgada)","Identificação de glicosaminoglicanos urinários por cromatografia em camada delgada, eletroforese e dosagem quantitativa","Ensaios enzimáticos em tecido cultivado para diagnóstico de erros inatos do metabolismo","Ensaios enzimáticos em eritrócitos para diagnóstico erros inatos do metabolismo","Dosagem quantitativa de ácidos orgânicos para o diagnóstico de erros inatos do metabolismo","Ensaios enzimáticos no plasma, leucócitos e tecidos para erros inatos do metabolismo","Dosagem quantitativa de aminoácidos para diagnóstico de erros inatos do metabolismo","Aconselhamento genético","Procedimento laboratorial: identificação de mutação ou rearranjos por PCR/QPCR/PCR e QPCR sensível à metilação","Procedimento laboratorial: identificação de alteração cromossômica submicroscópica por ArrayCGH","Identificação de mutação por sequenciamento por ampliação de 500 pares de base","Procedimento laboratorial: FISH em metáfase ou Núcleo interfásico, por doença","Iodoterapia de baixas doses (30mCi e 50mCi) em regime ambulatorial","Procedimentos relativos à assistência hospitalar à saúde auditiva Implante coclear (IC)","Procedimentos relativos à assistência hospitalar à saúde auditiva Prótese auditiva ancorada no osso (PAAO/BAHA)","PET CT","PET CT","PET CT","Ciclosporina","Azitromicina 250 mg","Procedimento do teste do ácido nucléico (NAT)","Insulinas análogas","Tacrolimo","Sirolimo","Everolimo","Inclusão do CID T 86.2 (Falência ou rejeição de transplante cardíaco)","Everolimo","Sirolimo","Infliximabe","Clozapina","Implante de válvulas endobronquiais unidirecionais","Lamotrigina","Olanzapina","Quetiapina","Risperidona","Imunoglobulina humana","Insulinas análogas","Oximetria de pulso Teste do coraçãozinho","Testes confirmatórios para o diagnóstico HTLV","Mesilato de imatinibe","Hormonioterapia prévia (préoperatório, neoadjuvante)","Trastuzumabe","Fingolimode","Antirretroviral raltegravir","Estavudina (d4T) 30mg","Indinavir (IDV) 400mg","Alfataliglicerase","Teste Elisa","Eritropoietina","Sunitinibe","Oxibutina","Solifenacina","Darifenacina","Tolterodina","Suplemento alimentar em póNutriSUS em com múltiplos micronutrientes","Teste genético Exame anticorpo monoclonal antiCD 19","Teste genético Exame anticorpo monoclonal antiCD 16/56","Teste genético Exame reagente dihidrorodamina","Sunitinibe","Bevacizumabe","Pazopanibe","Interferon","Tensirolimo","Dicloridrato de sapropterina","Monitorização intracraniana PIC Cateter PTIO2, cateteres com ponta metálica (tipo CODMAN ou PRESSIO)","Monitorização intracraniana PIC Cateter de fibra óptica (tipo CAMINO)","Talidomida","Cloridrato de hidroxicobalamina 5 mg","Noretisterona","Etinil estradiol + levonorgestrel","Oxigenação por membrana extracorpórea","Acetato de medroxiprogesterona","Cipionato de hidrocortisona 10 mg","Cipionato de hidrocortisona 20 mg","Naproxeno","PET CT","PET CT","PET CT","PET CT","PET CT","Neuromoduladores","Marcapasso diafragmático","Enoxaparina (heparina de baixo peso molecular)","Ciclosporina oral","Mesalazina enema","Mesalazina supositório","Talidomida","Darunavir (600 mg) comprimidos revestidos","Transplante de célulastronco hematopoiéticas","Hormonioterapia prévia","Hormonioterapia adjuvante","Daclatasvir","Ceftriaxona injetável (500 mg)","Penicilina benzatina","Simeprevir","Apixabana","Dabigatrana","Rivaroxabana","Mamografia (rastreamento)"],"tipo_tecnologia":["Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Produto","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Medicamento","Produto","Procedimento","Procedimento","Medicamento","Medicamento","Procedimento","Produto","Procedimento","Medicamento","Procedimento","Medicamento","Medicamento","Medicamento","Procedimento","Medicamento","Procedimento","Procedimento","Produto","Produto","Produto","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Produto","Medicamento","Medicamento","Produto","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Medicamento","Procedimento","Procedimento","Medicamento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Produto","Produto","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Procedimento","Produto","Produto","Produto","Medicamento","Medicamento","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Produto","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Procedimento","Medicamento","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Produto","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Produto","Procedimento","Procedimento","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Produto","Medicamento","Medicamento","Medicamento","Medicamento","Produto","Produto","Produto","Produto","Produto","Produto","Produto","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento","Procedimento","Procedimento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Medicamento","Procedimento"],"demandante":["Secretaria de Estado de Saúde de Minas Gerais  SES/MG","Secretaria de Estado de Saúde de Minas Gerais  SES/MG","Secretaria de Estado de Saúde de Minas Gerais  SES/MG","Secretaria de Estado de Saúde de Minas Gerais  SES/MG","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Hospital das Clínicas de Porto Alegre","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Estado da Saúde de São Paulo  SES/SP","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Agência Nacional de Vigilância Sanitária  Anvisa","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Atenção à Saúde  SAS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Vigilância em Saúde  SVS/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS","Secretaria de Ciência, Tecnologia e Insumos Estratégicos  SCTIE/MS"],"status":["Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: por decisão da Conitec","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: por decisão da Conitec","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: por decisão da Conitec","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: por decisão da Conitec","Processo encerrado: por decisão da Conitec","Processo encerrado: por decisão da Conitec","Processo encerrado: por decisão da Conitec","Processo encerrado: por decisão da Conitec","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: decisão de exclusão do SUS","Processo encerrado: a pedido do demandante","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS","Processo encerrado: decisão de não incorporação no SUS"],"data_decisao":["2012-10-05","2012-10-05","2012-10-05","2012-10-05","2012-07-26","2012-07-26","2012-10-04","2012-10-04","2012-07-26","2012-07-26","2012-10-04","2014-05-16","2014-05-16","2014-05-16","2014-05-16","2014-05-16","2012-10-04","2012-10-04","2012-10-25","2012-09-26","2012-09-26","2012-09-26","2012-09-26","2012-09-26","2012-09-26","2012-09-26","2012-09-26","2012-09-26","2013-01-21",null,"2014-05-16","2013-06-13","2013-07-04","2013-01-21","2012-10-05","2012-10-04","2012-10-04",null,"2013-06-13","2013-09-11",null,null,"2013-06-13","2013-09-11","2013-03-07","2013-06-13",null,null,null,"2013-05-08","2013-05-08","2013-05-08","2013-05-08","2013-05-08","2013-05-08","2013-05-08","2014-05-16","2013-09-11","2014-05-16","2014-05-16","2013-05-08","2013-09-11","2013-06-13",null,"2013-11-08","2013-09-10","2014-09-26","2013-12-30","2014-01-31","2014-01-31","2014-10-08","2014-06-11","2014-06-11","2014-06-11","2014-06-11","2014-06-11","2014-06-11","2014-06-11",null,"2014-01-31","2014-09-26","2014-05-16","2014-05-16","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-12-17","2013-11-18","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-01-31","2014-05-16","2014-06-11","2014-06-11","2014-04-22","2014-04-22","2014-04-22",null,"2015-03-17","2014-05-16","2014-09-05",null,null,null,null,null,null,"2014-07-07","2015-03-10","2014-09-29","2015-03-10","2015-03-10","2015-03-10","2015-03-10",null,"2014-09-05","2014-06-11",null,"2014-07-07","2014-06-11",null,"2014-06-27","2014-11-06","2014-09-26","2014-09-26","2014-09-26",null,"2015-06-09",null,null,null,null,null,"2014-08-14",null,null,null,null,null,null,null,null,null,"2014-12-17","2014-12-17","2014-12-17",null,null,null,"2015-07-01",null,"2015-03-17","2015-03-17","2014-12-17",null,null,null,null,null,null,null,null,"2015-07-27","2015-07-27","2015-07-27",null,"2015-03-17","2015-07-01","2015-03-17","2015-03-17","2015-06-23","2015-10-05","2015-06-09","2015-06-23","2016-02-10","2016-02-10","2016-02-10","2015-10-05"],"motivo_solicitacao":["Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Exclusão","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Exclusão","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Ampliação de Uso","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Ampliação de Uso","Ampliação de Uso","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Exclusão","Exclusão","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Exclusão","Exclusão","Exclusão","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação","Incorporação"]},"columns":[{"id":"nome_tecnologia","name":"Tecnologia / Medicamento","type":"character","minWidth":190,"style":{"fontWeight":"bold"}},{"id":"tipo_tecnologia","name":"Tipo","type":"character","width":130},{"id":"demandante","name":"Demandante","type":"character","minWidth":150},{"id":"status","name":"Deliberação","type":"character","width":140},{"id":"data_decisao","name":"Decisão","type":"Date","width":100,"align":"center"},{"id":"motivo_solicitacao","name":"motivo_solicitacao","type":"character"}],"resizable":true,"searchable":true,"defaultPageSize":8,"highlight":true,"striped":true,"compact":true,"theme":{"backgroundColor":"transparent","borderColor":"rgba(148, 163, 184, 0.2)","stripedColor":"rgba(148, 163, 184, 0.06)","highlightColor":"rgba(0, 86, 179, 0.08)","headerStyle":{"fontWeight":700,"fontSize":"0.8rem","textTransform":"uppercase","letterSpacing":"0.03em","borderBottom":"2px solid rgba(148, 163, 184, 0.3)"}},"dataKey":"e39db320dc22ae9257c7900ffe04df38"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden">
+
+</div>
+</div>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo escuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo escuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+</div> <!-- /content -->
+
+<script type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (_event) {
+  if (window.bslib.Card) {
+    window.bslib.Card.initializeAllCards();
+  }
+}); 
+</script>
+  
+
+
+
+</body></html>
