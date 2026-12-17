@@ -29,7 +29,7 @@ Our mission is to develop methodologies that incorporate physical and biological
 :::
 
 ::: {.g-col-12 .g-col-md-6}
-![](images/hero-image.jpg){fig-alt="Abstract illustration uniting an atom and a neural network" .img-fluid .shadow-lg}
+![](images/hero-image.webp){fig-alt="Abstract illustration uniting an atom and a neural network" .img-fluid .shadow-lg}
 :::
 
 :::
@@ -43,7 +43,7 @@ Our Research Axes
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4 .quarto-grid-item}
-![](images/health-icon.jpg){.img-fluid .rounded .mb-3}
+![](images/health-icon.webp){fig-alt="Digital Health and Medical Imaging illustration" .img-fluid .rounded .mb-3}
 
 [{{< fa hospital >}}]{.text-danger} Digital Health
 
@@ -55,21 +55,21 @@ Highlight: Initiating studies in Physics-Informed ML for medical imaging, alongs
 :::
 
 ::: {.g-col-12 .g-col-md-4 .quarto-grid-item}
-![](images/data-icon.jpg){.img-fluid .rounded .mb-3}
+![](images/data-icon.webp){fig-alt="Data Governance and Health Big Data illustration" .img-fluid .rounded .mb-3}
 
 [{{< fa chart-line >}}]{.text-primary} Data & Management
 
 Information management, quality, and processes. Data governance, ontologies, and Big Data analysis (DATASUS).
 
-<div class="mt-4">
-  <a href="datalake.en.qmd" class="btn btn-outline-primary btn-sm mb-2 w-100">{{< fa database >}} Access Data Lake & Dashboard</a>
-  <a href="research.en.qmd#gestao-info-processos" class="btn btn-secondary btn-sm w-100">More ...</a>
+<div class="d-grid gap-2 mt-4">
+  <a href="datalake.en.qmd" class="btn btn-outline-primary">{{< fa database >}} Access Data Lake</a>
+  <a href="research.en.qmd#gestao-info-processos" class="btn btn-secondary btn-lg">More ...</a>
 </div>
 
 :::
 
 ::: {.g-col-12 .g-col-md-4 .quarto-grid-item}
-![](images/nuclear-icon.jpg){.img-fluid .rounded .mb-3}
+![](images/nuclear-icon.webp){fig-alt="Nuclear Computational Modeling and AI illustration" .img-fluid .rounded .mb-3}
 
 [{{< fa atom >}}]{.text-warning} Nuclear & PIML
 
@@ -95,7 +95,7 @@ Highlight: LLMs for reactors and Physics-Informed ML line for neutron tomography
 [View all news →](noticias/index.en.qmd){.btn .btn-outline-primary .btn-sm role="button"}
 :::
 
-::: {.text-center .mt-5 .p-5 .bg-light .rounded}
+::: {.text-center .mt-5 .p-5 .cinas-tonal-band .rounded-4}
 
 [{{< fa handshake >}}]{.text-success} Call for Collaboration
 

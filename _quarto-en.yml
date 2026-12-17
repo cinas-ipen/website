@@ -23,7 +23,7 @@ website:
   title: "CINAS"
   description: "Research Group on Computing and AI in Nuclear and Health Sciences - IPEN/CNEN"
   navbar:
-    logo: images/logo.jpg
+    logo: images/logo.webp
     background: primary
     left:
       - href: index.en.qmd
@@ -62,11 +62,6 @@ website:
         
 format:
   html:
-    theme: cosmo
-    css: styles-en.css
-    toc: true
     toc-title: "On this page"
-    mainfont: "Open Sans, sans-serif"
-    link-external-newwindow: true
 
 lang: en

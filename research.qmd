@@ -29,7 +29,7 @@ Validação Tecnológica: Estudos comparativos (ex: TCDE vs. Ressonância Magné
 :::
 
 ::: {.g-col-12 .g-col-md-5}
-![](images/research-medical-ai.jpg){.img-fluid .rounded .shadow-lg fig-alt="Visualização de IA médica"}
+![](images/research-medical-ai.webp){.img-fluid .rounded .shadow-lg fig-alt="Visualização de IA médica"}
 :::
 
 :::
@@ -54,7 +54,7 @@ Gestão da Qualidade: Indicadores de desempenho e manuais de biossegurança em M
 :::
 
 ::: {.g-col-12 .g-col-md-7 .order-md-1}
-![](images/research-data-gov.jpg){.img-fluid .rounded .shadow-lg fig-alt="Governança de Dados"}
+![](images/research-data-gov.webp){.img-fluid .rounded .shadow-lg fig-alt="Governança de Dados"}
 :::
 
 :::
@@ -75,7 +75,7 @@ Nova Frente (PIML Nuclear): Aplicação em tomografia com nêutrons.
 :::
 
 ::: {.g-col-12 .g-col-md-5}
-![](images/research-nuclear-reactor.jpg){.img-fluid .rounded .shadow-lg fig-alt="Reator Nuclear Digital"}
+![](images/research-nuclear-reactor.webp){.img-fluid .rounded .shadow-lg fig-alt="Reator Nuclear Digital"}
 :::
 
 :::

@@ -28,7 +28,7 @@ We focus on applying advanced algorithms and robust computational infrastructure
 :::
 
 ::: {.g-col-12 .g-col-md-5}
-![](images/imagem_v2_servicos.jpg){.img-fluid .rounded-4 .shadow-lg style="max-height: 400px; width: 100%; object-fit: cover;"}
+![](images/imagem_v2_servicos.webp){.img-fluid .rounded-4 .shadow-lg style="max-height: 400px; width: 100%; object-fit: cover;"}
 :::
 
 :::

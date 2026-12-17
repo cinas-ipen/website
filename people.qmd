@@ -10,7 +10,7 @@ listing:
     contents:
       - title: "Mário Olímpio de Menezes"
         subtitle: "Líder do Grupo | Pesquisador IPEN/CNEN"
-        image: "images/mario_375x375.jpg"
+        image: "images/mario_375x375.webp"
         path: "https://lattes.cnpq.br/4882949829423994"
   - id: pos-docs
     type: grid
@@ -19,7 +19,7 @@ listing:
     contents: 
       - title: "Aline Araújo Perini"
         description: "A Governança de IA no eixo Informação–Segurança (Setor de Energia e ESG)"
-        image: "images/aline_3_x_4.jpg"
+        image: "images/aline_3_x_4.webp"
         path: "https://lattes.cnpq.br/8813919037913516"
         subtitle: "Supervisão do Dr. Anderson Zanardi de Freitas, em colaboração com o CINAS"
   - id: doutorado
@@ -30,12 +30,12 @@ listing:
       - title: "Nathália Luzia Aidar Alves"
         subtitle: "Mestre pelo IPEN (2026) | Autora do software RadIA (Registro INPI)"
         description: "RADIA-Twin: Gêmeo Digital do Paciente para Verificação Virtual Integrada e Trigger Adaptativo em Radioterapia IMRT/VMAT em Cenários de Recursos Limitados"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/3003837559320628"
       - title: "Wendell da Luz Silva"
         subtitle: "Mestre pelo IPEN (2026) | Autor do Sistema 7ORENSE ERD (PI em processo)"
         description: "Deposição de Aerossóis Radiológicos Densos e Assimilação Estocástica de Dados em Microescala Urbana"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/1152049625204157"
 
   - id: mestrado-academico
@@ -45,24 +45,24 @@ listing:
     contents:
       - title: "Márcio de Aguiar dos Santos"
         description: "Explicabilidade em Algoritmos de Segmentação de Imagens Médicas"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/8929076266229884"
       - title: "Luíza Manso"
         description: "Segmentação das paredes da bexiga para tratamento de medicina nuclear"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/9322627996455700"
       - title: "Gabriel Caldana Guimarães"
         description: "Automatização de Análise de Simuladores de Mamografia via Machine Learning"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/2295414729717352"
       - title: "Marcelo Henrique da Cunha Ponciano"
         subtitle: "Desenvolvedor do sistema RAG IPEN (IC)"
         description: "Simulação Monte Carlo no GATE com Parada Adaptativa Sequencial e Co-Processamento em WebGPU/WebAssembly no IRDose"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/4993900685835319"
       - title: "Maria Eduarda Perotti Friggi Gonçalves"
         description: "Otimização da Localização de Radiofarmácia Hospitalar: impactos na eficiência do fluxo de trabalho e na exposição à radiação"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/5362135984377915"
         
   - id: mestrado-profissional
@@ -72,27 +72,27 @@ listing:
     contents:
       - title: "Jardson Oliveira Peixinho"
         description: "Tomografia de Dupla Energia"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/0593907936651373"
       - title: "Lílian Polidório Caires"
         description: "Biossegurança radiológica na prática odontológica clínica"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/8418302995136117"
       - title: "Guilherme Ananias Cremasco"
         description: "Aplicação de Redes Neurais em Planejamento de Radioterapia com VMAT"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/7336440520430054"
       - title: "Juciene dos Santos Batista"
         description: "Desempenho das Tecnologias de Medicina Nuclear no Estado de São Paulo"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/2557618507065599"
       - title: "Luan Forstman Pantolfi"
         description: "Protocolo de apoio à interpretação quantitativa de exames PET-CT oncológicos baseado em parâmetros de SUV"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/7596808019296749"
       - title: "Leandro dos Santos Baptista"
         description: "Implementação e Validação de Protocolo de Irradiação de Corpo Inteiro (TBI) com Técnica VMAT: Estudo Dosimétrico"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/6863028831657890"
 
   - id: iniciacao
@@ -103,7 +103,7 @@ listing:
       - title: "Henrique Cesar Uyema Carvalho"
         subtitle: "Bacharelado em Física Médica (USP)"
         description: "Iniciação Científica (PIBIC/PROBIC — IPEN/CNEN)"
-        image: "images/person-cinas-avatar.jpg"
+        image: "images/person-cinas-avatar.webp"
         path: "https://lattes.cnpq.br/1341529052031400"
 ---
 

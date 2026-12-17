@@ -1,133 +1,181 @@
-/* css styles */
-/* Importando fontes modernas do Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+/* CINAS Unified Stylesheet (PT & EN) — Modern Web Guidance Aligned */
 
-/* Aplicando as fontes */
 body {
-    font-family: 'Open Sans', sans-serif;
-    color: #333;
-    line-height: 1.7; /* Melhor leitura */
+  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cinas-text, #1e293b);
+  line-height: 1.7;
 }
 
-h1, h2, h3, h4, h5, h6, .navbar-brand {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    color: #0d2c54; /* Azul Marinho Profundo Institucional */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  color: var(--cinas-navy, #0d2c54);
 }
 
-/* Navbar mais sofisticada */
+/* Navbar: preserve high contrast on primary background */
 .navbar {
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+  background-color: #0d2c54 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  padding-block: 0.75rem;
 }
 
-/* Hero Section (Topo da página inicial) */
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .navbar-toggler {
+  color: #f8fafc !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible,
+.navbar .nav-link.active {
+  color: #93c5fd !important;
+}
+
+.navbar-logo {
+  max-height: 40px;
+  width: auto;
+  border-radius: 4px;
+}
+
+/* Fluid Hero Typography (clamp with rem + vw for zoom accessibility) */
 .hero-title {
-    font-size: 2.5rem;
-    font-weight: 800;
-    background: -webkit-linear-gradient(45deg, #0d2c54, #0056b3);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 1rem;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: clamp(1.75rem, 2.2vw + 1.1rem, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--cinas-navy, #0d2c54);
+  background: linear-gradient(135deg, var(--cinas-navy, #0d2c54), var(--cinas-accent, #0056b3));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.75rem;
+}
+
+@media (forced-colors: active) {
+  .hero-title {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
 }
 
 .hero-subtitle {
-    font-size: 1.25rem;
-    color: #555;
-    margin-bottom: 2rem;
+  font-size: clamp(1.05rem, 0.8vw + 0.85rem, 1.3rem);
+  color: var(--cinas-text-muted, #475569);
+  margin-bottom: 1.5rem;
 }
 
-/* Estilo dos Cartões (Grid Items) */
+/* Tonal Surface & Cards */
+.cinas-tonal-band {
+  background-color: var(--cinas-surface-tonal, #f1f5f9);
+  border-bottom: 1px solid var(--cinas-border, rgba(15, 23, 42, 0.08));
+}
+
+.quarto-grid-item,
+.card {
+  border: 1px solid var(--cinas-border, rgba(15, 23, 42, 0.08));
+  background-color: var(--cinas-surface, #ffffff);
+  border-radius: 12px;
+  box-shadow: var(--cinas-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
 .quarto-grid-item {
-    border: none; /* Remove borda padrão feia */
-    background: #fff;
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Sombra suave */
-    transition: all 0.3s ease;
+  padding: 1.75rem;
 }
 
-.quarto-grid-item:hover {
-    transform: translateY(-5px); /* Efeito de elevação */
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+.quarto-grid-item:hover,
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cinas-shadow-md);
 }
 
-/* Botões mais elegantes */
+/* Accessible focus rings */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--cinas-accent, #0056b3);
+  outline-offset: 2px;
+}
+
+/* Modern Pill Buttons */
 .btn-primary {
-    background-color: #0056b3;
-    border-color: #0056b3;
-    border-radius: 50px; /* Botões arredondados modernos */
-    padding: 0.5rem 1.5rem;
-    font-weight: 600;
-    transition: all 0.3s;
+  background-color: #0056b3;
+  border-color: #0056b3;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.btn-primary:hover {
-    background-color: #003d80;
-    transform: scale(1.05);
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: #003d80;
+  border-color: #003d80;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .btn-outline-primary {
-    border-radius: 50px;
-    border-width: 2px;
-    font-weight: 600;
+  border-radius: 50px;
+  border-width: 2px;
+  font-weight: 600;
 }
 
-/* Ajustes de Imagens */
+/* Images */
 .img-fluid {
-    border-radius: 12px;
+  border-radius: 12px;
 }
 
-/* Rodapé (se houver) */
-footer {
-    margin-top: 4rem;
-    padding: 2rem 0;
-    border-top: 1px solid #eee;
-    font-size: 0.9rem;
-    color: #777;
-}
-
-
-/* Efeito de Hover SOMENTE nos cartões da equipe */
-.cartoes-equipe .quarto-grid-item {
+/* Team Cards: subtle non-blocking badge instead of full-card dark overlay */
+.cartoes-equipe .quarto-grid-item,
+.team-cards .quarto-grid-item {
   position: relative;
 }
 
-.cartoes-equipe .quarto-grid-item::after {
-  content: "Acessar Lattes \2197"; 
+.cartoes-equipe .quarto-grid-item::after,
+.team-cards .quarto-grid-item::after {
+  content: "Lattes \2197";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.8);
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.3rem;
-  font-weight: bold;
-  opacity: 0; 
-  transition: opacity 0.3s ease; 
-  border-radius: inherit; 
-  pointer-events: none; 
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: #0d2c54;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.9;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  pointer-events: none;
 }
 
-.cartoes-equipe a.quarto-grid-link:hover .quarto-grid-item::after {
-  opacity: 1;
+.cartoes-equipe a.quarto-grid-link:hover .quarto-grid-item::after,
+.cartoes-equipe a.quarto-grid-link:focus-visible .quarto-grid-item::after,
+.team-cards a.quarto-grid-link:hover .quarto-grid-item::after,
+.team-cards a.quarto-grid-link:focus-visible .quarto-grid-item::after {
+  background-color: #0056b3;
+  transform: scale(1.05);
 }
 
-.cartoes-equipe a.quarto-grid-link:hover .quarto-grid-item {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+/* Footer */
+footer {
+  margin-top: 4rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--cinas-border, rgba(15, 23, 42, 0.08));
+  font-size: 0.9rem;
+  color: var(--cinas-text-muted, #475569);
 }
 
-
-.card {
-    transition: transform 0.2s ease-in-out;
-}
-
-.card:hover {
-    transform: translateY(-5px); /* Efeito de levante ao passar o mouse */
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

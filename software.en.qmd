@@ -7,12 +7,12 @@ listing:
       - title: "AI System Name"
         description: "A Deep Learning model for radiological image segmentation, ready for clinical evaluation in a testing environment."
         path: "https://github.com/seu-usuario/repo-do-sistema"
-        image: "images/placeholder-software-small.png" # Lembre-se de ajustar o caminho da imagem (../) se estiver na pasta 'en'
+        image: "images/placeholder-software-small.webp" # Lembre-se de ajustar o caminho da imagem (../) se estiver na pasta 'en'
         categories: [Python, Deep Learning, Medical Imaging]
       - title: "CINAS Data Prep Script"
         description: "Specialized R script for cleaning and anonymizing Brazilian public health databases (DataSUS)."
         path: "https://github.com/seu-usuario/repo-do-script"
-        image: "images/placeholder-software-small.png"
+        image: "images/placeholder-software-small.webp"
         categories: [R, Data Processing, Public Health]
     type: grid
     categories: true

@@ -16,7 +16,7 @@ Leadership
 
 ::: {.grid .align-items-center}
 ::: {.g-col-12 .g-col-md-3 .text-center}
-![](images/mario_375x375.jpg){.img-fluid .rounded-circle .shadow style="max-width: 200px;"}
+![](images/mario_375x375.webp){fig-alt="Photo of researcher Mário O. de Menezes" .img-fluid .rounded-circle .shadow style="max-width: 200px;"}
 :::
 ::: {.g-col-12 .g-col-md-9}
 
@@ -26,7 +26,7 @@ Senior Researcher - IPEN/CNEN
 
 Physicist with extensive experience in neutron imaging and scientific computing. Advises master's students in the Nuclear Technology (USP) and Professional Master's in Radiation Technology programs, leading projects that unite academia with professional practice.
 
-[{{< fa file-lines >}} Curriculum Lattes](https://lattes.cnpq.br/4882949829423994){.btn .btn-outline-primary .btn-sm target="_blank"}
+[{{< fa file-lines >}} Curriculum Lattes](https://lattes.cnpq.br/4882949829423994){.btn .btn-outline-primary .btn-sm target="_blank" rel="noopener noreferrer"}
 :::
 :::
 

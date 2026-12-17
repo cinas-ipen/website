@@ -37,7 +37,7 @@ Estamos estreiando nossa nova infraestrutura:
 :::
 
 ::: {.g-col-12 .g-col-md-6}
-![](images/hero-image.jpg){fig-alt="Ilustração abstrata" .img-fluid .shadow-lg}
+![](images/hero-image.webp){fig-alt="Ilustração científica conectando átomo nuclear, redes neurais e saúde digital" .img-fluid .shadow-lg}
 :::
 
 :::
@@ -51,7 +51,7 @@ Nossos Eixos de Atuação
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4 .quarto-grid-item}
-![](images/health-icon.jpg){.img-fluid .rounded .mb-3}
+![](images/health-icon.webp){fig-alt="Ícone ilustrativo de Saúde Digital e Diagnóstico por Imagem" .img-fluid .rounded .mb-3}
 
 [{{< fa hospital >}}]{.text-danger} Saúde Digital
 
@@ -63,21 +63,21 @@ Destaque: Iniciando estudos em Physics-Informed ML para imagens médicas, além 
 :::
 
 ::: {.g-col-12 .g-col-md-4 .quarto-grid-item}
-![](images/data-icon.jpg){.img-fluid .rounded .mb-3}
+![](images/data-icon.webp){fig-alt="Ícone ilustrativo de Governança de Dados e Big Data em Saúde" .img-fluid .rounded .mb-3}
 
 [{{< fa chart-line >}}]{.text-primary} Dados & Gestão
 
 Gestão da informação, qualidade e processos. Governança de dados, ontologias e análise de Big Data (DATASUS).
 
-<div class="mt-4">
-  <a href="datalake.qmd" class="btn btn-outline-primary btn-sm mb-2 w-100">{{< fa database >}} Acessar Data Lake & Painel</a>
-  <a href="research.qmd#gestao-info-processos" class="btn btn-secondary btn-sm w-100">Saiba mais ...</a>
+<div class="d-grid gap-2 mt-4">
+  <a href="datalake.qmd" class="btn btn-outline-primary">{{< fa database >}} Acessar Data Lake</a>
+  <a href="research.qmd#gestao-info-processos" class="btn btn-secondary btn-lg">Saiba mais ...</a>
 </div>
 
 :::
 
 ::: {.g-col-12 .g-col-md-4 .quarto-grid-item}
-![](images/nuclear-icon.jpg){.img-fluid .rounded .mb-3}
+![](images/nuclear-icon.webp){fig-alt="Ícone ilustrativo de Modelagem Computacional e Inteligência Artificial Nuclear" .img-fluid .rounded .mb-3}
 
 [{{< fa atom >}}]{.text-warning} Nuclear & PIML
 
@@ -105,7 +105,7 @@ Destaque: LLMs para reatores e linha de Physics-Informed ML para nêutrons em im
 [Ver todas as notícias →](noticias/index.qmd){.btn .btn-outline-primary .btn-sm role="button"}
 :::
 
-::: {.text-center .mt-5 .p-5 .bg-light .rounded}
+::: {.text-center .mt-5 .p-5 .cinas-tonal-band .rounded-4}
 
 [{{< fa handshake >}}]{.text-success} Chamada para Colaboração
 

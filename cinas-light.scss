@@ -1,0 +1,27 @@
+/*-- scss:defaults --*/
+// CINAS Institutional Light Theme Tokens (Material 3 / web.dev aligned)
+$primary: #0056b3;
+$secondary: #475569;
+$body-bg: #f8fafc;
+$body-color: #1e293b;
+$headings-color: #0d2c54;
+$link-color: #0056b3;
+$link-hover-color: #003d80;
+$border-radius: 0.75rem;
+$card-border-radius: 0.75rem;
+$font-family-sans-serif: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$headings-font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+/*-- scss:rules --*/
+:root {
+  --cinas-navy: #0d2c54;
+  --cinas-accent: #0056b3;
+  --cinas-accent-hover: #003d80;
+  --cinas-surface: #ffffff;
+  --cinas-surface-tonal: #f1f5f9;
+  --cinas-border: rgba(15, 23, 42, 0.08);
+  --cinas-text: #1e293b;
+  --cinas-text-muted: #475569;
+  --cinas-shadow-sm: 0 2px 8px rgba(13, 44, 84, 0.06);
+  --cinas-shadow-md: 0 10px 24px rgba(13, 44, 84, 0.12);
+}

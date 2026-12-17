@@ -16,11 +16,18 @@ execute:
   
 format:
   html:
-    theme: cosmo
+    theme:
+      light: [cosmo, cinas-light.scss]
+      dark: [darkly, cinas-dark.scss]
     css: styles.css
     mainfont: "Open Sans, sans-serif"
     toc: true
     link-external-newwindow: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 
 lang: pt-BR
 

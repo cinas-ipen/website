@@ -23,7 +23,7 @@ execute:
 website:
   navbar:
     background: primary
-    logo: images/logo.jpg
+    logo: images/logo.webp
     left:
       - href: index.qmd
         text: Home

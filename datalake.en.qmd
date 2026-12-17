@@ -6,13 +6,13 @@ page-layout: full
 toc: false
 ---
 
-::: {.column-screen .bg-light .border-bottom .py-5 .mb-5}
+::: {.column-screen .cinas-tonal-band .py-5 .mb-5}
 ::: {.container}
 ::: {.grid .align-items-center}
 
 ::: {.g-col-12 .g-col-lg-8}
-<div class="hero-title" style="font-size: 2.2rem; margin-bottom: 0.5rem; font-weight: 700;">CINAS Multi-Sector Data Lake</div>
-<div class="hero-subtitle" style="font-size: 1.15rem; margin-bottom: 1.5rem; color: #495057;">Unified Data Infrastructure for Artificial Intelligence, Epidemiology, and Public Policy</div>
+<div class="hero-title">CINAS Multi-Sector Data Lake</div>
+<div class="hero-subtitle">Unified Data Infrastructure for Artificial Intelligence, Epidemiology, and Public Policy</div>
 
 The **CINAS Data Lake** consolidates an integrated public data infrastructure at the national level in Brazil, articulating over **220 GB of optimized columnar data** and hundreds of millions of curated records. Designed to overcome the historical fragmentation of health and social determinants data, the ecosystem supports multidisciplinary research in Artificial Intelligence, spatial epidemiology, nuclear medicine, health technology assessment, biomedical innovation, and predictive modeling for the public healthcare system (SUS).
 
@@ -20,7 +20,7 @@ The platform adopts the **Medallion Architecture** (Bronze, Silver, and Gold), r
 :::
 
 ::: {.g-col-12 .g-col-lg-4 .text-center}
-::: {.card .p-4 .bg-white .rounded-4 .shadow-sm .border-0}
+::: {.card .p-4 .rounded-4 .shadow-sm}
 ### {{< fa chart-line >}} Integrated Dashboard
 Explore indicators, providers, and data volumes across the ecosystem in 11 integrated thematic axes (including end-to-end data lineage and governance).
 
@@ -87,7 +87,7 @@ The platform transcends isolated hospital analytics by articulating data across 
 
 * **Fire Active Spots (INPE):** Daily satellite observations with Fire Radiative Power (FRP) and biomes.
 * **Meteorological Fire Risk:** Biomass burning dynamics crossed with municipal boundaries.
-* **Air Quality (CETESB):** Hourly telemetric series of atmospheric pollutants ($PM_{2.5}, PM_{10}, O_3, NO_2, SO_2, CO$).
+* **Air Quality (CETESB):** Hourly telemetric series of atmospheric pollutants (PM<sub>2.5</sub>, PM<sub>10</sub>, O<sub>3</sub>, NO<sub>2</sub>, SO<sub>2</sub>, CO).
 * **Planetary Health:** Impact modeling of air pollution on cardiorespiratory hospital admissions.
 :::
 :::

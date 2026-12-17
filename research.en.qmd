@@ -29,7 +29,7 @@ Technology Assessment: Comparative studies (e.g., Dual-Energy CT vs. MRI).
 :::
 
 ::: {.g-col-12 .g-col-md-5}
-![](images/research-medical-ai.jpg){.img-fluid .rounded .shadow-lg fig-alt="Medical AI Visualization"}
+![](images/research-medical-ai.webp){.img-fluid .rounded .shadow-lg fig-alt="Medical AI Visualization"}
 :::
 
 :::
@@ -54,7 +54,7 @@ Quality Management: Performance indicators and biosafety manuals in Nuclear Medi
 :::
 
 ::: {.g-col-12 .g-col-md-7 .order-md-1}
-![](images/research-data-gov.jpg){.img-fluid .rounded .shadow-lg fig-alt="Data Governance"}
+![](images/research-data-gov.webp){.img-fluid .rounded .shadow-lg fig-alt="Data Governance"}
 :::
 
 :::
@@ -75,7 +75,7 @@ New Front (Nuclear PIML): Application in neutron tomography.
 :::
 
 ::: {.g-col-12 .g-col-md-5}
-![](images/research-nuclear-reactor.jpg){.img-fluid .rounded .shadow-lg fig-alt="Digital Nuclear Reactor"}
+![](images/research-nuclear-reactor.webp){.img-fluid .rounded .shadow-lg fig-alt="Digital Nuclear Reactor"}
 :::
 
 :::

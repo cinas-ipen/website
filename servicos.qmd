@@ -30,7 +30,7 @@ Nossa atuação foca na aplicação de algoritmos avançados e infraestrutura co
 :::
 
 ::: {.g-col-12 .g-col-md-5}
-![](images/imagem_v2_servicos.jpg){.img-fluid .rounded-4 .shadow-lg style="max-height: 400px; width: 100%; object-fit: cover;"}
+![](images/imagem_v2_servicos.webp){.img-fluid .rounded-4 .shadow-lg style="max-height: 400px; width: 100%; object-fit: cover;"}
 :::
 
 :::
